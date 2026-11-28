@@ -503,7 +503,7 @@ Une image coûte environ 0,05 $ (FLUX 3 en 1 mégapixel : 0,048 $). Tarifs publi
 
 ## Connecteur MCP (Claude et ChatGPT)
 
-Tu préfères travailler dans **Claude** ou **ChatGPT**, avec l'abonnement que tu as déjà ? Le connecteur MCP (*Model Context Protocol*, le standard ouvert qui relie les IA à des outils) leur ouvre ton site : ils lisent tes contenus, rédigent des brouillons dans ton ton et préparent des modifications. **Aucune clé d'API, aucun coût pour le site** : c'est ton abonnement qui travaille. Comme avec l'assistant intégré, **rien n'est publié ni supprimé** sans toi (sauf si tu actives toi-même la [publication automatique](#publication-automatique-facultative), désactivée par défaut).
+Tu préfères travailler dans **Claude** ou **ChatGPT**, avec l'abonnement que tu as déjà ? Le connecteur MCP (*Model Context Protocol*, le standard ouvert qui relie les IA à des outils) leur ouvre ton site : ils lisent tes contenus, rédigent des brouillons dans ton ton, préparent des modifications et, si tu le veux, proposent une nouvelle apparence, des menus ou des redirections. **Aucune clé d'API, aucun coût pour le site** : c'est ton abonnement qui travaille. Comme avec l'assistant intégré, **rien n'est publié ni supprimé** sans toi (sauf si tu actives toi-même la [publication automatique](#publication-automatique-facultative), désactivée par défaut).
 
 ### Activer le connecteur (3 minutes)
 
@@ -555,12 +555,48 @@ Elle commence par `get_site`, puis utilise les outils de l'assistant intégré, 
 | Outil | Rôle |
 |---|---|
 | `get_site` | inventaire du site (pages, articles, produits, catégories et leurs identifiants), profil éditorial, règles SEO et GEO |
-| `search_content` · `get_content` | chercher un contenu, le lire en Markdown |
+| `search_content` · `get_content` | chercher un contenu, le lire en Markdown, avec le **plan numéroté de ses sections** |
 | `find_media` | chercher une image dans la médiathèque |
-| `create_draft` | créer un article, une page ou une fiche produit **en brouillon**, en Markdown ou en sections de mise en page (bandeau, atouts, FAQ…) |
+| `get_analysis` | les notes SEO, GEO et Design d'un contenu et **chaque point à corriger**, comme dans l'éditeur ; sans identifiant, les contenus en ligne les plus faibles |
+| `create_draft` | créer un article, une page ou une fiche produit **en brouillon**, en Markdown ou en sections de mise en page (bandeau, atouts, FAQ…) ; avec `translation_of`, la traduction est reliée à son original |
 | `update_content` | modifier un brouillon ; pour un contenu publié, préparer une **proposition** |
+| `update_sections` | changer la **mise en page** d'un contenu : remplacer, insérer, déplacer ou retirer une section (bandeau, atouts, FAQ, bouton, citation, vidéo…) ; même règle : brouillon modifié, contenu publié proposé |
 
 Chaque brouillon revient avec un lien pour l'**ouvrir dans Éclair** ; chaque proposition, avec un lien qui l'**applique dans l'éditeur** sans l'enregistrer : tu vérifies, puis tu enregistres (ou tu fermes, et rien ne change). Claude et ChatGPT te demandent en plus ton accord avant chaque action d'écriture, selon leurs propres réglages.
+
+### Apparence, menus, catégories et redirections
+
+Sur l'écran d'accord, deux cases s'ajoutent à la rédaction. Elles sont cochées si ton compte a le droit correspondant : **décoche celles que tu ne veux pas confier** à cette application. Une application connectée avant la 2.6 ne les a pas : reconnecte-la pour les lui donner.
+
+| Case de l'écran d'accord | Outils | Où tu valides |
+|---|---|---|
+| **Proposer une nouvelle apparence** (administrateurs) | `get_design` : l'apparence actuelle, les couleurs, polices et compositions permises, la méthode · `propose_design` : une direction artistique complète | Réglages › Apparence : la proposition est la carte choisie, visible dans l'**aperçu en direct** sur tes vraies pages ; tu ajustes, puis tu enregistres |
+| **Proposer des menus, des catégories et des redirections** | `get_structure` · `propose_menu` · `propose_category` · `propose_redirect` | Menus, Catégories, Redirections : le formulaire habituel est prérempli ; tu vérifies, puis tu enregistres |
+
+Demande par exemple : « Propose-moi une nouvelle apparence, plus chaleureuse, sans toucher au logo », « Refais le menu principal avec nos quatre pages de services » ou « Mon ancienne page /tarifs-2024 n'existe plus : propose une redirection ».
+
+- **Jamais de CSS écrit par l'IA** : elle ne choisit que parmi les réglages d'Éclair (cinq couleurs, une police de la liste, des compositions). Le site **corrige lui-même les contrastes** (WCAG) et dit à l'IA quelles couleurs il a ajustées.
+- **Rien ne change sur le site avant ton clic** : une proposition attend 14 jours, puis s'efface. Le lien « Ignorer cette proposition » te ramène au réglage actuel.
+- Une redirection n'est jamais proposée depuis l'adresse d'une page en ligne, ni depuis une adresse réservée.
+
+### Outils des fonctions actives
+
+Les fonctions que tu actives ajoutent leurs propres outils au connecteur (l'écran d'accord les annonce) :
+
+| Fonction | Outils |
+|---|---|
+| **Robots IA** | `get_ai_visits` : quelles IA lisent ton site, quelles pages, pour quel usage, et quelles pages publiées aucune n'a lues |
+| **Planning éditorial** | `get_plan` : les idées et ce qu'elles sont devenues · `add_plan_idea` : ajouter une idée (jamais un article) |
+
+Une fonction que tu installes peut en déclarer aussi : voir le [contrat des fonctions](EXTENSION-CONTRACT.md).
+
+### Commandes prêtes à l'emploi
+
+Le connecteur publie des commandes (les « prompts » du protocole MCP), que les applications qui les prennent en charge proposent dans leur menu : **Nouvel article**, **Améliorer une page**, **Audit du site**, **Nouvelle apparence** (si la case est cochée) et **Finir la migration** (après un import WordPress). Chacune lance un déroulé écrit pour les outils que ta connexion possède vraiment : tu n'as qu'à donner le sujet ou la page.
+
+### Journal du connecteur
+
+Dans **Réglages › Assistant IA › Dernières actions du connecteur**, tu retrouves ce que Claude ou ChatGPT ont écrit ou proposé : brouillons créés, modifications et mises en page préparées, apparence, menus, catégories et redirections proposés, articles publiés, avec l'application, le compte, l'heure et un lien **Voir**. Les lectures n'y figurent pas, et le texte envoyé par l'IA n'y est jamais recopié.
 
 ### Sécurité du connecteur
 
@@ -570,6 +606,7 @@ Chaque brouillon revient avec un lien pour l'**ouvrir dans Éclair** ; chaque pr
 - **Bouton Autoriser protégé** : sur chaque page d'accord, il est grisé au départ, ne s'active qu'après un instant et un geste dans la page, et se désactive dès que la fenêtre passe en arrière-plan. Sans JavaScript, impossible d'autoriser : la page le dit.
 - **Jetons d'une heure**, renouvelés automatiquement et remplacés à chaque renouvellement ; après 60 jours sans usage, il faut redonner ton accord. Seules leurs empreintes sont stockées, hors des sauvegardes.
 - **Couper l'accès** : un bouton par application dans Réglages › Assistant IA. Désactiver le connecteur coupe toutes les applications ; changer de mot de passe ou déconnecter tous tes appareils aussi.
+- **Des droits séparés par application** : rédaction, apparence, structure du site (menus, catégories, redirections) et publication automatique se donnent chacun sur l'écran d'accord, et se lisent ensuite à côté de chaque application connectée. L'apparence est réservée aux administrateurs ; un compte qui perd un droit le retire aussitôt à ses applications.
 - **Mêmes droits que l'assistant intégré** : les rédacteurs n'y ont accès que si « Les rédacteurs peuvent utiliser l'assistant » est coché ; au plus 60 modifications par heure et par application, contre les boucles (une limite stricte, qui ne se recharge plus au bout de 15 minutes) ; recherches limitées à 200 caractères.
 - **Ce qui part chez Anthropic ou OpenAI** : les contenus que l'IA lit pour te répondre, selon les conditions de ton abonnement.
 
@@ -579,6 +616,8 @@ Chaque brouillon revient avec un lien pour l'**ouvrir dans Éclair** ; chaque pr
 - **Éclair est installé dans un sous-dossier** : certaines applications cherchent l'autorisation à la racine du domaine. Installe plutôt Éclair à la racine d'un domaine ou d'un sous-domaine.
 - **Pare-feu ou protection anti-robots** (Cloudflare…) : laisse passer `/_eclair/` et `/.well-known/`.
 - **Une proposition ne s'applique plus** : le contenu a changé depuis ; redemande la modification à l'IA.
+- **« Cette proposition n'existe plus »** (apparence, menu, catégorie, redirection) : elle a déjà été enregistrée, ou elle a plus de 14 jours.
+- **L'IA dit qu'elle ne peut pas proposer d'apparence ou de menu** : la case n'était pas cochée à la connexion, ou l'application a été connectée avant la 2.6. Coupe son accès dans Réglages › Assistant IA, puis reconnecte-la.
 
 ---
 
