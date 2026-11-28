@@ -128,8 +128,9 @@ Activation en 5 minutes et tarifs détaillés : voir le [guide, section Assistan
 
 Tu travailles déjà dans Claude ou ChatGPT ? Branche-les sur ton site avec le **connecteur MCP** intégré : active-le dans Réglages › Assistant IA, colle son adresse dans Claude ou ChatGPT, donne ton accord. Ton IA lit ton site, reçoit ton profil éditorial et les règles SEO et GEO d'Éclair, rédige des brouillons et prépare des modifications de tes pages publiées, que tu vérifies dans l'éditeur. **Ton abonnement fait le travail : aucune clé d'API, aucun coût pour le site.**
 
+- **Elle pilote le site, pas seulement les textes** : « Propose-moi une nouvelle apparence, plus chaleureuse », « Refais le menu avec nos quatre services », « Mets la FAQ avant le formulaire ». L'IA propose une **direction artistique** (jamais de CSS : les réglages d'Éclair, contrastes corrigés par le site), remet en page les **sections** d'une page, prépare **menus, catégories et redirections**, et lit l'analyse SEO, GEO et Design d'Éclair pour savoir quoi améliorer. Chaque proposition s'ouvre dans l'écran habituel, avec l'aperçu en direct : tu ajustes, tu enregistres.
 - **Rien n'est publié ni supprimé** : brouillons et propositions seulement, c'est toi qui publies dans Éclair.
-- **Accès sous ton contrôle** : OAuth 2.1 avec PKCE, accord donné après connexion (double authentification comprise), accès coupé d'un clic, ou automatiquement si tu changes de mot de passe.
+- **Accès sous ton contrôle** : OAuth 2.1 avec PKCE, accord donné après connexion (double authentification comprise), accès coupé d'un clic, ou automatiquement si tu changes de mot de passe. **Des droits séparés par application** (rédaction, apparence, structure du site, publication), que tu coches sur l'écran d'accord, et un **journal** de tout ce que l'IA a écrit ou proposé.
 - **Léger** : serveur MCP et autorisation tiennent en moins de 25 Ko de PHP, sans dépendance.
 - **Dans l'assistant intégré aussi**, avec tes clés d'API Claude et ChatGPT, tu choisis l'IA à chaque conversation.
 
@@ -379,7 +380,9 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
 - **Installation protégée** : fenêtre de 2 heures, et adresse du site vérifiée par le serveur lui-même avant toute redirection.
 - **Mises à jour signées** : chaque version est annoncée avec une signature Ed25519 du mainteneur, vérifiée par ton site avant toute installation ; un dépôt GitHub piraté ne suffit pas à pousser du code sur ton site.
 - **Page Sécurité** : contrôle d'intégrité des fichiers, test de protection des dossiers, journal, sauvegarde en un clic ou sur Google Drive.
-- **Connecteur MCP désactivé par défaut** : une fois activé, OAuth 2.1 avec PKCE, accord après connexion, jetons hachés et révocables, aucune publication ni suppression possible.
+- **Connecteur MCP désactivé par défaut** : une fois activé, OAuth 2.1 avec PKCE, accord après connexion, jetons hachés et révocables, droits séparés par application, aucune publication ni suppression possible.
+- **Trois rôles** : administrateur, rédacteur, et **contributeur**, qui écrit des brouillons sans rien pouvoir mettre en ligne ni retirer (règle appliquée par le site à chaque enregistrement, pas seulement dans l'interface).
+- **Lien d'aperçu d'un brouillon** pour un relecteur sans compte : secret, 7 jours, révocable, jamais indexé ni mis en cache ; seule l'empreinte du jeton est gardée.
 
 > [!NOTE]
 > **Revue de sécurité offensive.** Courses entre requêtes, force brute, redirections, injections, fichiers piégés : 17 failles ont été trouvées (2 graves, 7 moyennes, 8 mineures) et toutes corrigées. Les 13 scénarios d'attaque ont ensuite été rejoués sur la version corrigée : tous neutralisés. Les tests automatiques (`php tests/run.php`) en reprennent une grande partie.
