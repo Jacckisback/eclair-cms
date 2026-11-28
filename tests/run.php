@@ -761,6 +761,7 @@ require __DIR__ . '/mcp.php';
 require __DIR__ . '/design.php';
 require __DIR__ . '/ux.php';
 require __DIR__ . '/ai-visits.php';
+require __DIR__ . '/visits.php';
 require __DIR__ . '/plan.php';
 require __DIR__ . '/wayback.php';
 require __DIR__ . '/affiliate.php';

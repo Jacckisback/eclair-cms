@@ -1,0 +1,17 @@
+{
+  "schema": "eclair-extension/1",
+  "id": "visits",
+  "name": "Visites",
+  "version": "1.0.0",
+  "description": "D'où viennent tes visiteurs, et combien arrivent depuis un assistant IA (ChatGPT, Perplexity, Claude, Gemini, Copilot…). Chaque arrivée sur le site est notée avec son heure, sa page et sa source, sans cookie, sans adresse IP et sans identifiant.",
+  "requires": { "eclair": ">=2.5.0", "php": ">=8.1" },
+  "provides": ["visits"],
+  "entry": "extension.php",
+  "routes": {
+    "public": [],
+    "admin": [{ "method": "GET", "path": "", "handler": "page", "right": "content" }]
+  },
+  "nav": [{ "label": "Visites", "path": "", "icon": "chart", "right": "content" }],
+  "data": { "schema": 1 },
+  "provenance": { "source": "Éclair CMS (fonction livrée avec le noyau)", "license": "AGPL-3.0-only" }
+}
