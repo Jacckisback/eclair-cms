@@ -78,9 +78,15 @@ $media = static fn (string $name, string $value, string $label, string $hint = '
         'contraste' => [t('Contraste'), t('Lisibilité maximale : grand texte, contrastes forts, liens soulignés.')],
     ];
     $cur = $s['appearance']['direction'] ? Design::normalize($s['appearance']['direction']) : null;
-    $tune = $cur ?? Design::find(array_key_first(Design::DIRECTIONS));
+    // Apparence proposée par le connecteur MCP : première carte, choisie, visible dans l'aperçu ; rien n'est enregistré avant « Enregistrer ».
+    $proposed = is_array($v['proposed'] ?? null) ? Design::normalize($v['proposed']['data']) : null;
+    $tune = $proposed ?? $cur ?? Design::find(array_key_first(Design::DIRECTIONS));
+    $picked = $proposed ?? $cur;
     $dirs = [];
-    if ($cur && !isset(Design::DIRECTIONS[$cur['id']])) {
+    if ($proposed) {
+        $dirs[$proposed['id']] = $proposed + ['proposed' => true];
+    }
+    if ($cur && !isset(Design::DIRECTIONS[$cur['id']]) && !isset($dirs[$cur['id']])) {
         $dirs[$cur['id']] = $cur + ['mine' => true];
     }
     foreach (array_keys(Design::DIRECTIONS) as $id) {
@@ -103,12 +109,20 @@ $media = static fn (string $name, string $value, string $label, string $hint = '
         'icons' => [t('Icônes des atouts'), ['line' => t('Icônes dessinées'), 'none' => t('Sans icône'), 'emoji' => t('Émojis')]],
         'buttons' => [t('Boutons'), ['solid' => t('Pleins'), 'outline' => t('Contour'), 'underline' => t('Liens soulignés')]],
     ]; ?>
+    <?php if ($proposed): ?>
+      <div class="notice" role="status"><span><?= Icons::svg('sparkle') ?></span><p><?= e(t('{app} propose une nouvelle apparence : « {name} ». Regarde l’aperçu sur tes vraies pages, ajuste ce que tu veux, puis enregistre pour l’appliquer. Rien n’a changé sur ton site.',
+        ['app' => $v['proposed']['client'] !== '' ? $v['proposed']['client'] : t('Ton IA'), 'name' => $proposed['name'] !== '' ? $proposed['name'] : t('direction artistique')])) ?>
+        <a href="<?= e(admin_url('settings?tab=appearance')) ?>"><?= e(t('Ignorer cette proposition')) ?></a></p></div>
+      <input type="hidden" name="proposal" value="<?= e($v['proposed']['id']) ?>">
+    <?php elseif (\Eclair\Req::query('proposal') !== ''): ?>
+      <div class="notice warn"><span><?= Icons::svg('alert') ?></span><p><?= e(t('Cette proposition n’existe plus : elle a déjà été traitée, ou elle a plus de 14 jours.')) ?></p></div>
+    <?php endif ?>
     <fieldset class="field">
       <legend class="label"><?= e(t('Style du site')) ?></legend>
       <div class="style-switch" role="radiogroup">
-        <label class="style-opt"><input type="radio" name="style" value="direction"<?= $cur ? ' checked' : '' ?>>
+        <label class="style-opt"><input type="radio" name="style" value="direction"<?= $picked ? ' checked' : '' ?>>
           <strong><?= e(t('Direction artistique')) ?></strong><small><?= e(t('Un univers complet : couleurs, police de titre, mises en page. Ton site ne ressemble à aucun autre.')) ?></small></label>
-        <label class="style-opt"><input type="radio" name="style" value="classic"<?= $cur ? '' : ' checked' ?>>
+        <label class="style-opt"><input type="radio" name="style" value="classic"<?= $picked ? '' : ' checked' ?>>
           <strong><?= e(t('Thème classique')) ?></strong><small><?= e(t('Sobre et polyvalent, polices du système : rien à télécharger.')) ?></small></label>
       </div>
     </fieldset>
@@ -118,10 +132,15 @@ $media = static fn (string $name, string $value, string $label, string $hint = '
         <div class="theme-grid dir-grid" id="dir-grid">
           <?php foreach ($dirs as $id => $d): ?>
             <label class="theme-card dir-card">
-              <input type="radio" name="direction_id" value="<?= e($id) ?>"<?= $cur && $cur['id'] === $id ? ' checked' : '' ?> data-direction="<?= e((string) json_encode($d, JSON_UNESCAPED_UNICODE)) ?>">
+              <input type="radio" name="direction_id" value="<?= e($id) ?>"<?= $picked && $picked['id'] === $id ? ' checked' : '' ?> data-direction="<?= e((string) json_encode(array_diff_key($d, ['proposed' => 1]), JSON_UNESCAPED_UNICODE)) ?>">
               <span class="dir-mock" aria-hidden="true"></span>
+              <?php if (isset($d['proposed'])): // nom et idée écrits par l'IA : affichés tels quels, jamais traduits ?>
+              <span class="theme-name"><?= e($d['name'] !== '' ? $d['name'] : t('Proposition')) ?></span>
+              <span class="theme-desc"><?= e($d['idea'] !== '' ? $d['idea'] : t('Apparence proposée par ton IA.')) ?></span>
+              <?php else: ?>
               <span class="theme-name"><?= e(isset($d['mine']) ? ($d['name'] !== '' ? $d['name'] : t('Ta direction')) : t($d['name'])) ?></span>
               <span class="theme-desc"><?= e(isset($d['mine']) ? ($d['idea'] !== '' ? $d['idea'] : t('Ta direction actuelle, sur mesure.')) : t($d['idea'])) ?></span>
+              <?php endif ?>
             </label>
           <?php endforeach ?>
         </div>
@@ -170,7 +189,7 @@ $media = static fn (string $name, string $value, string $label, string $hint = '
           <?php endforeach ?>
         </div>
       </details>
-      <input type="hidden" name="direction" value="<?= e($cur ? rtrim(strtr(base64_encode((string) json_encode($cur, JSON_UNESCAPED_UNICODE)), '+/', '-_'), '=') : '') ?>">
+      <input type="hidden" name="direction" value="<?= e($picked ? rtrim(strtr(base64_encode((string) json_encode($picked, JSON_UNESCAPED_UNICODE)), '+/', '-_'), '=') : '') ?>">
     </div>
     <fieldset class="field" data-style="classic">
       <legend class="label"><?= e(t('Thème')) ?></legend>
@@ -415,10 +434,25 @@ $media = static fn (string $name, string $value, string $label, string $hint = '
       <?php if (!$state['mcp']): ?><p class="muted small"><?= e(t('Aucune application connectée pour l’instant.')) ?></p><?php endif ?>
       <ul class="mcp-list">
         <?php foreach ($state['mcp'] as $g): ?>
-          <li><span><b><?= e($g['client']) ?></b> <small class="muted"><?= e($g['host'] . ' · ' . $g['user'] . ' · ' . t('dernière utilisation : {when}', ['when' => ago($g['used'])]) . ($g['publish'] ? ' · ' . t('peut publier') : '')) ?></small></span>
+          <li><span><b><?= e($g['client']) ?></b> <small class="muted"><?= e($g['host'] . ' · ' . $g['user'] . ' · ' . t('dernière utilisation : {when}', ['when' => ago($g['used'])]) . ($g['publish'] ? ' · ' . t('peut publier') : '')
+              . (in_array('design', $g['rights'], true) ? ' · ' . t('propose l’apparence') : '') . (in_array('site', $g['rights'], true) ? ' · ' . t('propose menus et redirections') : '')) ?></small></span>
             <button class="btn btn-sm" type="submit" name="mcp_revoke" value="<?= e($g['id']) ?>"><?= e(t('Couper l’accès')) ?></button></li>
         <?php endforeach ?>
       </ul>
+      <?php if ($state['mcp_log']):
+        $did = ['create_draft' => t('Brouillon créé'), 'update_content' => t('Modification préparée'), 'update_sections' => t('Mise en page préparée'), 'publish_content' => t('Article publié'),
+            'generate_image' => t('Image créée'), 'propose_design' => t('Apparence proposée'), 'propose_menu' => t('Menu proposé'), 'propose_category' => t('Catégorie proposée'),
+            'propose_redirect' => t('Redirection proposée')]; ?>
+        <h3><?= e(t('Dernières actions du connecteur')) ?></h3>
+        <p class="hint"><?= e(t('Ce que Claude ou ChatGPT ont écrit ou proposé sur ton site, du plus récent au plus ancien. Une proposition reste sans effet tant que tu ne l’as pas enregistrée.')) ?></p>
+        <ul class="mcp-list">
+          <?php foreach ($state['mcp_log'] as $a): ?>
+            <li><span><b><?= e($did[$a['tool']] ?? ($a['function'] !== '' ? $a['function'] : $a['tool'])) ?></b><?= $a['label'] !== '' ? e(' : ' . $a['label']) : '' ?>
+              <small class="muted"><?= e($a['client'] . ' · ' . $a['user'] . ' · ' . ago($a['time'])) ?></small></span>
+              <?php if ($a['link'] !== ''): ?><a class="btn btn-sm" href="<?= e(admin_url($a['link'])) ?>"><?= e(t('Voir')) ?></a><?php endif ?></li>
+          <?php endforeach ?>
+        </ul>
+      <?php endif ?>
     <?php endif ?>
     </div>
 

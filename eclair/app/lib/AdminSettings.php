@@ -32,6 +32,8 @@ final class AdminSettings
             'ai' => $tab === 'ai' ? self::aiState() : [],
             'previews' => $tab === 'appearance' ? self::previewPages() : [],
             'imagine' => $tab === 'appearance' && Ai::allowed($user) ? AdminAi::directionsCost(Ai::provider()) : '',
+            // Apparence proposée par Claude ou ChatGPT (connecteur MCP) : montrée dans le formulaire, appliquée seulement à l'enregistrement.
+            'proposed' => $tab === 'appearance' ? SiteTools::pending('design', Req::query('proposal')) : null,
         ], t('Réglages'));
     }
 
@@ -105,7 +107,7 @@ final class AdminSettings
         foreach (['ai.anthropic', 'ai.openai', 'image.openai', 'image.bfl', 'image.ideogram'] as $name) {
             $hints[$name] = Vault::hint($name);
         }
-        return ['hints' => $hints, 'usage' => Ai::usage(), 'crypto' => Vault::available(), 'mcp' => Mcp::grants(), 'mcp_url' => Mcp::url()];
+        return ['hints' => $hints, 'usage' => Ai::usage(), 'crypto' => Vault::available(), 'mcp' => Mcp::grants(), 'mcp_url' => Mcp::url(), 'mcp_log' => Mcp::activity(20)];
     }
 
     public static function save(array $user): never
@@ -193,6 +195,8 @@ final class AdminSettings
                     Admin::back($redirect, t('CSS personnalisé trop long : {n} Ko maximum.', ['n' => intdiv(Theme::CUSTOM_MAX, 1024)]), 'bad');
                 }
                 Theme::saveCustom($custom);
+                // Proposition du connecteur MCP ouverte dans ce formulaire : enregistrée (telle quelle, ajustée ou non), elle est traitée.
+                SiteTools::done('design', Req::input('proposal'));
                 break;
 
             case 'seo':

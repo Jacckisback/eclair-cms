@@ -54,6 +54,9 @@ use Eclair\Themes;
         'script non déclaré' => $make('script', [], ['outil.php' => '<?php echo 1;']),
         'empreinte différente' => $make('empreinte', ['files' => ['extension.php' => str_repeat('0', 64)]]),
         'contrat inconnu' => $make('contrat', ['schema' => 'eclair-extension/9']),
+        'outil MCP au nom réservé au noyau' => $make('outilnoyau', ['mcp' => [['name' => 'get_site', 'description' => 'x', 'handler' => 'mcpMessage']]]),
+        'outil MCP sans description' => $make('outilmuet', ['mcp' => [['name' => 'bonjour_x', 'description' => ' ', 'handler' => 'mcpMessage']]]),
+        'outil MCP au droit inconnu' => $make('outildroit', ['mcp' => [['name' => 'bonjour_x', 'description' => 'x', 'handler' => 'mcpMessage', 'right' => 'root']]]),
         'PHP trop ancien' => $make('php', ['requires' => ['php' => '>=99']]),
     ];
     foreach ($refus as $label => $dir) {
@@ -74,6 +77,15 @@ use Eclair\Themes;
     check('bloc d’une capacité active : rendu par la capacité', str_contains(Blocks::html($b, ['lang' => 'fr']), 'Salut Léa !'));
     check('découverte : versions, contrats, blocs, sans secret', ($d = Extensions::describe())['contracts']['theme'] === Themes::SUPPORTED
         && in_array('bonjour/salut', $d['blocks']['extensions'], true) && !str_contains((string) json_encode($d), (string) (Extensions::state()['token'] ?? 'x')));
+    // Outils du connecteur MCP déclarés par une fonction active : listés selon le droit du compte, paramètres nettoyés par le noyau.
+    $admin = ['id' => 'u1', 'role' => 'admin'];
+    $mcpTools = Extensions::mcpTools($admin);
+    check('outil MCP d’une fonction active : listé avec son schéma, lecture seule par défaut', ($mcpTools['bonjour_message']['ext'] ?? '') === 'bonjour' && $mcpTools['bonjour_message']['read'] === true
+        && ($mcpTools['bonjour_message']['schema']['properties']['name']['type'] ?? '') === 'string', json_encode($mcpTools));
+    $said = Extensions::mcpCall($mcpTools['bonjour_message'], ['name' => '<b>Léa</b>' . str_repeat('x', 200), 'inconnu' => 'y'], $admin);
+    check('outil MCP : paramètres nettoyés (balises, longueur, champ inconnu), réponse de la fonction', is_array($said) && str_starts_with($said['for'], 'Léax') && mb_strlen($said['for']) === 60
+        && $said['message'] !== '', json_encode($said));
+    check('découverte : outils MCP des fonctions listés', in_array('bonjour_message', array_column(Extensions::describe()['extensions'], 'mcp', 'id')['bonjour'] ?? [], true));
     $dep = $make('dependante', ['depends' => ['bonjour' => '^1.0'], 'routes' => ['public' => [], 'admin' => []], 'blocks' => [], 'nav' => [], 'dashboard' => [], 'migrations' => []]);
     $copy = Extensions::dir() . '/dependante';
     exec('cp -r ' . escapeshellarg($dep) . ' ' . escapeshellarg($copy));

@@ -31,6 +31,12 @@ final class Extensions
     /** Champs déclaratifs (réglages, blocs) : le noyau les valide, la capacité ne reçoit que des valeurs propres. */
     public const FIELDS = ['text', 'textarea', 'url', 'number', 'bool', 'select'];
     private const MIN_EVERY = 3600;
+    /**
+     * Noms d'outils du connecteur MCP réservés au noyau (AiTools, SiteTools, Mcp) : une fonction ne peut pas les déclarer,
+     * ni donc remplacer un outil dont la personne a lu la description sur l'écran d'accord.
+     */
+    public const MCP_RESERVED = ['get_site', 'search_content', 'get_content', 'create_draft', 'update_content', 'update_sections', 'find_media', 'get_migration',
+        'generate_image', 'publish_content', 'get_analysis', 'get_design', 'propose_design', 'get_structure', 'propose_menu', 'propose_category', 'propose_redirect'];
 
     private static ?array $state = null;
     /** Objets chargés (id => objet renvoyé par le fichier d'entrée). */
@@ -153,6 +159,8 @@ final class Extensions
                 'render' => (string) ($b['render'] ?? ''), 'fields' => $fields($b['fields'] ?? [])], $list($m['blocks'] ?? [], 20)),
             'assets' => array_values(array_filter((array) ($m['assets'] ?? []), 'is_string')),
             'tasks' => array_map(static fn (array $t): array => ['handler' => (string) ($t['handler'] ?? ''), 'every' => max(self::MIN_EVERY, (int) ($t['every'] ?? 86400))], $list($m['tasks'] ?? [], 5)),
+            'mcp' => array_map(static fn (array $t): array => ['name' => (string) ($t['name'] ?? ''), 'description' => mb_substr(is_string($t['description'] ?? null) ? $t['description'] : '', 0, 600),
+                'handler' => (string) ($t['handler'] ?? ''), 'right' => (string) ($t['right'] ?? 'content'), 'write' => !empty($t['write']), 'params' => $fields($t['params'] ?? [])], $list($m['mcp'] ?? [], 10)),
             'migrations' => array_values(array_filter((array) ($m['migrations'] ?? []), static fn ($x): bool => is_string($x) && preg_match('~^[a-z0-9-]{1,40}$~', $x))),
             'data' => ['schema' => (int) ($m['data']['schema'] ?? 1)],
             'provenance' => is_array($m['provenance'] ?? null) ? array_map('strval', array_filter($m['provenance'], 'is_scalar')) : [],
@@ -239,6 +247,12 @@ final class Extensions
         foreach ($m['blocks'] as $b) {
             if (!preg_match('~^' . preg_quote($m['id'], '~') . '/[a-z][a-z0-9-]{0,39}$~', $b['type']) || !preg_match('~^[a-zA-Z][a-zA-Z0-9]{0,40}$~', $b['render'])) {
                 $errors[] = t('Bloc refusé : son type doit commencer par « {id}/ » ({t}).', ['id' => $m['id'], 't' => $b['type']]);
+            }
+        }
+        foreach ($m['mcp'] as $tool) {
+            if (!preg_match('~^[a-z][a-z0-9_]{2,40}$~', $tool['name']) || in_array($tool['name'], self::MCP_RESERVED, true) || trim($tool['description']) === ''
+                || !in_array($tool['right'], self::RIGHTS, true) || !preg_match('~^[a-zA-Z][a-zA-Z0-9]{0,40}$~', $tool['handler'])) {
+                $errors[] = t('Outil du connecteur MCP refusé : {n}.', ['n' => mb_substr($tool['name'], 0, 60)]);
             }
         }
         foreach ($m['assets'] as $file) {
@@ -686,6 +700,47 @@ final class Extensions
         return $out;
     }
 
+    /* ─────────────────────────── Outils du connecteur MCP ─────────────────────────── */
+
+    /**
+     * Outils que les fonctions actives ajoutent au connecteur MCP (manifeste « mcp »), pour ce compte : seuls ceux dont il a
+     * le droit. Si deux fonctions déclarent le même nom, la première (ordre d'activation) le garde. Le manifeste enregistré
+     * suffit : aucun code de fonction n'est chargé pour dresser cette liste.
+     */
+    public static function mcpTools(array $user): array
+    {
+        $out = [];
+        foreach (self::active() as $id => $m) {
+            foreach ((array) ($m['mcp'] ?? []) as $tool) {
+                if (isset($out[$tool['name']]) || in_array($tool['name'], self::MCP_RESERVED, true) || !Auth::allows($user, (string) $tool['right'])) {
+                    continue;
+                }
+                $props = [];
+                foreach ($tool['params'] as $f) {
+                    $props[$f['key']] = match ($f['type']) {
+                        'bool' => ['type' => 'boolean'],
+                        'number' => ['type' => 'number'],
+                        'select' => ['type' => 'string', 'enum' => array_values($f['options'])],
+                        default => ['type' => 'string'],
+                    } + ($f['label'] !== $f['key'] ? ['description' => $f['label']] : []);
+                }
+                $out[$tool['name']] = ['name' => $tool['name'], 'description' => $tool['description'], 'ext' => (string) $id, 'handler' => $tool['handler'], 'read' => !$tool['write'],
+                    'params' => $tool['params'], 'schema' => ['type' => 'object', 'properties' => $props ?: new \stdClass(), 'additionalProperties' => false]];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Exécute l'outil d'une fonction : paramètres nettoyés par le noyau (types, longueurs, choix), puis
+     * handler(array $args, array $user, array $ctx): array. null : outil indisponible ou erreur (journalisée).
+     */
+    public static function mcpCall(array $tool, array $args, array $user): ?array
+    {
+        $result = self::call((string) $tool['ext'], (string) $tool['handler'], [self::clean((array) $tool['params'], $args), $user, self::context((string) $tool['ext'])]);
+        return is_array($result) ? $result : null;
+    }
+
     /* ─────────────────────────────── Blocs ─────────────────────────────── */
 
     /** Déclaration d'un bloc d'une capacité active, ou null. */
@@ -838,7 +893,7 @@ final class Extensions
         $exts = [];
         foreach (self::installed() as $id => $m) {
             $exts[] = ['id' => $id, 'name' => (string) ($m['name'] ?? $id), 'version' => (string) ($m['version'] ?? ''), 'status' => (string) $m['status'],
-                'provides' => (array) ($m['provides'] ?? []), 'blocks' => array_column((array) ($m['blocks'] ?? []), 'type'),
+                'provides' => (array) ($m['provides'] ?? []), 'blocks' => array_column((array) ($m['blocks'] ?? []), 'type'), 'mcp' => array_column((array) ($m['mcp'] ?? []), 'name'),
                 'routes' => array_column((array) ($m['routes']['public'] ?? []), 'path'), 'compatible' => $m['errors'] === []];
         }
         $themes = [];

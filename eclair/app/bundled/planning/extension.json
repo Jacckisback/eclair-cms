@@ -2,7 +2,7 @@
   "schema": "eclair-extension/1",
   "id": "planning",
   "name": "Planning éditorial",
-  "version": "2.0.0",
+  "version": "2.6.0",
   "description": "Tes prochains articles, jour par jour : idées ajoutées à la main ou proposées par l'assistant IA d'après ton site, rédigées en brouillon sur demande ou automatiquement quelques jours avant leur date.",
   "requires": { "eclair": ">=2.0.0", "php": ">=8.1" },
   "provides": ["planning"],
@@ -18,6 +18,22 @@
     ]
   },
   "nav": [{ "label": "Planning", "path": "", "icon": "calendar", "right": "content" }],
+  "mcp": [{
+    "name": "get_plan",
+    "description": "The editorial calendar: article ideas with their date, key phrase and brief, and whether each one is still an idea or already a draft, scheduled or published. Check it before proposing new ideas.",
+    "handler": "mcpPlan", "right": "content"
+  }, {
+    "name": "add_plan_idea",
+    "description": "Add an article idea to the editorial calendar (an idea only: nothing is written or published). Check get_plan and search_content first to avoid a topic already planned or already covered.",
+    "handler": "mcpIdea", "right": "content", "write": true,
+    "params": [
+      { "key": "title", "type": "text", "max": 200, "label": "Working title of the article" },
+      { "key": "keyword", "type": "text", "max": 80, "label": "Main key phrase, 2-4 words (optional)" },
+      { "key": "brief", "type": "textarea", "max": 1500, "label": "Angle, audience and points to cover, 2-5 sentences (optional)" },
+      { "key": "date", "type": "text", "max": 10, "label": "Planned day, YYYY-MM-DD (optional)" },
+      { "key": "category", "type": "text", "max": 32, "label": "Id of an article category (optional)" }
+    ]
+  }],
   "data": { "schema": 1 },
   "provenance": { "source": "Éclair CMS (fonction livrée avec le noyau)", "license": "AGPL-3.0-only" }
 }

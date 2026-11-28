@@ -48,6 +48,10 @@
       "fields": { "type": "array", "items": { "$ref": "#/$defs/field" } } } } },
     "assets": { "type": "array", "items": { "type": "string", "pattern": "\\.(css|js|svg|png|jpe?g|webp|avif|gif|woff2|ico)$" } },
     "tasks": { "type": "array", "maxItems": 5, "items": { "type": "object", "required": ["handler"], "properties": { "handler": { "$ref": "#/$defs/handler" }, "every": { "type": "integer", "minimum": 3600 } } } },
+    "mcp": { "type": "array", "maxItems": 10, "description": "Outils ajoutés au connecteur MCP (Claude, ChatGPT), proposés aux comptes qui ont le droit indiqué. Les paramètres sont validés par le noyau.", "items": { "type": "object", "required": ["name", "description", "handler"], "properties": {
+      "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,40}$", "description": "Nom de l'outil ; les noms des outils du noyau sont réservés." }, "description": { "type": "string", "maxLength": 600, "description": "En anglais, pour le modèle." },
+      "handler": { "$ref": "#/$defs/handler" }, "right": { "$ref": "#/$defs/right" }, "write": { "type": "boolean", "description": "true si l'outil modifie quelque chose (compté dans la limite d'écritures de la connexion)." },
+      "params": { "type": "array", "items": { "$ref": "#/$defs/field" } } } } },
     "migrations": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]{1,40}$" } },
     "data": { "type": "object", "properties": { "schema": { "type": "integer" } } },
     "provenance": { "type": "object", "additionalProperties": { "type": ["string", "number"] }, "description": "Source, commit, licence… (informatif ; la vérification porte sur « files »)." }

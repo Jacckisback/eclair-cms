@@ -68,7 +68,13 @@ final class Auth
     public static function can(string $area): bool
     {
         $user = self::user();
-        return $user !== null && ($user['role'] === 'admin' || in_array($area, self::EDITOR_CAN, true));
+        return $user !== null && self::allows($user, $area);
+    }
+
+    /** Ce compte a-t-il ce droit ? Pour un compte qui n'est pas celui de la session (connecteur MCP : jeton, pas de cookie). */
+    public static function allows(array $user, string $area): bool
+    {
+        return ($user['role'] ?? '') === 'admin' || in_array($area, self::EDITOR_CAN, true);
     }
 
     /**

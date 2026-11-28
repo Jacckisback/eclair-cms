@@ -3,7 +3,7 @@
   "id": "bonjour",
   "name": "Bonjour (exemple)",
   "version": "1.0.0",
-  "description": "Exemple minimal de fonction optionnelle : une page publique, un réglage, un bloc, une carte du tableau de bord, une page d'administration, une tâche et une migration.",
+  "description": "Exemple minimal de fonction optionnelle : une page publique, un réglage, un bloc, une carte du tableau de bord, une page d'administration, une tâche, une migration et un outil du connecteur MCP.",
   "requires": { "eclair": ">=2.0.0", "php": ">=8.1" },
   "depends": {},
   "provides": ["bonjour"],
@@ -25,6 +25,8 @@
   ],
   "assets": ["assets/bonjour.css"],
   "tasks": [{ "handler": "daily", "every": 86400 }],
+  "mcp": [{ "name": "bonjour_message", "description": "Example tool of the \"Bonjour\" function: returns the greeting message set in its settings, optionally for a first name.", "handler": "mcpMessage", "right": "content",
+    "params": [{ "key": "name", "type": "text", "label": "First name (optional)", "max": 60 }] }],
   "migrations": ["001-compteur"],
   "data": { "schema": 1 },
   "provenance": { "source": "https://github.com/Jacckisback/eclair-cms/tree/main/examples/extensions/bonjour", "license": "AGPL-3.0-only" }

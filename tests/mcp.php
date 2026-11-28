@@ -30,6 +30,33 @@ Ai::choose('');
 Vault::set('ai.anthropic', '');
 Settings::save(['ai' => ['provider' => '', 'model' => '', 'models' => ['anthropic' => '', 'openai' => '']]]);
 
+/* ─────────────────────────── Droits facultatifs et mise en page (2.6) ─────────────────────────── */
+section('Connecteur MCP : droits facultatifs, mise en page par sections');
+check('droits qu’un compte peut accorder : apparence réservée aux administrateurs', \Eclair\Mcp::grantable(['role' => 'admin']) === ['design', 'site']
+    && \Eclair\Mcp::grantable(['role' => 'editor']) === ['site']);
+check('proposition inconnue, d’un autre type ou à l’identifiant piégé : ignorée', \Eclair\SiteTools::pending('design', '../../site') === null && \Eclair\SiteTools::pending('menu', 'abc') === null
+    && \Eclair\SiteTools::pending('design', '') === null);
+$sec0 = ['title' => '', 'text' => '', 'style' => '', 'items' => [], 'button' => '', 'url' => '', 'button2' => '', 'url2' => '', 'media' => ''];
+$page0 = ['title' => 'Atelier', 'summary' => '', 'image' => '', 'seo' => ['title' => '', 'description' => '', 'keyword' => ''], 'options' => ['toc' => 'auto', 'hide_title' => true], 'blocks' => [
+    ['type' => 'hero', 'title' => 'Atelier', 'text' => 'Bienvenue', 'button' => '', 'url' => '', 'button2' => '', 'url2' => '', 'media' => ''],
+    ['type' => 'paragraph', 'text' => 'Un'], ['type' => 'paragraph', 'text' => 'Deux']]];
+[$laid, $labels, , $problems] = \Eclair\AiTools::apply($page0, ['operations' => [
+    ['action' => 'insert', 'position' => 0, 'section' => ['type' => 'quote', 'text' => 'Beau travail.', 'title' => 'Léa'] + $sec0],
+    ['action' => 'move', 'position' => 4, 'to' => 2],
+    ['action' => 'replace', 'position' => 3, 'section' => ['type' => 'divider'] + $sec0],
+    ['action' => 'remove', 'position' => 4]]]);
+check('opérations appliquées dans l’ordre : insérer, déplacer, remplacer, retirer', $problems === [] && array_column($laid['blocks'], 'type') === ['hero', 'quote', 'divider']
+    && $laid['blocks'][1]['cite'] === 'Léa' && count($labels) === 4, json_encode([array_column($laid['blocks'], 'type'), $labels, $problems]));
+[$kept, , , $problems] = \Eclair\AiTools::apply($page0, ['operations' => [['action' => 'remove', 'position' => 2], ['action' => 'remove', 'position' => 7]]]);
+check('opération impossible : rien n’est gardé (tout ou rien), problème expliqué', count($problems) === 1 && str_contains($problems[0], 'position 7'));
+[$nohero] = \Eclair\AiTools::apply($page0, ['operations' => [['action' => 'remove', 'position' => 1]]]);
+check('bandeau de tête retiré : le titre de la page (H1) réapparaît', $nohero['options']['hide_title'] === false && array_column($nohero['blocks'], 'type') === ['paragraph', 'paragraph']);
+[, , , $problems] = \Eclair\AiTools::apply($page0, ['operations' => [['action' => 'replace', 'position' => 1, 'section' => ['type' => 'button', 'button' => 'Piège', 'url' => 'javascript:alert(1)'] + $sec0]]]);
+check('section piégée ou vide : refusée', count($problems) === 1 && str_contains($problems[0], 'empty or invalid'));
+[, , , $problems] = \Eclair\AiTools::apply($page0, ['operations' => [['action' => 'remove', 'position' => 1], ['action' => 'remove', 'position' => 1], ['action' => 'remove', 'position' => 1]]]);
+check('un contenu ne reste jamais sans section', count($problems) === 1);
+check('plan des sections : position, type, début du texte', \Eclair\AiTools::outline($page0['blocks']) === ['1. hero: Atelier Bienvenue', '2. paragraph: Un', '3. paragraph: Deux']);
+
 /* ─────────────────────────── Intégration HTTP ─────────────────────────── */
 if (in_array('--unit', $argv, true)) {
     return;
@@ -175,7 +202,8 @@ try {
     check('notification : 202 sans corps', $note['status'] === 202 && $note['body'] === '');
     check('ping', $rpc('ping')['body'] === '{"jsonrpc":"2.0","id":1,"result":{}}');
     $tools = array_column($json($rpc('tools/list'))['result']['tools'] ?? [], null, 'name');
-    check('outils : ceux de l’assistant, lecture signalée', array_keys($tools) === ['get_site', 'search_content', 'get_content', 'create_draft', 'update_content', 'find_media']
+    check('outils : ceux de l’assistant et l’analyse, lecture signalée', array_keys($tools) === ['get_site', 'search_content', 'get_content', 'create_draft', 'update_content', 'update_sections', 'find_media', 'get_analysis']
+        && $tools['get_analysis']['annotations']['readOnlyHint'] === true && $tools['update_sections']['annotations']['readOnlyHint'] === false
         && $tools['get_site']['annotations']['readOnlyHint'] === true && $tools['create_draft']['annotations']['readOnlyHint'] === false
         && ($tools['get_site']['inputSchema']['properties'] ?? null) === [], json_encode(array_keys($tools)));
     $call = static function (string $name, array $args = []) use ($rpc, $json): array {
@@ -234,6 +262,172 @@ try {
         ['Content-Type: application/json', 'Authorization: Bearer ' . $tok['access_token']]);
     check('lot de plus de 20 messages : refusé', $big['status'] === 400);
     check('JSON illisible : erreur de syntaxe', $v->req('POST', '/_eclair/mcp', '{oops', ['Authorization: Bearer ' . $tok['access_token']])['status'] === 400);
+
+    // ── 2.6 : mise en page par sections, analyse, traductions liées ──
+    $stored = static fn (string $id): array => (array) json_decode(substr((string) @file_get_contents($copy . '/data/content/' . $id . '.php'), strlen(Store::GUARD)), true);
+    $siteData = static fn (string $file): array => (array) json_decode(substr((string) @file_get_contents($copy . '/data/' . $file . '.php'), strlen(Store::GUARD)), true);
+    $outline = (array) ($call('get_content', ['id' => $lid])['data']['sections'] ?? []);
+    check('get_content : plan numéroté des sections', count($outline) === 4 && str_starts_with((string) $outline[0], '1. hero: Ateliers du samedi') && str_starts_with((string) $outline[3], '4. faq'), json_encode($outline));
+    $laid = $call('update_sections', ['id' => $lid, 'note' => 'Bouton et encadré', 'operations' => [
+        ['action' => 'insert', 'position' => 0, 'section' => $sec(['type' => 'button', 'button' => 'Réserver', 'url' => '/contact'])],
+        ['action' => 'replace', 'position' => 3, 'section' => $sec(['type' => 'callout', 'style' => 'tip', 'title' => 'Tarif', 'text' => 'Sur devis.'])],
+        ['action' => 'move', 'position' => 5, 'to' => 2]]]);
+    check('update_sections : brouillon remis en page, nouveau plan rendu', $laid['error'] === false && array_column($stored($lid)['blocks'] ?? [], 'type') === ['hero', 'button', 'features', 'callout', 'faq']
+        && count((array) ($laid['data']['sections'] ?? [])) === 5 && str_contains((string) ($laid['data']['done'] ?? ''), 'Draft updated'), $laid['text']);
+    $bad = $call('update_sections', ['id' => $lid, 'note' => 'x', 'operations' => [['action' => 'remove', 'position' => 2], ['action' => 'remove', 'position' => 9]]]);
+    check('update_sections : position inconnue, rien ne change et le plan actuel est rappelé', $bad['error'] === true && str_contains($bad['text'], 'position 9') && str_contains($bad['text'], 'Current sections')
+        && count($stored($lid)['blocks'] ?? []) === 5, $bad['text']);
+    $headless = $call('update_sections', ['id' => $lid, 'note' => 'Sans bandeau', 'operations' => [['action' => 'remove', 'position' => 1]]]);
+    check('update_sections : bandeau retiré, le titre de la page redevient le H1', $headless['error'] === false && ($stored($lid)['options']['hide_title'] ?? true) === false);
+    $homeBefore = $v->req('GET', '/')['body'];
+    $propLayout = $call('update_sections', ['id' => $home, 'note' => 'Paragraphe', 'operations' => [['action' => 'insert', 'position' => 0, 'section' => $sec(['type' => 'paragraph', 'text' => 'Paragraphe proposé par le connecteur.'])]]]);
+    check('update_sections sur un contenu publié : proposition seulement', $propLayout['error'] === false && str_contains((string) ($propLayout['data']['review_url'] ?? ''), '?proposal=')
+        && $v->req('GET', '/')['body'] === $homeBefore, $propLayout['text']);
+    $one = $call('get_analysis', ['id' => $lid]);
+    $all = $call('get_analysis');
+    check('get_analysis : notes et points à corriger d’un contenu', $one['error'] === false && is_int($one['data']['seo_score'] ?? null) && is_int($one['data']['design_score'] ?? null)
+        && isset($one['data']['to_do']['seo'][0]['point']) && in_array($one['data']['to_do']['seo'][0]['level'], ['to fix', 'to improve'], true), $one['text']);
+    check('get_analysis sans identifiant : contenus en ligne, les plus faibles d’abord', $all['error'] === false && ($all['data']['published'] ?? 0) >= 1
+        && in_array('/', array_column((array) ($all['data']['weakest'] ?? []), 'path'), true) && !in_array($lid, array_column((array) ($all['data']['weakest'] ?? []), 'id'), true), $all['text']);
+    check('get_analysis : identifiant inconnu', $call('get_analysis', ['id' => 'inconnu'])['error'] === true);
+    $en = $call('create_draft', ['type' => 'page', 'title' => 'Saturday workshops', 'lang' => 'en', 'translation_of' => $lid, 'body' => 'Three hours at the wheel.']);
+    $eid = (string) ($en['data']['id'] ?? '');
+    check('create_draft avec translation_of : traduction reliée à l’original', $en['error'] === false && $eid !== '' && ($stored($eid)['tgroup'] ?? '') !== ''
+        && ($stored($eid)['tgroup'] ?? 'a') === ($stored($lid)['tgroup'] ?? 'b') && ($stored($eid)['lang'] ?? '') === 'en', $en['text']);
+    check('traduction : même langue, langue déjà traduite ou original inconnu refusés', str_contains($call('create_draft', ['type' => 'page', 'title' => 'Bis', 'lang' => 'fr', 'translation_of' => $lid, 'body' => 'x'])['text'], 'translation_of')
+        && str_contains($call('create_draft', ['type' => 'page', 'title' => 'Again', 'lang' => 'en', 'translation_of' => $lid, 'body' => 'x'])['text'], 'already has a translation')
+        && str_contains($call('create_draft', ['type' => 'post', 'title' => 'Wrong', 'lang' => 'en', 'translation_of' => $lid, 'body' => 'x'])['text'], 'translation_of'));
+
+    // ── 2.6 : droits facultatifs choisis sur l'écran d'accord ──
+    check('connexion sans droit facultatif : ni apparence ni structure', !isset($tools['get_design']) && !isset($tools['propose_menu'])
+        && ($json($rpc('tools/call', ['name' => 'propose_design', 'arguments' => []]))['error']['code'] ?? 0) === -32602
+        && ($json($rpc('tools/call', ['name' => 'get_structure']))['error']['code'] ?? 0) === -32602);
+    $base0 = $tok;
+    check('commandes : sans le droit « apparence », pas de refonte proposée', array_column($json($rpc('prompts/list'))['result']['prompts'] ?? [], 'name') === ['new_article', 'improve_page', 'site_audit']);
+    $consentR = $c->req('GET', $auth());
+    check('accord : droits facultatifs proposés, cochés, à décocher', str_contains($consentR['body'], 'name="right_design" value="1" checked') && str_contains($consentR['body'], 'name="right_site" value="1" checked'));
+    $allow = $c->req('POST', $auth(), $c->token($consentR['body']) + ['step' => 'allow', 'right_design' => '1']);
+    parse_str((string) parse_url($allow['headers']['location'] ?? '', PHP_URL_QUERY), $back);
+    $tokD = $json($token(['code' => $back['code'] ?? ''] + $exchange));
+    $namesD = array_column($json($rpc('tools/list', [], $tokD['access_token']))['result']['tools'] ?? [], 'name');
+    check('case « menus » décochée : apparence seulement', in_array('propose_design', $namesD, true) && in_array('get_design', $namesD, true) && !in_array('propose_menu', $namesD, true)
+        && !in_array('get_structure', $namesD, true), implode(' ', $namesD));
+    $allow = $c->req('POST', $auth(), $c->token($consentR['body']) + ['step' => 'allow', 'right_design' => '1', 'right_site' => '1', 'right_users' => '1']);
+    parse_str((string) parse_url($allow['headers']['location'] ?? '', PHP_URL_QUERY), $back);
+    $tok = $json($token(['code' => $back['code'] ?? ''] + $exchange));
+    $toolsR = array_column($json($rpc('tools/list'))['result']['tools'] ?? [], null, 'name');
+    check('les deux cases cochées : apparence et structure, lecture et écriture signalées', isset($toolsR['get_design'], $toolsR['propose_design'], $toolsR['get_structure'], $toolsR['propose_menu'],
+        $toolsR['propose_category'], $toolsR['propose_redirect']) && $toolsR['get_design']['annotations']['readOnlyHint'] === true && $toolsR['propose_design']['annotations']['readOnlyHint'] === false);
+    $grantsNow = $siteData('ai/mcp')['grants'] ?? [];
+    check('droits notés dans la connexion, jamais un droit inventé', in_array(['design', 'site'], array_column($grantsNow, 'rights'), true) && in_array(['design'], array_column($grantsNow, 'rights'), true)
+        && !str_contains((string) json_encode($grantsNow), 'users'));
+    check('consignes : apparence et structure annoncées à la connexion qui les a', str_contains($json($rpc('initialize'))['result']['instructions'] ?? '', 'propose_design')
+        && str_contains($json($rpc('initialize'))['result']['instructions'] ?? '', 'get_structure')
+        && !str_contains($json($rpc('initialize', [], $base0['access_token']))['result']['instructions'] ?? '', 'propose_design'));
+    check('réglages : droits de chaque connexion affichés', str_contains($c->req('GET', '/gestion/settings?tab=ai')['body'], 'propose l’apparence'));
+
+    // ── 2.6 : apparence proposée, appliquée seulement par la personne ──
+    $gd = $call('get_design');
+    check('get_design : apparence actuelle, valeurs permises et méthode', $gd['error'] === false && ($gd['data']['current']['style'] ?? '') === 'classic theme' && isset($gd['data']['choices']['hero'])
+        && isset($gd['data']['heading_typefaces']['gloock'], $gd['data']['shipped_directions']['nocturne']) && str_contains((string) ($gd['data']['how'] ?? ''), '# Method'), substr($gd['text'], 0, 300));
+    check('propose_design : couleurs manquantes, base ou valeur inconnue refusées', str_contains($call('propose_design', ['ground' => '#ffffff'])['text'], 'missing')
+        && str_contains($call('propose_design', ['base' => 'inconnue'])['text'], 'Unknown base')
+        && str_contains($call('propose_design', ['base' => 'argile', 'hero' => 'diagonale'])['text'], 'hero')
+        && str_contains($call('propose_design', ['base' => 'argile', 'accent' => 'red;}body{display:none'])['text'], 'accent'));
+    $pd = $call('propose_design', ['name' => 'Four à bois', 'idea' => 'La braise et la cendre du four de l’atelier.', 'ground' => '#fbf7f0', 'surface' => '#f0e6d6', 'ink' => '#8a8a8a',
+        'muted' => '#777777', 'accent' => '#c2410c', 'display' => 'serif', 'text' => 'humanist', 'hero' => 'editorial', 'features' => 'numbers', 'buttons' => 'outline']);
+    $reviewD = (string) ($pd['data']['review_url'] ?? '');
+    parse_str((string) parse_url($reviewD, PHP_URL_QUERY), $qd);
+    check('propose_design : proposition prête, contrastes corrigés par le site', $pd['error'] === false && str_starts_with($reviewD, $base . '/gestion/settings?tab=appearance&proposal=')
+        && isset($pd['data']['colours_adjusted_for_contrast']['ink']) && ($pd['data']['direction']['hero'] ?? '') === 'editorial' && str_contains((string) ($pd['data']['done'] ?? ''), 'NOT applied'), $pd['text']);
+    check('proposition d’apparence : réglages et site public inchangés', empty($siteData('site')['appearance']['direction']) && $v->req('GET', '/')['body'] === $homeBefore);
+    $rv = $c->req('GET', substr($reviewD, strlen($base)));
+    preg_match('/name="direction" value="([\w-]+)"/', $rv['body'], $dv);
+    check('proposition d’apparence : présentée dans Réglages › Apparence, choisie et visible dans l’aperçu', $rv['status'] === 200 && str_contains($rv['body'], 'Four à bois')
+        && str_contains($rv['body'], 'name="proposal" value="' . ($qd['proposal'] ?? 'x') . '"') && str_contains($rv['body'], 'name="style" value="direction" checked')
+        && str_contains((string) base64_decode(strtr($dv[1] ?? '', '-_', '+/')), 'Four à bois') && str_contains($rv['body'], 'Claude propose une nouvelle apparence'));
+    check('proposition d’apparence : réservée à l’administration', client($port)->req('GET', substr($reviewD, strlen($base)))['status'] === 302);
+    $c->req('POST', '/gestion/settings', $c->token($rv['body']) + ['tab' => 'appearance', 'style' => 'direction', 'direction' => $dv[1] ?? '', 'proposal' => $qd['proposal'] ?? '', 'theme' => 'eclair',
+        'header' => 'left', 'cards' => 'grid', 'accent' => '#5b4cf0', 'font_head' => 'system', 'font_body' => 'system', 'dark' => 'auto', 'motion' => '1', 'credit' => '1']);
+    $applied = $siteData('site')['appearance']['direction'] ?? [];
+    check('enregistrée par la personne : la direction est appliquée, la proposition traitée', ($applied['name'] ?? '') === 'Four à bois' && ($applied['hero'] ?? '') === 'editorial'
+        && str_contains($v->req('GET', '/')['body'], '--accent:' . ($applied['accent'] ?? 'x')) && !is_file($copy . '/data/ai/site/' . ($qd['proposal'] ?? 'x') . '.php'));
+    check('proposition déjà traitée : signalée, rien d’autre ne change', str_contains($c->req('GET', substr($reviewD, strlen($base)))['body'], 'Cette proposition n’existe plus'));
+    check('get_design après application : direction actuelle', ($call('get_design')['data']['current']['direction']['name'] ?? '') === 'Four à bois');
+
+    // ── 2.6 : menus, catégories et redirections proposés ──
+    $st = $call('get_structure');
+    check('get_structure : menus, catégories, redirections', $st['error'] === false && is_array($st['data']['menus']['main'] ?? null) && isset($st['data']['categories'], $st['data']['redirects']['total']), substr($st['text'], 0, 300));
+    $menusBefore = $siteData('menus');
+    check('propose_menu : cible inconnue ou lien sans libellé refusés', $call('propose_menu', ['menu' => 'main', 'items' => [['target' => 'zzz']]])['error'] === true
+        && $call('propose_menu', ['menu' => 'main', 'items' => [['target' => 'https://example.org/x']]])['error'] === true
+        && $call('propose_menu', ['menu' => 'lateral', 'items' => [['target' => $home]]])['error'] === true
+        && $call('propose_menu', ['menu' => 'main', 'items' => [['target' => 'javascript:alert(1)', 'label' => 'Piège']]])['error'] === true);
+    $pm = $call('propose_menu', ['menu' => 'main', 'items' => [['target' => $home, 'label' => 'Accueil'], ['target' => 'blog'], ['target' => 'https://example.org/partenaire', 'label' => 'Partenaire']]]);
+    $reviewM = (string) ($pm['data']['review_url'] ?? '');
+    parse_str((string) parse_url($reviewM, PHP_URL_QUERY), $qm);
+    $proposedMenu = $siteData('ai/site/' . ($qm['proposal'] ?? 'x'))['data']['items'] ?? [];
+    check('propose_menu : proposition prête, menus du site inchangés', $pm['error'] === false && array_column($proposedMenu, 'type') === ['content', 'blog', 'link'] && $siteData('menus') === $menusBefore, $pm['text']);
+    $mv = $c->req('GET', substr($reviewM, strlen($base)));
+    check('proposition de menu : affichée dans Menus à la place de l’actuel', $mv['status'] === 200 && str_contains($mv['body'], 'Partenaire') && str_contains($mv['body'], 'name="proposal" value="' . ($qm['proposal'] ?? 'x') . '"')
+        && str_contains($mv['body'], 'Claude propose de nouveaux liens'));
+    $c->req('POST', '/gestion/menus', $c->token($mv['body']) + ['menus' => (string) json_encode(['main' => $proposedMenu, 'footer' => $menusBefore['footer'] ?? []]), 'proposal' => $qm['proposal'] ?? '']);
+    check('menu enregistré par la personne : appliqué, proposition traitée', array_column($siteData('menus')['main'] ?? [], 'type') === ['content', 'blog', 'link']
+        && !is_file($copy . '/data/ai/site/' . ($qm['proposal'] ?? 'x') . '.php') && str_contains($v->req('GET', '/')['body'], 'https://example.org/partenaire'));
+    $pc = $call('propose_category', ['name' => 'Tutoriels', 'description' => 'Nos pas-à-pas.']);
+    $reviewC = (string) ($pc['data']['review_url'] ?? '');
+    parse_str((string) parse_url($reviewC, PHP_URL_QUERY), $qc);
+    $cv = $c->req('GET', substr($reviewC, strlen($base)));
+    check('propose_category : formulaire de création prérempli, rien n’est créé', $pc['error'] === false && str_contains($cv['body'], 'value="Tutoriels"') && str_contains($cv['body'], 'Nouvelle catégorie')
+        && !in_array('Tutoriels', array_column($siteData('categories'), 'name'), true), $pc['text']);
+    $c->req('POST', '/gestion/categories', $c->token($cv['body']) + ['id' => '', 'name' => 'Tutoriels', 'slug' => '', 'description' => 'Nos pas-à-pas.', 'seo_title' => '', 'kind' => 'post', 'proposal' => $qc['proposal'] ?? '']);
+    check('catégorie créée par la personne ; la proposer de nouveau est refusé', in_array('Tutoriels', array_column($siteData('categories'), 'name'), true)
+        && str_contains($call('propose_category', ['name' => 'tutoriels'])['text'], 'already exists') && $call('propose_category', ['name' => ' '])['error'] === true);
+    check('propose_redirect : adresse d’une page publiée, adresse réservée ou accueil refusés', str_contains($call('propose_redirect', ['from' => '/contact', 'to' => '/'])['text'], 'published content')
+        && str_contains($call('propose_redirect', ['from' => '/_eclair/mcp', 'to' => '/contact'])['text'], 'reserved') && $call('propose_redirect', ['from' => '/', 'to' => '/contact'])['error'] === true
+        && $call('propose_redirect', ['from' => '/vieux', 'to' => 'javascript:alert(1)'])['error'] === true && $call('propose_redirect', ['from' => '/vieux', 'to' => '/vieux/'])['error'] === true);
+    $pr = $call('propose_redirect', ['from' => '/vieux-tarifs/', 'to' => '/contact']);
+    $reviewR = (string) ($pr['data']['review_url'] ?? '');
+    parse_str((string) parse_url($reviewR, PHP_URL_QUERY), $qr);
+    $rr = $c->req('GET', substr($reviewR, strlen($base)));
+    check('propose_redirect : formulaire prérempli, rien n’est redirigé', $pr['error'] === false && !isset($pr['data']['warning']) && str_contains($rr['body'], 'value="/vieux-tarifs"')
+        && str_contains($rr['body'], 'value="/contact"') && $v->req('GET', '/vieux-tarifs')['status'] === 404, $pr['text']);
+    $c->req('POST', '/gestion/redirects', $c->token($rr['body']) + ['from' => '/vieux-tarifs', 'to' => '/contact', 'code' => '301', 'proposal' => $qr['proposal'] ?? '']);
+    check('redirection ajoutée par la personne', $v->req('GET', '/vieux-tarifs')['status'] === 301 && !is_file($copy . '/data/ai/site/' . ($qr['proposal'] ?? 'x') . '.php'));
+    check('cible sans contenu connu : signalée au modèle', isset($call('propose_redirect', ['from' => '/ancien', 'to' => '/nulle-part'])['data']['warning']));
+    check('connexion « apparence seule » : structure toujours refusée', ($json($rpc('tools/call', ['name' => 'propose_menu', 'arguments' => ['menu' => 'main', 'items' => [['target' => 'blog']]]], $tokD['access_token']))['error']['code'] ?? 0) === -32602);
+
+    // ── 2.6 : journal du connecteur, commandes, outils des fonctions ──
+    $logPage = $c->req('GET', '/gestion/settings?tab=ai')['body'];
+    check('journal du connecteur : écritures et propositions listées avec leur lien', str_contains($logPage, 'Dernières actions du connecteur') && str_contains($logPage, 'Apparence proposée')
+        && str_contains($logPage, 'Menu proposé') && str_contains($logPage, 'Brouillon créé') && str_contains($logPage, 'Mise en page préparée') && str_contains($logPage, 'Four à bois')
+        && str_contains($logPage, 'href="/gestion/redirects?proposal='));
+    $logRaw = (string) file_get_contents($copy . '/data/ai/mcp-log.php');
+    check('journal : ni lecture ni texte envoyé par le modèle', !str_contains($logRaw, 'get_content') && !str_contains($logRaw, 'get_design') && !str_contains($logRaw, 'Three hours at the wheel'));
+    $prompts = array_column($json($rpc('prompts/list'))['result']['prompts'] ?? [], null, 'name');
+    check('commandes prêtes à l’emploi : titres traduits, arguments déclarés', array_keys($prompts) === ['new_article', 'improve_page', 'site_audit', 'redesign'] && $prompts['new_article']['title'] === 'Nouvel article'
+        && ($prompts['new_article']['arguments'][0] ?? []) === ['name' => 'topic', 'description' => 'Sujet de l’article', 'required' => true] && !isset($prompts['new_article']['text']), json_encode(array_keys($prompts)));
+    $got = $json($rpc('prompts/get', ['name' => 'new_article', 'arguments' => ['topic' => 'Le raku pour débutants']]));
+    check('commande : déroulé rendu avec l’argument', str_contains((string) ($got['result']['messages'][0]['content']['text'] ?? ''), 'Le raku pour débutants')
+        && str_contains((string) ($got['result']['messages'][0]['content']['text'] ?? ''), 'create_draft') && ($got['result']['messages'][0]['role'] ?? '') === 'user');
+    check('commande : argument obligatoire manquant ou nom inconnu refusés', ($json($rpc('prompts/get', ['name' => 'new_article']))['error']['code'] ?? 0) === -32602
+        && ($json($rpc('prompts/get', ['name' => 'inconnue']))['error']['code'] ?? 0) === -32602);
+    $c->req('POST', '/gestion/extensions', $c->token($c->req('GET', '/gestion/extensions')['body']) + ['action' => 'add', 'id' => 'planning']);
+    $c->req('POST', '/gestion/extensions', $c->token($c->req('GET', '/gestion/extensions')['body']) + ['action' => 'add', 'id' => 'ai-visits']);
+    $toolsX = array_column($json($rpc('tools/list'))['result']['tools'] ?? [], null, 'name');
+    check('fonctions actives : leurs outils s’ajoutent au connecteur', isset($toolsX['get_plan'], $toolsX['add_plan_idea'], $toolsX['get_ai_visits']) && $toolsX['get_plan']['annotations']['readOnlyHint'] === true
+        && $toolsX['add_plan_idea']['annotations']['readOnlyHint'] === false && ($toolsX['get_ai_visits']['inputSchema']['properties']['days']['enum'] ?? []) === ['30', '7', '90'], implode(' ', array_keys($toolsX)));
+    $idea = $call('add_plan_idea', ['title' => 'Le raku pour <b>débutants</b>', 'date' => '2031-05-05', 'keyword' => 'raku débutant', 'inconnu' => 'x']);
+    check('add_plan_idea : idée ajoutée au planning (texte nettoyé), jamais un article', $idea['error'] === false && in_array('Le raku pour débutants', array_column($siteData('plan')['items'] ?? [], 'title'), true)
+        && !isset($idea['data']['log']) && str_ends_with((string) ($idea['data']['review_url'] ?? ''), '/gestion/x/planning'), $idea['text']);
+    check('add_plan_idea : date invalide refusée', $call('add_plan_idea', ['title' => 'Autre idée', 'date' => '05/05/2031'])['error'] === true);
+    $plan = $call('get_plan');
+    check('get_plan : idées et leur état', $plan['error'] === false && in_array('Le raku pour débutants', array_column((array) ($plan['data']['ideas'] ?? []), 'title'), true)
+        && in_array('idea', array_column((array) ($plan['data']['ideas'] ?? []), 'state'), true), $plan['text']);
+    $bots = $call('get_ai_visits', ['days' => '7']);
+    check('get_ai_visits : rapport des robots d’IA', $bots['error'] === false && ($bots['data']['days'] ?? 0) === 7 && isset($bots['data']['by_purpose']['user_questions'], $bots['data']['published_never_read']), $bots['text']);
+    check('accord : fonctions qui apportent des outils annoncées', str_contains($c->req('GET', $auth())['body'], 'Utiliser les outils des fonctions actives') && str_contains($c->req('GET', $auth())['body'], 'Planning éditorial'));
+    check('commandes : l’audit s’appuie sur les outils présents', str_contains((string) ($json($rpc('prompts/get', ['name' => 'site_audit']))['result']['messages'][0]['content']['text'] ?? ''), 'get_ai_visits'));
 
     // Publication automatique : désactivée par défaut, puis activée pour le site et acceptée par une nouvelle connexion.
     check('publication automatique désactivée : outil absent, appel refusé', !isset($tools['publish_content'])

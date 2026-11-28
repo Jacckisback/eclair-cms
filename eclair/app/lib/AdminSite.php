@@ -33,9 +33,19 @@ final class AdminSite
             }
             return $item + ['title' => $item['url'] ?? '', 'kind' => t('Lien')];
         };
+        $menus = ['main' => Menus::raw('main'), 'footer' => Menus::raw('footer')];
+        // Menu proposé par Claude ou ChatGPT (connecteur MCP) : montré à la place de l'actuel, appliqué seulement à l'enregistrement.
+        $proposed = SiteTools::pending('menu', Req::query('proposal'));
+        if ($proposed && in_array($proposed['data']['name'] ?? '', Menus::NAMES, true) && is_array($proposed['data']['items'] ?? null)) {
+            $menus[$proposed['data']['name']] = array_values(array_filter($proposed['data']['items'], 'is_array'));
+        } else {
+            $proposed = null;
+        }
         Admin::view('menus', [
-            'menus' => ['main' => array_map($resolve, Menus::raw('main')), 'footer' => array_map($resolve, Menus::raw('footer'))],
+            'menus' => ['main' => array_map($resolve, $menus['main']), 'footer' => array_map($resolve, $menus['footer'])],
             'options' => $options,
+            'proposed' => $proposed,
+            'gone' => $proposed === null && Req::query('proposal') !== '',
         ], t('Menus'));
     }
 
@@ -46,18 +56,32 @@ final class AdminSite
             foreach (Menus::NAMES as $name) {
                 Menus::save($name, is_array($payload[$name] ?? null) ? $payload[$name] : []);
             }
+            SiteTools::done('menu', Req::input('proposal'));
         }
         Admin::back('menus', t('Menus enregistrés.'));
     }
 
     public static function categories(array $user): never
     {
+        // Catégorie proposée par le connecteur MCP : le formulaire de création est prérempli, rien n'existe avant « Enregistrer ».
+        $proposed = SiteTools::pending('category', Req::query('proposal'));
+        $edit = Categories::get(Req::query('edit'));
+        $kind = Req::query('kind') === 'product' ? 'product' : 'post';
+        if ($proposed && !$edit) {
+            $edit = ['id' => '', 'slug' => '', 'name' => (string) ($proposed['data']['name'] ?? ''), 'description' => (string) ($proposed['data']['description'] ?? ''),
+                'seo_title' => (string) ($proposed['data']['seo_title'] ?? '')];
+            $kind = ($proposed['data']['kind'] ?? '') === 'product' && Shop::enabled() ? 'product' : 'post';
+        } else {
+            $proposed = null;
+        }
         Admin::view('categories', [
             'categories' => Categories::all(),
             'counts' => Categories::counts('post') + Categories::counts('product'),
-            'edit' => Categories::get(Req::query('edit')),
+            'edit' => $edit,
             'shop' => Shop::enabled() || Categories::of('product'),
-            'kind' => Req::query('kind') === 'product' ? 'product' : 'post',
+            'kind' => $kind,
+            'proposed' => $proposed,
+            'gone' => $proposed === null && Req::query('proposal') !== '',
         ], t('Catégories'));
     }
 
@@ -82,6 +106,7 @@ final class AdminSite
         } catch (\RuntimeException $e) {
             Admin::back('categories', $e->getMessage(), 'bad');
         }
+        SiteTools::done('category', Req::input('proposal'));
         Admin::back('categories', t('Catégorie enregistrée.'));
     }
 
@@ -105,7 +130,9 @@ final class AdminSite
 
     public static function redirects(array $user): never
     {
-        Admin::view('redirects', ['redirects' => array_reverse(Redirects::listing())], t('Redirections'));
+        // Redirection proposée par le connecteur MCP : le formulaire d'ajout est prérempli, rien n'est ajouté avant le clic.
+        $proposed = SiteTools::pending('redirect', Req::query('proposal'));
+        Admin::view('redirects', ['redirects' => array_reverse(Redirects::listing()), 'proposed' => $proposed, 'gone' => $proposed === null && Req::query('proposal') !== ''], t('Redirections'));
     }
 
     /** Robots IA : quelles IA lisent le site, quelles pages, pour quel usage (journal noté par index.php). */
@@ -136,6 +163,7 @@ final class AdminSite
             Admin::back('redirects', t('Indique une ancienne adresse et une nouvelle.'), 'bad');
         }
         Cache::purge();
+        SiteTools::done('redirect', Req::input('proposal'));
         Admin::back('redirects', t('Redirection ajoutée.'));
     }
 }

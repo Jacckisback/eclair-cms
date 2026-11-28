@@ -58,6 +58,32 @@ return new class {
         return count(array_filter(Plan::all(), fn (array $i): bool => in_array(Plan::state($i), ['idea', 'draft'], true)));
     }
 
+    /** Outil get_plan du connecteur MCP : les idées et ce qu'elles sont devenues. */
+    public function mcpPlan(array $args, array $user, array $ctx): array
+    {
+        $index = \Eclair\Content::index();
+        $out = [];
+        foreach (array_slice(Plan::all(), 0, 120, true) as $i) {
+            $out[] = array_filter(['id' => $i['id'], 'date' => $i['date'], 'title' => $i['title'], 'keyword' => $i['keyword'], 'brief' => $i['brief'], 'category' => $i['category'],
+                'state' => Plan::state($i, $index), 'content_id' => $i['content']], static fn (string $v): bool => $v !== '');
+        }
+        return ['ideas' => $out, 'total' => count(Plan::all()), 'room_left' => max(0, Plan::MAX - count(Plan::all())), 'today' => date('Y-m-d')];
+    }
+
+    /** Outil add_plan_idea du connecteur MCP : une idée de plus, jamais un article (paramètres déjà nettoyés par le noyau). */
+    public function mcpIdea(array $args, array $user, array $ctx): array
+    {
+        if ($args['date'] !== '' && Plan::day($args['date']) === '') {
+            return ['error' => 'Invalid date: use YYYY-MM-DD, or leave it out.'];
+        }
+        $idea = Plan::put(['title' => $args['title'], 'keyword' => $args['keyword'], 'brief' => $args['brief'], 'date' => $args['date'], 'category' => $args['category'], 'source' => 'ai']);
+        if (is_string($idea)) {
+            return ['error' => $idea];
+        }
+        return ['done' => 'Idea added to the editorial calendar (not written, not published).', 'id' => $idea['id'], 'title' => $idea['title'], 'date' => $idea['date'],
+            'log' => $idea['title'], 'review' => 'x/planning'];
+    }
+
     /** Pour Discover : idées existantes, ajout d'une idée, planning plein. */
     public function all(): array
     {

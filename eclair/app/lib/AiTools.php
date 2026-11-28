@@ -17,6 +17,8 @@ final class AiTools
     private const MAX_DRAFTS = 4;
     private const MAX_IMAGES = 3;
     private const MAX_UPDATES = 8;
+    /** Opérations de mise en page par appel de update_sections. */
+    private const MAX_OPERATIONS = 20;
     private const KEEP_DAYS = 14; // annulations et propositions en attente
     /** Annulations et propositions gardées au plus (les plus récentes) : leur dossier reste petit et vite parcouru. */
     private const MAX_KEEP = 1000;
@@ -87,6 +89,7 @@ final class AiTools
                     'faq' => $qa,
                     'team' => ['type' => 'array', 'items' => $person, 'description' => 'Team members block (pages, optional)'],
                     'lang' => $str('Content language code if different from the site language (optional)'),
+                    'translation_of' => $str('Optional: id of the content of the same type that this draft translates into "lang". Both are then linked as translations of each other (hreflang once published)'),
                 ] + ($shop ? ['product' => $product] : []), 'required' => ['type', 'title'], 'additionalProperties' => false],
             ],
             [
@@ -108,6 +111,22 @@ final class AiTools
                     'faq' => $qa,
                     'team_member' => $person,
                 ] + ($shop ? ['product' => ['description' => 'Products only: fields to change (price, availability, payment link…), only with values given by the user'] + $product] : []), 'required' => ['id', 'note'], 'additionalProperties' => false],
+            ],
+            [
+                'name' => 'update_sections',
+                'description' => 'Change the layout of an existing page or article, section by section: replace, insert, move or remove a section (banner, features, FAQ, button, paragraph…). '
+                    . 'Positions are those of the "sections" list returned by get_content; operations apply in order, each one to the result of the previous one, and the result returns the new list. '
+                    . 'Same rule as update_content: a draft is updated directly (the user can undo), published content gets a proposal. To rewrite a sentence, use update_content instead.',
+                'schema' => ['type' => 'object', 'properties' => [
+                    'id' => $str(),
+                    'note' => $str('What you change, in the user\'s language, under 12 words'),
+                    'operations' => ['type' => 'array', 'description' => 'At most ' . self::MAX_OPERATIONS . ' operations', 'items' => ['type' => 'object', 'properties' => [
+                        'action' => ['type' => 'string', 'enum' => ['replace', 'insert', 'move', 'remove']],
+                        'position' => ['type' => 'integer', 'description' => 'Position of the section, starting at 1. insert: the position the new section takes (0 or beyond the last one: at the end)'],
+                        'to' => ['type' => 'integer', 'description' => 'move only: the position the section takes'],
+                        'section' => ['description' => 'replace and insert: the new section'] + self::sectionSchema(),
+                    ], 'required' => ['action', 'position'], 'additionalProperties' => false]],
+                ], 'required' => ['id', 'note', 'operations'], 'additionalProperties' => false],
             ],
             [
                 'name' => 'find_media',
@@ -147,7 +166,7 @@ final class AiTools
             'get_migration' => t('Lecture du bilan de migration…'),
             'get_content' => t('Lecture du contenu…'),
             'create_draft' => t('Rédaction du brouillon…'),
-            'update_content' => t('Préparation des modifications…'),
+            'update_content', 'update_sections' => t('Préparation des modifications…'),
             'find_media' => t('Recherche dans la médiathèque…'),
             'generate_image' => t('Création de l’image (10 à 60 secondes)…'),
             default => t('Travail en cours…'),
@@ -170,10 +189,11 @@ final class AiTools
                 'get_migration' => ['result' => Extensions::invoke('wordpress', 'migration') ?? ['error' => 'No finished WordPress import on this site.'], 'card' => null, 'error' => false],
                 'get_content' => self::read($in, $ctx),
                 'create_draft' => self::create($in, $ctx),
-                'update_content' => self::update($in, $ctx),
+                'update_content' => self::update(array_diff_key($in, ['operations' => 1]), $ctx),
+                'update_sections' => self::update(['id' => $in['id'] ?? '', 'note' => $in['note'] ?? '', 'operations' => is_array($in['operations'] ?? null) ? $in['operations'] : []], $ctx),
                 'find_media' => ['result' => self::findMedia((string) ($in['query'] ?? '')), 'card' => null, 'error' => false],
                 'generate_image' => self::image($in, $ctx),
-                default => self::fail('Unknown tool "' . $name . '". Available: search_content, get_content, create_draft, update_content, find_media'
+                default => self::fail('Unknown tool "' . $name . '". Available: search_content, get_content, create_draft, update_content, update_sections, find_media'
                     . (Ai::imager() !== '' ? ', generate_image' : '') . '.'),
             };
         } catch (\RuntimeException $e) {
@@ -243,7 +263,29 @@ final class AiTools
             'summary' => $item['summary'], 'keyword' => $item['seo']['keyword'], 'seo_title' => $item['seo']['title'],
             'seo_description' => $item['seo']['description'], 'image' => $item['image'],
             'markdown' => mb_substr(Markdown::fromBlocks($item['blocks']), 0, 24000),
+            'sections' => self::outline($item['blocks']),
         ] + (isset($item['product']) ? ['product' => $item['product']] : []), 'card' => null, 'error' => false];
+    }
+
+    /** Plan d'un contenu pour update_sections : « position. type : début du texte », une ligne par bloc (200 au plus). */
+    public static function outline(array $blocks): array
+    {
+        $out = [];
+        foreach (array_slice(array_values($blocks), 0, 200) as $i => $b) {
+            $text = match ($b['type'] ?? '') {
+                'list' => implode(' · ', array_map('strval', (array) ($b['items'] ?? []))),
+                'faq' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'q')),
+                'features' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'title')),
+                'team' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'name')),
+                'image' => (string) ($b['alt'] ?? ''),
+                'button' => ($b['text'] ?? '') . ' → ' . ($b['url'] ?? ''),
+                'video' => (string) ($b['url'] ?? ''),
+                default => (string) ($b['title'] ?? '') . ' ' . (is_string($b['text'] ?? null) ? $b['text'] : ''),
+            };
+            $text = excerpt(plain($text), 70);
+            $out[] = ($i + 1) . '. ' . ($b['type'] ?? '?') . ($b['type'] === 'heading' ? ' ' . (int) ($b['level'] ?? 2) : '') . ($text !== '' ? ': ' . $text : '');
+        }
+        return $out;
     }
 
     private static function findMedia(string $query): array
@@ -317,7 +359,24 @@ final class AiTools
         $category = (string) ($in['category'] ?? '');
         $lang = (string) ($in['lang'] ?? '');
         $image = (string) ($in['image'] ?? '');
-        return Content::save([
+        // Traduction d'un contenu existant : même type, autre langue ; les deux sont reliés (hreflang une fois en ligne).
+        $of = preg_replace('/[^a-z0-9]/', '', (string) ($in['translation_of'] ?? '')) ?? '';
+        if ($of !== '') {
+            $original = Content::brief($of);
+            if (!$original || $original['type'] !== $type) {
+                return 'translation_of: no ' . $type . ' with id "' . $of . '". Use search_content to find the id of the content to translate.';
+            }
+            if (!isset(Content::LANGS[$lang]) || $lang === $original['lang']) {
+                return 'translation_of: set "lang" to the language of this translation (' . implode(', ', array_keys(Content::LANGS)) . '), different from the original (' . $original['lang'] . ').';
+            }
+            // Brouillons compris (Content::translations ne connaît que les traductions en ligne).
+            foreach ($original['tgroup'] !== '' ? Content::index() : [] as $other) {
+                if ($other['tgroup'] === $original['tgroup'] && $other['lang'] === $lang) {
+                    return 'This content already has a translation in "' . $lang . '" (id ' . $other['id'] . '): change that one with update_content.';
+                }
+            }
+        }
+        $saved = Content::save([
             'type' => $type,
             'status' => 'draft',
             'title' => $title,
@@ -333,6 +392,11 @@ final class AiTools
             'options' => ['toc' => 'auto', 'hide_title' => ($layout[0]['type'] ?? '') === 'hero' && $blocks[0] === $layout[0]],
             'product' => $type === 'product' && is_array($in['product'] ?? null) ? $in['product'] : [],
         ], $user);
+        if ($of !== '') {
+            Content::linkTranslation($saved['id'], $of);
+            $saved = Content::get($saved['id']) ?? $saved;
+        }
+        return $saved;
     }
 
     /** Le site a-t-il atteint le nombre de brouillons au-delà duquel l'IA n'en crée plus (MAX_SITE_DRAFTS) ? */
@@ -350,17 +414,17 @@ final class AiTools
         $str = static fn (string $d = ''): array => $d === '' ? ['type' => 'string'] : ['type' => 'string', 'description' => $d];
         $obj = static fn (array $props, string $d = ''): array => ['type' => 'object', 'properties' => $props, 'required' => array_keys($props), 'additionalProperties' => false]
             + ($d !== '' ? ['description' => $d] : []);
-        $types = array_merge(['hero', 'features', 'heading', 'paragraph', 'list', 'callout', 'faq', 'button', 'team', 'contact', 'posts'],
+        $types = array_merge(['hero', 'features', 'heading', 'paragraph', 'list', 'callout', 'quote', 'faq', 'button', 'team', 'contact', 'posts', 'video', 'divider'],
             Shop::enabled() ? ['products'] : [], Media::all() ? ['image'] : []);
         return $obj([
             'type' => ['type' => 'string', 'enum' => $types],
-            'title' => $str('hero, features, faq, team, posts, products, contact: section title; heading: its text; callout: its title (optional); image: alternative text'),
-            'text' => $str('Markdown inline (**bold**, *italic*, [link](/path)). paragraph and callout: the text; hero: the lead sentence; image: the caption'),
+            'title' => $str('hero, features, faq, team, posts, products, contact: section title; heading: its text; callout: its title (optional); quote: its author (optional); image: alternative text'),
+            'text' => $str('Markdown inline (**bold**, *italic*, [link](/path)). paragraph, callout and quote: the text; hero: the lead sentence; image and video: the caption'),
             'style' => $str('heading: "2" or "3"; list: "ul" or "ol"; callout: tip, info, warning, success or note; button: primary or secondary; else empty'),
             'items' => ['type' => 'array', 'description' => 'features: title, text, icon (one emoji); faq: title = question, text = answer; list: text; team: title = name, role, text = short bio',
                 'items' => $obj(['title' => $str(), 'text' => $str(), 'icon' => $str(), 'role' => $str()])],
             'button' => $str('hero, button, contact: button label'),
-            'url' => $str('hero, button: link, the path of an existing page (e.g. /contact)'),
+            'url' => $str('hero, button: link, the path of an existing page (e.g. /contact); video: address of a YouTube or Vimeo video given by the user'),
             'button2' => $str('hero: second button label'),
             'url2' => $str('hero: second button link'),
             'media' => $str('hero, image: media id received from the site, never invented; else empty'),
@@ -393,6 +457,9 @@ final class AiTools
                 'paragraph' => ['type' => 'paragraph', 'text' => $md($s['text'] ?? '')],
                 'list' => ['type' => 'list', 'style' => $f('style'), 'items' => $each(fn ($i) => $md(($i['text'] ?? '') ?: ($i['title'] ?? '')))],
                 'callout' => ['type' => 'callout', 'variant' => $f('style'), 'title' => $f('title'), 'text' => $md($s['text'] ?? '')],
+                'quote' => ['type' => 'quote', 'text' => $md($s['text'] ?? ''), 'cite' => $f('title')],
+                'video' => ['type' => 'video', 'url' => $f('url'), 'caption' => $f('text')],
+                'divider' => ['type' => 'divider'],
                 'faq' => ['type' => 'faq', 'title' => $f('title'), 'items' => $each(fn ($i) => ['q' => $plain($i['title'] ?? ''), 'a' => $md($i['text'] ?? '')])],
                 'button' => ['type' => 'button', 'text' => $f('button') ?: $f('title'), 'url' => $f('url'), 'style' => $f('style'), 'align' => 'center'],
                 'team' => ['type' => 'team', 'title' => $f('title'), 'items' => $each(fn ($i) => ['name' => $plain($i['title'] ?? ''), 'role' => $plain($i['role'] ?? ''), 'bio' => $md($i['text'] ?? '')])],
@@ -459,14 +526,17 @@ final class AiTools
         if (!$item) {
             return self::fail('No content with id "' . $id . '". Use search_content to find ids.');
         }
-        [$changed, $labels, $missing] = self::apply($item, $in);
+        [$changed, $labels, $missing, $problems] = self::apply($item, $in);
+        if ($problems) {
+            return self::fail('Nothing changed. ' . implode(' ', $problems) . ' Current sections: ' . implode(' | ', self::outline($item['blocks'])));
+        }
         if (!$labels) {
             return self::fail($missing ? 'Nothing changed: these passages were not found word for word in the visible text, or they cover only part of a link or of a formatted phrase: "'
                 . implode('", "', $missing) . '". Copy the exact text from get_content, including whole links and whole bold or italic phrases.'
                 : 'Nothing to change: send at least one field to modify.');
         }
         $note = Sanitize::text($in['note'] ?? '', 120);
-        $warn = $missing ? ['not_found' => $missing] : [];
+        $warn = ($missing ? ['not_found' => $missing] : []) + (isset($in['operations']) ? ['sections' => self::outline($changed['blocks'])] : []);
         $built = Content::build($changed, $ctx['user'], $item['id'] !== '' ? Content::get($item['id']) : null);
         $scores = ['seo_score' => $built['score']['seo'], 'geo_score' => $built['score']['geo']];
         // Plusieurs modifications du même contenu dans un tour : une seule carte, qui les récapitule toutes.
@@ -698,10 +768,76 @@ final class AiTools
                 $labels[] = t('Fiche produit (prix, disponibilité, paiement…)');
             }
         }
+        $problems = [];
+        if (!empty($in['operations']) && is_array($in['operations'])) {
+            [$blocks, $done, $problems] = self::layout($blocks, $in['operations']);
+            foreach ($problems ? [] : array_filter($done) as $k => $count) {
+                $labels[] = match ($k) {
+                    'replace' => t('{n} section(s) remplacée(s)', ['n' => $count]),
+                    'insert' => t('{n} section(s) ajoutée(s)', ['n' => $count]),
+                    'move' => t('{n} section(s) déplacée(s)', ['n' => $count]),
+                    default => t('{n} section(s) retirée(s)', ['n' => $count]),
+                };
+            }
+            // Le bandeau en tête de page porte le H1 : si la tête change, le titre de la page réapparaît ou s'efface avec elle.
+            if (!$problems && isset($item['options']['hide_title'])) {
+                $was = ($item['blocks'][0]['type'] ?? '') === 'hero';
+                $now = ($blocks[0]['type'] ?? '') === 'hero';
+                if ($was !== $now) {
+                    $item['options']['hide_title'] = $now;
+                }
+            }
+        }
         $item['blocks'] = Blocks::normalize($blocks);
         // Données au format de l'éditeur : la date existante est conservée telle quelle.
         $item['date'] = '';
-        return [$item, $labels, $missing];
+        return [$item, $labels, $missing, $problems];
+    }
+
+    /**
+     * Opérations de mise en page (update_sections), appliquées dans l'ordre à la liste des blocs. Tout ou rien : à la première
+     * opération impossible, rien n'est gardé. Renvoie [blocs, nombre par action, problèmes expliqués au modèle].
+     */
+    private static function layout(array $blocks, array $operations): array
+    {
+        $blocks = array_values($blocks);
+        $done = ['replace' => 0, 'insert' => 0, 'move' => 0, 'remove' => 0];
+        $n = 0;
+        foreach (array_slice($operations, 0, self::MAX_OPERATIONS) as $op) {
+            $n++;
+            $action = is_array($op) ? (string) ($op['action'] ?? '') : '';
+            $count = count($blocks);
+            $at = is_array($op) && is_numeric($op['position'] ?? null) ? (int) $op['position'] : -1;
+            $new = null;
+            if (in_array($action, ['replace', 'insert'], true)) {
+                $new = self::sections([is_array($op['section'] ?? null) ? $op['section'] : []])[0] ?? null;
+                if ($new === null) {
+                    return [$blocks, $done, ['Operation ' . $n . ' (' . $action . '): the section is empty or invalid (unknown type, missing text, unknown image or unsafe link).']];
+                }
+            }
+            if ($action === 'insert') {
+                array_splice($blocks, $at < 1 || $at > $count ? $count : $at - 1, 0, [$new]);
+            } elseif (!isset($done[$action]) || $at < 1 || $at > $count) {
+                return [$blocks, $done, [isset($done[$action]) ? 'Operation ' . $n . ' (' . $action . '): there is no section at position ' . $at . ' (1 to ' . $count . ').'
+                    : 'Operation ' . $n . ': unknown action; use replace, insert, move or remove.']];
+            } elseif ($action === 'replace') {
+                $blocks[$at - 1] = $new;
+            } elseif ($action === 'remove') {
+                array_splice($blocks, $at - 1, 1);
+            } else {
+                $to = is_numeric($op['to'] ?? null) ? max(1, min($count, (int) $op['to'])) : 0;
+                if ($to === 0 || $to === $at) {
+                    return [$blocks, $done, ['Operation ' . $n . ' (move): "to" must be another position, from 1 to ' . $count . '.']];
+                }
+                $moved = array_splice($blocks, $at - 1, 1);
+                array_splice($blocks, $to - 1, 0, $moved);
+            }
+            $done[$action]++;
+        }
+        if ($blocks === []) {
+            return [$blocks, $done, ['A content cannot be left without any section.']];
+        }
+        return [$blocks, $done, []];
     }
 
     /**
