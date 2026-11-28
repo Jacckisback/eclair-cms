@@ -2,6 +2,32 @@
 
 All notable changes to Éclair CMS are recorded here. Release notes for each version, with screenshots and upgrade instructions, are published on [GitHub Releases](https://github.com/Jacckisback/eclair-cms/releases).
 
+## 2.6.0 — unreleased
+
+**Your AI can now steer the whole site, not only write for it, and it still changes nothing without you.** Through the MCP connector, Claude or ChatGPT can propose a new look, rearrange the sections of a page, prepare menus, categories and redirects, and read Éclair's own analysis. Every one of these is a proposal that opens in the usual screen of the administration, where you check it and save it. This release also adds webhooks, a third role, a shareable preview link, and the precise business type in structured data. A site that turns none of this on behaves as in 2.5.0, and its public pages do not change by a byte.
+
+### Added
+
+- **Design through the MCP connector** (`get_design`, `propose_design`): the AI reads the current look and the allowed values (five colours, the heading typefaces, the layout choices, the shipped directions and the method), then proposes one art direction. Never CSS: only Éclair's own settings, validated by `Design::normalize`, which corrects the contrasts (WCAG) and tells the AI which colours it adjusted. The proposal opens in Settings › Appearance as the selected card, shown in the live preview on the real pages; it is applied only when the person saves. Administrators only.
+- **Site structure through the connector** (`get_structure`, `propose_menu`, `propose_category`, `propose_redirect`): the proposal opens in Menus, Categories or Redirects with the usual form prefilled. A redirect is never proposed from the address of a published page or from a reserved address.
+- **Separate rights per connection**: the consent screen now lists two optional rights next to writing, "Propose a new look" and "Propose menus, categories and redirects", as checkboxes ticked when the account holds the matching right. The rights of each connection are shown in Settings › AI assistant; an account that loses a right takes it away from its applications at once. A connection made before 2.6 has none of them: reconnect the application.
+- **`update_sections`** (connector and built-in assistant): replace, insert, move or remove a section of an existing page or article (banner, features, FAQ, button, quote, video, divider…). `get_content` now returns the numbered outline of the sections. Same rule as `update_content`: a draft is updated (undoable), published content gets a proposal. A banner removed from the top brings the page title back as the H1.
+- **`get_analysis`**: the SEO, GEO and Design scores of a content and every point to fix, as the editor shows them; without an id, the published contents with the lowest scores.
+- **Linked translations**: `create_draft` takes `translation_of`, which links the draft to its original (hreflang once both are online).
+- **Tools declared by features**: a feature's manifest can add tools to the connector (`mcp[]`: name, description, handler, right, declarative parameters cleaned by the core). Shipped: AI crawlers (`get_ai_visits`) and Editorial calendar (`get_plan`, `add_plan_idea`). The names of the core tools are reserved.
+- **Ready-made commands** (MCP prompts): New article, Improve a page, Site audit, New look, Finish the migration, each written for the tools the connection really holds.
+- **Connector log**: Settings › AI assistant lists the latest things the connector wrote or proposed (application, account, time, link). Reads are not logged, and the text sent by the AI is never copied there.
+- **Events for features** (`events[]` in the manifest): `content.published`, `content.updated`, `content.unpublished`, `content.scheduled`, `content.deleted`, `message.received`. Listeners are called after the response; nothing is read when no feature listens; a bulk import triggers nothing.
+- **Webhooks** (shipped feature, off until added): a signed JSON `POST` (HMAC-SHA256 in `X-Eclair-Signature`) to a public `https://` address for each ticked event, for Make, Zapier, n8n or a script. One attempt, 5 seconds at most, redirects never followed, 120 deliveries per hour at most, never to the server itself or a private network. Scheduled articles are announced when they go online. The signing key is kept outside backups; the page lists the last 30 deliveries.
+- **Contributor role**: writes and edits drafts and uploads images; cannot publish, schedule, change, unpublish or delete content that is online, change or delete an image, or see messages and settings. The rule lives in `Content::save`, so it holds on every path (editor, API, AI assistant, MCP connector, features). The editor hides "Publish" for this role.
+- **Shareable preview link**: in the editor of a saved draft or scheduled content, "Share preview" creates a secret link valid for 7 days, shown once, revocable, one per content. Only the SHA-256 of the token is stored (outside backups); a wrong, expired or revoked token gets the site's ordinary 404; ten refused addresses in ten minutes block that network for fifteen; the page is never cached, `noindex`, `no-referrer`, without session or cookie. Not available to contributors.
+- **Precise business type**: Settings › SEO › Address and opening hours offers 24 activities (restaurant, bakery, plumber, hair salon…), emitted as the schema.org sub-type of `LocalBusiness`. Without a choice, nothing changes.
+
+### Changed
+
+- The AI-crawler log no longer records technical `/_eclair/…` addresses.
+- The outbound-address check (https, public host, pinned IP) moved from `AiImage` to `Net::pin`, shared with webhooks.
+
 ## 2.5.0 — 2026-11-20
 
 **News sites can now be fed without you: the MCP connector can publish the articles it writes, if you allow it.** Scheduled tasks in Claude or ChatGPT research, write, illustrate and publish, while the site itself checks each article before it goes online. Off by default: a site that does not turn the option on behaves exactly as in 2.4.0.
