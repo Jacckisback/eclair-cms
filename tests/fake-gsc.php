@@ -33,8 +33,10 @@ $reply = static function (int $status, array $data, array $headers = []): never 
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
 };
-$fail = static fn (int $status, string $reason, string $message, string $state): never
-    => $reply($status, ['error' => ['code' => $status, 'message' => $message, 'errors' => [['message' => $message, 'domain' => 'global', 'reason' => $reason]], 'status' => $state]]);
+// Fonction classique, pas fléchée : PHP 8.1 refuse une fonction fléchée au type de retour « never » (erreur de compilation).
+$fail = static function (int $status, string $reason, string $message, string $state) use ($reply): never {
+    $reply($status, ['error' => ['code' => $status, 'message' => $message, 'errors' => [['message' => $message, 'domain' => 'global', 'reason' => $reason]], 'status' => $state]]);
+};
 $b64 = static fn (string $s): string => (string) base64_decode(strtr($s, '-_', '+/'), true);
 
 /* ─────────────── Jeton : POST /token (grant_type=jwt-bearer, assertion=<JWT>) ─────────────── */
