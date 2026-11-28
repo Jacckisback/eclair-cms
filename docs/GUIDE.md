@@ -705,7 +705,7 @@ Limites : les liens ajoutés par un thème du site ne sont pas lus, et l'ancre d
 - Ce sont des **arrivées, pas des visiteurs uniques** : une personne qui revient trois fois compte trois fois.
 - Le chiffre des **assistants IA est un minimum** : certaines applications n'indiquent pas d'où vient le clic, et l'arrivée est alors rangée en « accès direct ». Les réponses IA intégrées à Google ou à Bing arrivent, elles, comme des visites de moteur de recherche.
 - Tes propres visites ne sont pas comptées tant que tu es connecté à l'administration.
-- Pour reconnaître tes campagnes, ajoute `?utm_source=lettre` (ou un autre mot) à tes liens : ce mot apparaît dans les sources.
+- Pour reconnaître tes campagnes, ajoute `?utm_source=newsletter` (ou un autre mot) à tes liens : ce mot apparaît dans les sources.
 
 Ce sont des ordres de grandeur, pas une mesure d'audience certifiée.
 
