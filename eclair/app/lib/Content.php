@@ -324,6 +324,19 @@ final class Content
         }
     }
 
+    /**
+     * Tous les contenus un par un, en ligne ou non (brouillons, programmés), dans l'ordre de l'index : l'essentiel de chacun
+     * (voir brief()), sans lire l'index complet. Pour l'audit du site, qui doit reconnaître un lien vers un brouillon.
+     *
+     * @return \Generator<int, array>
+     */
+    public static function each(): \Generator
+    {
+        foreach (self::rows() as $r) {
+            yield self::briefOf($r);
+        }
+    }
+
     /** Adresses des traductions en ligne d'un contenu (langue → chemin), sans lire leurs fichiers ; [] s'il n'en a pas d'autre. */
     public static function alternates(array $entry): array
     {
