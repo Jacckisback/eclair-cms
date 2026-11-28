@@ -10,7 +10,7 @@ Tout ce qu'il faut savoir pour installer, utiliser, sécuriser et maintenir Écl
 
 1. [Installation](#installation)
 2. [Fonctionnalités en détail](#fonctionnalités-en-détail)
-3. [Utiliser Éclair au quotidien](#utiliser-éclair-au-quotidien) (dont le [lien d'aperçu d'un brouillon](#faire-relire-un-brouillon-sans-créer-de-compte) et [Les trois rôles](#les-trois-rôles))
+3. [Utiliser Éclair au quotidien](#utiliser-éclair-au-quotidien) (dont le [lien d'aperçu d'un brouillon](#faire-relire-un-brouillon-sans-créer-de-compte), [Les trois rôles](#les-trois-rôles) et les [clés d'accès](#se-connecter-sans-mot-de-passe-clé-daccès))
 4. [Mode Visuel](#mode-visuel)
 5. [Directions artistiques](#directions-artistiques) (dont les [Retouches en un clic](#retouches-en-un-clic), [Imagine ma direction avec l'IA](#imagine-ma-direction-avec-lia) et le [Score Design](#score-design))
 6. [Thèmes](#thèmes)
@@ -19,11 +19,12 @@ Tout ce qu'il faut savoir pour installer, utiliser, sécuriser et maintenir Écl
 9. [Connecteur MCP (Claude et ChatGPT)](#connecteur-mcp-claude-et-chatgpt) (dont [Apparence, menus, catégories et redirections](#apparence-menus-catégories-et-redirections))
 10. [Liens internes : l'audit de tout ton site](#liens-internes--laudit-de-tout-ton-site)
 11. [Visites : d'où viennent tes visiteurs](#visites--doù-viennent-tes-visiteurs)
-12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
-13. [Sécurité](#sécurité)
-14. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
-15. [Dépannage](#dépannage) (dont [Nginx](#nginx))
-16. [Pour les développeurs](#pour-les-développeurs)
+12. [Google Search Console : tes requêtes et tes positions](#google-search-console--tes-requêtes-et-tes-positions)
+13. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+14. [Sécurité](#sécurité)
+15. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
+16. [Dépannage](#dépannage) (dont [Nginx](#nginx))
+17. [Pour les développeurs](#pour-les-développeurs)
 
 ---
 
@@ -122,7 +123,7 @@ Le tableau de bord affiche une checklist « Premiers pas » : logo et couleur, p
 
 ### 🧩 Le reste
 
-Médiathèque (glisser-déposer, textes alternatifs, détection des images utilisées), menus en glisser-déposer (en-tête et pied de page), catégories « piliers » pour un cocon sémantique, recherche sur le site, formulaire de contact anti-spam **sans captcha** (champ piège, jeton, limites par réseau et par jour) avec boîte de réception, comptes administrateur, rédacteur et contributeur, lien d'aperçu partageable d'un brouillon, webhooks, 6 thèmes et 12 directions artistiques avec aperçu en direct, mode sombre automatique, 6 polices système, couleur principale avec contraste WCAG garanti, administration en 7 langues (français, anglais, espagnol, allemand, italien, portugais, chinois), site public en 6 langues (fr, es, en, de, it, pt).
+Médiathèque (glisser-déposer, textes alternatifs, détection des images utilisées), menus en glisser-déposer (en-tête et pied de page), catégories « piliers » pour un cocon sémantique, recherche sur le site, formulaire de contact anti-spam **sans captcha** (champ piège, jeton, limites par réseau et par jour) avec boîte de réception, comptes administrateur, rédacteur et contributeur, connexion par clé d'accès (passkey), lien d'aperçu partageable d'un brouillon, webhooks, chiffres de Google Search Console, 6 thèmes et 12 directions artistiques avec aperçu en direct, mode sombre automatique, 6 polices système, couleur principale avec contraste WCAG garanti, administration en 7 langues (français, anglais, espagnol, allemand, italien, portugais, chinois), site public en 6 langues (fr, es, en, de, it, pt).
 
 ---
 
@@ -140,6 +141,7 @@ Médiathèque (glisser-déposer, textes alternatifs, détection des images utili
 | Activer ou couper les micro-animations | Réglages › Apparence › Micro-animations (site) · Mon profil › Interface (administration) |
 | Voir quelles IA lisent mon site | **Robots IA** |
 | Savoir d'où viennent mes visiteurs, et combien m'envoient les IA | Fonctions › **Visites** |
+| Voir les requêtes, les clics et les positions de mon site dans Google | Fonctions › **Google Search Console** |
 | Trouver les liens cassés, les pages orphelines et les expressions-clés en double | **Liens internes** |
 | Planifier mes articles, en faire proposer et rédiger par l'IA | **Planning** |
 | Redonner une page aux anciennes adresses de mon domaine | **Ancien site** |
@@ -152,7 +154,7 @@ Médiathèque (glisser-déposer, textes alternatifs, détection des images utili
 | Choisir la page d'accueil | Réglages › Général |
 | Autoriser ou bloquer les IA | Réglages › IA & GEO |
 | Activer l'assistant IA | Réglages › Assistant IA |
-| Relier Google Search Console | Réglages › SEO |
+| Faire vérifier mon site par Google Search Console (balise) | Réglages › SEO |
 | Préciser mon activité (restaurant, plombier, coiffeur…) pour Google | Réglages › SEO › Adresse et horaires (commerce local) › **Activité** |
 | Faire relire un brouillon à quelqu'un qui n'a pas de compte | Éditeur › onglet Document › Aperçu › **Partager l'aperçu** |
 | Donner un accès « brouillons seulement » | Utilisateurs › rôle **Contributeur** |
@@ -161,6 +163,7 @@ Médiathèque (glisser-déposer, textes alternatifs, détection des images utili
 | Ajouter un lien au menu | Menus |
 | Rediriger une ancienne URL | Redirections |
 | Activer la double authentification | Mon profil › Double authentification |
+| Me connecter sans mot de passe (empreinte, visage, clé de sécurité) | Mon profil › [Clés d'accès](#se-connecter-sans-mot-de-passe-clé-daccès) |
 | Télécharger une sauvegarde | Sécurité › Sauvegarde |
 
 ### Faire relire un brouillon sans créer de compte
@@ -178,6 +181,23 @@ La page d'aperçu n'est ni indexée ni mise en cache, et le lien ne donne accès
 | **Contributeur** | Écrire et modifier des **brouillons**, envoyer des images. Il ne publie pas, ne programme pas, ne modifie ni ne supprime un contenu en ligne, ne change ni ne supprime une image, et ne voit ni les messages ni les réglages. |
 
 Le rôle se choisit dans **Utilisateurs**. Pour un contributeur, l'éditeur n'affiche pas le bouton **Publier**, et un contenu en ligne s'ouvre en lecture. La règle est appliquée par le site lui-même à chaque enregistrement, quel que soit le chemin (éditeur, assistant IA, connecteur MCP, fonctions) : ce n'est pas qu'un bouton masqué.
+
+### Se connecter sans mot de passe (clé d'accès)
+
+Une clé d'accès (« passkey ») remplace le mot de passe et le code à 6 chiffres par un geste : ton empreinte, ton visage ou le code de ton appareil.
+
+1. Ouvre **Mon profil › Clés d'accès**, donne un nom à la clé (« mon téléphone », « la clé USB du bureau ») et clique sur **Ajouter une clé d'accès**. Éclair redemande ton mot de passe si ta connexion date de plus de 15 minutes.
+2. Ton navigateur propose où la ranger : cet appareil, ton téléphone, ton gestionnaire de mots de passe ou une clé de sécurité USB. Valide avec ton empreinte, ton visage ou le code de l'appareil.
+3. La fois suivante, sur la page de connexion, clique sur **Se connecter avec une clé d'accès** : ni e-mail, ni mot de passe, ni code.
+
+À savoir :
+
+- Jusqu'à 5 clés par compte : une par appareil, ou une seule rangée dans un gestionnaire de mots de passe qui la synchronise. Chaque clé affiche sa date d'ajout et sa dernière utilisation ; supprime celle d'un appareil perdu.
+- **Ton mot de passe reste utilisable** (avec ton code si la double authentification est active) : garde-le, c'est ton secours si tu perds l'appareil.
+- Une clé ne fonctionne que sur l'adresse de ton site : une fausse page de connexion ne peut pas s'en servir. Ton site ne garde que sa partie publique : rien d'utilisable à voler.
+- Après une connexion par clé, Éclair redemande ton mot de passe pour les actions sensibles (sauvegarde, comptes, mise à jour…).
+- Les clés restent après un changement de mot de passe. Elles sont effacées si un administrateur réinitialise ton mot de passe, ou par le [secours FTP](#dépannage).
+- Conditions : un site en `https://` sur son adresse officielle, avec un nom de domaine (pas une adresse IP), et l'extension PHP `openssl` ou `sodium`. Sinon, **Mon profil** explique ce qui manque. Le bouton de la page de connexion n'apparaît que lorsqu'un compte a une clé.
 
 Raccourcis de l'éditeur : `/` insérer un bloc · `Ctrl+S` enregistrer · `Ctrl+K` lien · `Ctrl+B` gras · `Ctrl+I` italique · `Entrée` nouveau paragraphe · `Maj+Entrée` retour à la ligne · `Ctrl+J` assistant IA · `Ctrl+Z` annuler · `Ctrl+Maj+Z` ou `Ctrl+Y` rétablir (`Cmd` sur Mac).
 
@@ -616,6 +636,7 @@ Les fonctions que tu actives ajoutent leurs propres outils au connecteur (l'écr
 | **Robots IA** | `get_ai_visits` : quelles IA lisent ton site, quelles pages, pour quel usage, et quelles pages publiées aucune n'a lues |
 | **Planning éditorial** | `get_plan` : les idées et ce qu'elles sont devenues · `add_plan_idea` : ajouter une idée (jamais un article) |
 | **Visites** | `get_visits` : arrivées par famille de sources, par assistant IA, et pages d'arrivée les plus fréquentes |
+| **Google Search Console** | `get_search_performance` : clics, impressions, taux de clic et position sur 28 jours, requêtes et pages principales, requêtes « à portée de main » ; avec `page`, les requêtes d'une page précise |
 
 Une fonction que tu installes peut en déclarer aussi : voir le [contrat des fonctions](EXTENSION-CONTRACT.md).
 
@@ -690,6 +711,41 @@ Ce sont des ordres de grandeur, pas une mesure d'audience certifiée.
 
 ---
 
+## Google Search Console : tes requêtes et tes positions
+
+**Visites** compte les personnes qui arrivent ; **Google Search Console** dit ce qu'elles ont cherché dans Google, combien de fois ton site s'est affiché et à quelle place. Ajoute la fonction dans **Fonctions › Google Search Console** : tes chiffres s'affichent dans ton administration, et ton IA peut les lire par le [connecteur MCP](#outils-des-fonctions-actives) pour choisir quoi écrire ou améliorer. C'est une lecture seule : Éclair ne peut rien modifier dans ta Search Console, et rien n'est chargé sur tes pages publiques.
+
+**Avant de commencer** : ton site doit déjà être une propriété de ta [Search Console](https://search.google.com/search-console) (la balise de vérification se colle dans **Réglages › SEO**).
+
+**La connexion (une dizaine de minutes, une seule fois)** passe par un « compte de service » : un accès technique gratuit que tu crées chez Google et que tu autorises à lire ta propriété. La page de la fonction te guide, avec un lien pour chaque étape :
+
+1. Dans la console Google Cloud, crée un projet et active pour lui l'API **Google Search Console API**.
+2. Crée un compte de service (aucun rôle à choisir).
+3. Crée une clé pour ce compte, au format **JSON** : un fichier `.json` se télécharge.
+4. Dans la Search Console, **Paramètres › Utilisateurs et autorisations › Ajouter un utilisateur** : colle l'adresse e-mail du compte de service (elle finit par `gserviceaccount.com`), accès limité.
+5. Ouvre le fichier `.json` avec un éditeur de texte, copie tout son contenu, colle-le dans la page de la fonction, indique ta propriété et clique sur **Connecter**.
+
+La propriété s'écrit exactement comme dans la Search Console : `https://www.exemple.fr/` (préfixe d'URL, avec la barre finale) ou `sc-domain:exemple.fr` (domaine). **Tester la connexion** dit précisément ce que Google refuse : API pas activée, compte de service pas ajouté à la propriété, propriété mal écrite, clé supprimée, horloge du serveur déréglée.
+
+**Ce que montre l'écran**, sur les 28 derniers jours dont Google a les chiffres, comparés aux 28 précédents :
+
+- clics, impressions, taux de clic et position moyenne, avec leur évolution, et les clics jour par jour ;
+- **À portée de main** : les requêtes pour lesquelles Google montre déjà une de tes pages entre la 5e et la 20e place. Elle est vue, mais encore peu choisie : c'est souvent là qu'il est utile de retravailler un titre, une réponse ou les liens depuis tes autres pages ;
+- les requêtes principales et les pages principales, avec un lien vers l'éditeur de chaque page.
+
+À savoir :
+
+- Google publie ses chiffres avec quelques jours de retard, et ne renvoie que les lignes principales : la somme des requêtes peut être inférieure aux totaux.
+- Les chiffres sont gardés sur ton site et actualisés au plus une fois toutes les 12 heures : automatiquement si la tâche planifiée des fonctions est appelée chaque heure (page **Fonctions**), sinon avec le bouton **Actualiser**. Ni le tableau de bord ni tes pages publiques n'appellent Google.
+- **La clé est un secret** : elle reste sur ton serveur, hors des sauvegardes, et n'est plus jamais affichée, ni donnée à ton IA. **Déconnecter** l'efface du site ; pour qu'elle ne serve plus nulle part, supprime-la aussi dans Google Cloud (compte de service, onglet « Keys »).
+- Connecter et déconnecter demandent le droit Réglages et ton mot de passe ; voir les chiffres, le droit Contenus.
+- Si Google refuse de créer la clé à l'étape 3, ton organisation Google Workspace l'interdit : demande à son administrateur de lever cette règle, ou crée le projet avec un compte Google personnel.
+- Il faut les extensions PHP `openssl` et `curl` (présentes chez presque tous les hébergeurs).
+
+Ce sont des constats pour décider quoi travailler, jamais une promesse de position ou de trafic.
+
+---
+
 ## Webhooks (Make, Zapier, n8n)
 
 La fonction **Webhooks** prévient l'outil de ton choix quand ton site change : publier automatiquement un article sur tes réseaux, l'ajouter à ta lettre d'information, envoyer chaque message de contact à ton CRM…
@@ -747,6 +803,7 @@ Les développeurs peuvent écouter les mêmes événements dans leur propre fonc
 - **Anti-bruteforce** : chaque tentative est réservée avant d'être vérifiée, et chaque limite est stricte : jamais plus d'essais par période, même en parallèle ou après un blocage ; limite par réseau (adresse IPv4 ou bloc /64 en IPv6) et par compte visé. **Ton appareil habituel n'est jamais bloqué** par un attaquant qui rate exprès. Deux vérifications de mot de passe à la fois au maximum pour les appareils inconnus, plus une place réservée à tes appareils habituels et aux personnes connectées : un afflux de requêtes n'épuise pas la mémoire et ne peut plus t'empêcher d'entrer.
 - **Appareils habituels** : un nouveau mot de passe, « Déconnecter mes autres appareils » ou « Déconnecter tout le monde », une réinitialisation du mot de passe par un administrateur et le secours par FTP font oublier les appareils habituels du compte ; le navigateur qui fait le changement reste reconnu. Après la mise à jour vers la 1.10.3, chaque appareil redevient habituel à sa prochaine connexion réussie.
 - **Double authentification TOTP** (Google Authenticator, 1Password, Bitwarden…) avec QR code et 8 codes de secours affichés une seule fois ; chaque code ne sert qu'une fois, même envoyé en parallèle ; après 10 codes faux, la 2FA du compte est bloquée 15 minutes et son titulaire est prévenu par e-mail. Tant qu'elle est active, elle ne peut plus être reconfigurée depuis le profil : pour changer de téléphone, désactive-la avec ton mot de passe actuel, puis active-la de nouveau. L'activer redemande le mot de passe si ta connexion date de plus de 15 minutes, et les codes de configuration faux sont limités à 10 par 15 minutes. Dans **Utilisateurs**, un administrateur ne peut plus désactiver sa **propre** 2FA : il passe par **Mon profil**, qui demande le mot de passe actuel.
+- **Clés d'accès (passkeys, WebAuthn)** : connexion sans mot de passe depuis un téléphone, un ordinateur, un gestionnaire de mots de passe ou une clé de sécurité, [ajoutées depuis Mon profil](#se-connecter-sans-mot-de-passe-clé-daccès) (5 par compte au plus). Éclair exige que l'appareil vérifie la personne (empreinte, visage ou code) : une clé vaut donc les deux facteurs, et aucun code n'est demandé en plus. Le site ne garde que la clé publique ; chaque connexion signe un défi à usage unique, lié à l'adresse exacte du site (résistant à l'hameçonnage) ; une clé dont le compteur de signatures recule est refusée et l'événement noté au journal de sécurité. Mêmes limites de tentatives que le mot de passe. Ajouter une clé redemande le mot de passe ; une session ouverte par clé le redemande pour les actions sensibles. Une réinitialisation du mot de passe (administrateur ou secours FTP) efface les clés du compte. Sans bibliothèque ni service tiers.
 - **Comptes modifiés de façon atomique** : une connexion en cours ne peut jamais annuler un changement de mot de passe, une déconnexion générale, l'activation de la 2FA, une rétrogradation ou une suppression. Deux administrateurs qui se suppriment ou se rétrogradent l'un l'autre au même moment ne peuvent plus laisser le site sans administrateur, et deux comptes ne peuvent jamais avoir le même e-mail de connexion.
 - **Mot de passe redemandé** pour les actions sensibles (sauvegarde, connexion de Google Drive, mise à jour, gestion des comptes, réglages avancés, changement d'e-mail) au-delà de 15 minutes après la connexion. Un mot de passe actuel erroné compte dans la même limite partout (changement de mot de passe du profil, désactivation de la 2FA, nouveaux codes de secours, confirmation des actions sensibles) : 10 essais par 15 minutes. Les mots de passe provisoires doivent être remplacés à la première connexion.
 - **Sessions durcies** : aucune session avant la connexion (les robots ne remplissent pas le disque), cookies `HttpOnly`, `Secure`, `SameSite=Strict`, régénération à la connexion, déconnexion après inactivité, liées au navigateur, « Déconnecter mes autres appareils » et « Déconnecter tout le monde ». Ces deux boutons ne renouvellent plus ni la confirmation du mot de passe (15 minutes) ni la durée de vie de la session (48 heures), et une requête encore en cours ne peut plus annuler une déconnexion. L'administration est forcée en HTTPS dès que le site l'est.
@@ -858,7 +915,7 @@ TonNouveauMotDePasse2026
 
 Remplace l'exemple de la troisième ligne par ton propre nouveau mot de passe (10 caractères au moins) : recopié tel quel, il est refusé.
 
-Dans les 24 heures, **connecte-toi avec cet e-mail et ce nouveau mot de passe** : le mot de passe est remplacé, la double authentification de ce compte est désactivée, tes autres sessions sont fermées et le fichier est supprimé automatiquement. Personne d'autre ne peut le déclencher (il faut connaître son contenu) ; un fichier sans la première ligne, ou daté de plus d'une heure dans le futur, est refusé et supprimé.
+Dans les 24 heures, **connecte-toi avec cet e-mail et ce nouveau mot de passe** : le mot de passe est remplacé, la double authentification de ce compte est désactivée, ses clés d'accès sont effacées, tes autres sessions sont fermées et le fichier est supprimé automatiquement. Personne d'autre ne peut le déclencher (il faut connaître son contenu) ; un fichier sans la première ligne, ou daté de plus d'une heure dans le futur, est refusé et supprimé.
 
 **« Le serveur est très sollicité » à chaque connexion** : si le message persiste alors que personne n'attaque ton site, un des fichiers `data/.login-N.lock` est peut-être inutilisable : supprime-les par FTP (Éclair les recrée).
 

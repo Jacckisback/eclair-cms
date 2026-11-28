@@ -131,7 +131,7 @@ Activación en 5 minutos y tarifas detalladas: consulta la [guía, sección Asis
 - **Pilota el sitio, no solo los textos**: «Proponme una nueva apariencia, más cálida», «Rehaz el menú con nuestros cuatro servicios», «Pon las FAQ antes del formulario». La IA propone una **dirección de arte** (nunca CSS: los ajustes de Éclair, con los contrastes corregidos por el sitio), vuelve a maquetar las **secciones** de una página, prepara **menús, categorías y redirecciones**, y lee el análisis SEO, GEO y de Diseño de Éclair para saber qué mejorar. Cada propuesta se abre en la pantalla habitual, con la vista previa en directo: ajustas y guardas.
 - **No se publica ni se elimina nada**: solo borradores y propuestas; eres tú quien publica en Éclair.
 - **Acceso bajo tu control**: OAuth 2.1 con PKCE, permiso concedido tras iniciar sesión (verificación en dos pasos incluida), acceso revocado en un clic, o automáticamente si cambias la contraseña. **Permisos separados por aplicación** (redacción, apariencia, estructura del sitio, publicación), que marcas en la pantalla de autorización, y un **registro** de todo lo que la IA ha escrito o propuesto.
-- **Ligero**: el servidor MCP y la autorización caben en menos de 25 KB de PHP, sin dependencias.
+- **Ligero**: el servidor MCP y la autorización caben en menos de 100 KB de PHP, sin dependencias.
 - **También en el asistente integrado**, con tus claves de API de Claude y ChatGPT, eliges la IA en cada conversación.
 
 Puesta en marcha en 3 minutos y planes compatibles: consulta la [guía, sección Conector MCP](docs/GUIDE.es.md#conector-mcp-claude-y-chatgpt).

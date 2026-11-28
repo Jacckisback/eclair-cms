@@ -131,7 +131,7 @@ Already working in Claude or ChatGPT? Connect them to your site with the built-i
 - **It steers the site, not just the text**: “Suggest a new look for me, something warmer”, “Redo the menu with our four services”, “Put the FAQ before the form”. The AI suggests an **art direction** (never CSS: Éclair's settings, with contrast corrected by the site), rearranges the **sections** of a page, prepares **menus, categories and redirects**, and reads Éclair's SEO, GEO and Design analysis to know what to improve. Each suggestion opens in the usual screen, with the live preview: you adjust, you save.
 - **Nothing is published or deleted**: drafts and suggestions only, and you're the one who publishes in Éclair.
 - **Access under your control**: OAuth 2.1 with PKCE, approval given after you log in (two-factor authentication included), access revoked in one click, or automatically if you change your password. **Separate permissions per app** (writing, appearance, site structure, publishing), which you tick on the consent screen, and a **log** of everything the AI wrote or suggested.
-- **Lightweight**: the MCP server and authorization fit in under 25 KB of PHP, with no dependencies.
+- **Lightweight**: the MCP server and authorization fit in under 100 KB of PHP, with no dependencies.
 - **In the built-in assistant too**, with your Claude and ChatGPT API keys, you choose the AI for each conversation.
 
 3-minute setup and compatible plans: see the [guide, MCP connector section](docs/GUIDE.en.md#mcp-connector-claude-and-chatgpt).

@@ -131,7 +131,7 @@ Du arbeitest schon mit Claude oder ChatGPT? Verbinde sie über den integrierten 
 - **Sie steuert die Website, nicht nur die Texte**: „Schlag mir ein neues Design vor, wärmer“, „Bau das Menü mit unseren vier Leistungen neu auf“, „Setz die FAQ vor das Formular“. Die KI schlägt eine **Art Direction** vor (nie CSS: die Einstellungen von Éclair, Kontraste von der Website korrigiert), ordnet die **Abschnitte** einer Seite neu an, bereitet **Menüs, Kategorien und Weiterleitungen** vor und liest die SEO-, GEO- und Design-Analyse von Éclair, um zu wissen, was zu verbessern ist. Jeder Vorschlag öffnet sich auf dem gewohnten Bildschirm, mit der Live-Vorschau: Du passt an, du speicherst.
 - **Nichts wird veröffentlicht oder gelöscht**: nur Entwürfe und Vorschläge, das Veröffentlichen übernimmst du selbst in Éclair.
 - **Zugriff unter deiner Kontrolle**: OAuth 2.1 mit PKCE, Zustimmung nach der Anmeldung (Zwei-Faktor-Authentifizierung inklusive), Zugriff mit einem Klick entzogen, oder automatisch, wenn du dein Passwort änderst. **Getrennte Rechte pro App** (Schreiben, Design, Struktur der Website, Veröffentlichung), die du auf dem Zustimmungsbildschirm anhakst, und ein **Protokoll** über alles, was die KI geschrieben oder vorgeschlagen hat.
-- **Leichtgewichtig**: MCP-Server und Autorisierung kommen mit weniger als 25 KB PHP aus, ohne Abhängigkeiten.
+- **Leichtgewichtig**: MCP-Server und Autorisierung kommen mit weniger als 100 KB PHP aus, ohne Abhängigkeiten.
 - **Auch im integrierten Assistenten** wählst du die KI für jede Unterhaltung, mit deinen API-Schlüsseln für Claude und ChatGPT.
 
 Einrichtung in 3 Minuten und kompatible Tarife: siehe [Handbuch, Abschnitt MCP-Connector](docs/GUIDE.de.md#mcp-connector-claude-und-chatgpt).

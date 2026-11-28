@@ -143,7 +143,9 @@ final class Passkeys
                 'pubKeyCredParams' => array_map(static fn (int $alg): array => ['type' => 'public-key', 'alg' => $alg], self::algorithms()),
                 // Les clés déjà enregistrées : un même appareil n'est pas ajouté deux fois.
                 'excludeCredentials' => array_map(static fn (array $k): array => ['type' => 'public-key', 'id' => $k['id']], $keys),
-                'authenticatorSelection' => ['residentKey' => 'preferred', 'userVerification' => 'required'],
+                // Clé découvrable exigée : la connexion ne donne aucune liste de clés (allowCredentials vide), une clé qui ne
+                // l'est pas serait enregistrée sans jamais pouvoir servir. requireResidentKey : même demande, anciens navigateurs.
+                'authenticatorSelection' => ['residentKey' => 'required', 'requireResidentKey' => true, 'userVerification' => 'required'],
                 'attestation' => 'none',
                 'timeout' => self::TTL * 1000,
             ]]);

@@ -131,7 +131,7 @@ Lavori già in Claude o ChatGPT? Collegali al tuo sito con il **connettore MCP**
 - **Pilota il sito, non solo i testi**: «Proponimi un nuovo aspetto, più caloroso», «Rifai il menu con i nostri quattro servizi», «Metti le FAQ prima del modulo». L’IA propone una **direzione artistica** (mai CSS: le impostazioni di Éclair, con i contrasti corretti dal sito), reimpagina le **sezioni** di una pagina, prepara **menu, categorie e reindirizzamenti**, e legge l’analisi SEO, GEO e Design di Éclair per sapere cosa migliorare. Ogni proposta si apre nella schermata di sempre, con l’anteprima in tempo reale: regoli, salvi.
 - **Nulla viene pubblicato né eliminato**: solo bozze e proposte, sei tu a pubblicare in Éclair.
 - **Accesso sotto il tuo controllo**: OAuth 2.1 con PKCE, consenso dato dopo l’accesso (autenticazione a due fattori compresa), accesso revocato in un clic, o automaticamente se cambi password. **Permessi separati per ogni app** (scrittura, aspetto, struttura del sito, pubblicazione), che spunti nella schermata di consenso, e un **registro** di tutto ciò che l’IA ha scritto o proposto.
-- **Leggero**: server MCP e autorizzazione stanno in meno di 25 KB di PHP, senza dipendenze.
+- **Leggero**: server MCP e autorizzazione stanno in meno di 100 KB di PHP, senza dipendenze.
 - **Anche nell’assistente integrato**, con le tue chiavi API di Claude e ChatGPT, scegli l’IA a ogni conversazione.
 
 Configurazione in 3 minuti e piani compatibili: vedi la [guida, sezione Connettore MCP](docs/GUIDE.it.md#connettore-mcp-claude-e-chatgpt).

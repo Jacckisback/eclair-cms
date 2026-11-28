@@ -348,7 +348,7 @@ use Eclair\Store;
         check('options : site, compte, algorithmes, attestation « none », clé découvrable préférée, vérification exigée', $options['rp'] === ['id' => 'localhost', 'name' => 'Atelier Clés']
             && $options['user']['name'] === 'alice@example.com' && $options['user']['displayName'] === 'Alice Test'
             && $options['pubKeyCredParams'] === [['type' => 'public-key', 'alg' => -7], ['type' => 'public-key', 'alg' => -8], ['type' => 'public-key', 'alg' => -257]]
-            && $options['attestation'] === 'none' && $options['authenticatorSelection'] === ['residentKey' => 'preferred', 'userVerification' => 'required']
+            && $options['attestation'] === 'none' && $options['authenticatorSelection'] === ['residentKey' => 'required', 'requireResidentKey' => true, 'userVerification' => 'required']
             && $options['excludeCredentials'] === [] && $options['timeout'] === 300000);
 
         // Tous les refus de l'inscription : rien n'est enregistré.

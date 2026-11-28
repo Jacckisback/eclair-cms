@@ -59,7 +59,7 @@ WordPress sait tout faire, mais il lui faut une base de données, des extensions
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Sécurisé par défaut</h3>
-      Double authentification, anti-bruteforce, en-têtes stricts, contenus assainis. <b>Une revue de sécurité offensive</b>, toutes les failles corrigées.
+      Double authentification, <b>clés d'accès</b> (passkeys), anti-bruteforce, en-têtes stricts, contenus assainis. <b>Une revue de sécurité offensive</b>, toutes les failles corrigées.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultra léger</h3>
@@ -67,7 +67,7 @@ WordPress sait tout faire, mais il lui faut une base de données, des extensions
     </td>
     <td width="33%" valign="top">
       <h3>😊 Simple comme bonjour</h3>
-      Installation guidée en 4 questions, éditeur de blocs avec <code>/</code> ou <b>mode Visuel</b> (la page telle qu'elle s'affiche), checklist de démarrage. Administration en <b>7 langues</b>, site en 6 langues.
+      Installation guidée en 4 questions, éditeur de blocs avec <code>/</code> ou <b>mode Visuel</b> (la page telle qu'elle s'affiche), blocs de vitrine (témoignages, tarifs, galerie), checklist de démarrage. Administration en <b>7 langues</b>, site en 6 langues.
     </td>
   </tr>
 </table>
@@ -131,7 +131,7 @@ Tu travailles déjà dans Claude ou ChatGPT ? Branche-les sur ton site avec le *
 - **Elle pilote le site, pas seulement les textes** : « Propose-moi une nouvelle apparence, plus chaleureuse », « Refais le menu avec nos quatre services », « Mets la FAQ avant le formulaire ». L'IA propose une **direction artistique** (jamais de CSS : les réglages d'Éclair, contrastes corrigés par le site), remet en page les **sections** d'une page, prépare **menus, catégories et redirections**, et lit l'analyse SEO, GEO et Design d'Éclair pour savoir quoi améliorer. Chaque proposition s'ouvre dans l'écran habituel, avec l'aperçu en direct : tu ajustes, tu enregistres.
 - **Rien n'est publié ni supprimé** : brouillons et propositions seulement, c'est toi qui publies dans Éclair.
 - **Accès sous ton contrôle** : OAuth 2.1 avec PKCE, accord donné après connexion (double authentification comprise), accès coupé d'un clic, ou automatiquement si tu changes de mot de passe. **Des droits séparés par application** (rédaction, apparence, structure du site, publication), que tu coches sur l'écran d'accord, et un **journal** de tout ce que l'IA a écrit ou proposé.
-- **Léger** : serveur MCP et autorisation tiennent en moins de 25 Ko de PHP, sans dépendance.
+- **Léger** : serveur MCP et autorisation tiennent en moins de 100 Ko de PHP, sans dépendance.
 - **Dans l'assistant intégré aussi**, avec tes clés d'API Claude et ChatGPT, tu choisis l'IA à chaque conversation.
 
 Mise en place en 3 minutes et offres compatibles : voir le [guide, section Connecteur MCP](docs/GUIDE.md#connecteur-mcp-claude-et-chatgpt).
@@ -282,7 +282,7 @@ Mode d'emploi : [guide, section Mettre à jour, sauvegarder, déménager](docs/G
 | **GEO : llms.txt, Markdown, robots IA** | Extensions, rarement complet | ✅ Intégré |
 | **Pages publiques** | Générées à chaque visite, sauf extension de cache | ✅ Servies depuis un cache statique |
 | **Cookies sur le site public** | Souvent nombreux | ✅ Aucun |
-| **Double authentification, anti-bruteforce** | Extensions | ✅ Intégrés |
+| **Double authentification, clés d'accès, anti-bruteforce** | Extensions | ✅ Intégrés |
 | **Mises à jour d'extensions** | Régulières, première source de failles | ✅ Aucune extension à mettre à jour |
 | **Sauvegardes automatiques** | Extension à installer (UpdraftPlus…) | ✅ Intégrées : Google Drive chaque jour ou chaque semaine, ou téléchargement |
 | **Assistant IA (rédaction, images)** | Extensions, souvent avec abonnement | ✅ Intégré : Claude ou ChatGPT, avec ta clé |
@@ -326,6 +326,8 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
         <li><b>Google Discover</b> : contrôle « prêt pour Discover » de tes articles (grandes images, titres, auteurs), tendances du jour de Google Trends pour trouver des idées, et publicité AdSense en règle sur les seuls articles (consentement, <code>ads.txt</code>, étiquette « Publicités »).</li>
         <li><b>Usage du site</b> : média, affiliation, ancien site à relancer, vitrine ou blog… le tableau de bord met en premier les outils de ton usage.</li>
         <li><b>IndexNow</b> : Bing et les autres moteurs compatibles sont prévenus à chaque publication.</li>
+        <li><b>Google Search Console</b> : tes requêtes, tes clics et tes positions dans ton administration, avec les requêtes « à portée de main » (5e à 20e place), lisibles aussi par ton IA.</li>
+        <li><b>Liens internes</b> : un audit de tout le site, avec les liens cassés, les pages orphelines et les expressions-clés en double.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -335,6 +337,7 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
         <li><b>Version Markdown de chaque page</b> : ajoute <code>.md</code> à n'importe quelle adresse.</li>
         <li><b>Politique robots IA en un clic</b> : ouvert, citations seulement ou fermé, pour 30 robots (GPTBot, ClaudeBot, PerplexityBot…).</li>
         <li><b>Robots IA</b> : quelles IA lisent tes pages, lesquelles et pourquoi (réponse à une question, indexation, entraînement), sans IP ni cookie.</li>
+        <li><b>Visites</b> : d'où viennent tes visiteurs, et combien arrivent de ChatGPT, Perplexity ou Claude, sans IP ni cookie.</li>
         <li>Bloc <b>« L'essentiel »</b> en tête d'article : le résumé que les IA reprennent volontiers.</li>
         <li><b>Score GEO</b> : FAQ, intertitres en questions, chiffres concrets, sources, auteur identifié (E-E-A-T)…</li>
       </ul>
@@ -374,7 +377,7 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
 Éclair est conçu pour un environnement hostile : hébergement mutualisé, robots qui testent des mots de passe en permanence.
 
 - **Aucune base de données**, donc aucune injection SQL. Les fichiers de données sont doublement protégés (`.htaccess` et ligne `<?php exit; ?>`), privés et écrits de façon atomique.
-- **Connexion blindée** : mots de passe en Argon2id, limites par réseau et par compte (ton appareil habituel n'est jamais bloqué par un attaquant), **double authentification** avec codes de secours.
+- **Connexion blindée** : mots de passe en Argon2id, limites par réseau et par compte (ton appareil habituel n'est jamais bloqué par un attaquant), **double authentification** avec codes de secours, et **clés d'accès** (passkeys) pour te connecter sans mot de passe, d'une empreinte ou avec une clé de sécurité.
 - **Mot de passe redemandé** pour les actions sensibles, mots de passe provisoires à changer, sessions courtes et révocables.
 - **Site public verrouillé** : Content-Security-Policy stricte, contenus assainis par liste blanche, aucune redirection ouverte, images ré-encodées.
 - **Installation protégée** : fenêtre de 2 heures, et adresse du site vérifiée par le serveur lui-même avant toute redirection.
