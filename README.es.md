@@ -128,8 +128,9 @@ Activación en 5 minutos y tarifas detalladas: consulta la [guía, sección Asis
 
 ¿Ya trabajas en Claude o ChatGPT? Conéctalos a tu sitio con el **conector MCP** integrado: actívalo en Ajustes › Asistente IA, pega su dirección en Claude o ChatGPT y da tu permiso. Tu IA lee tu sitio, recibe tu perfil editorial y las reglas SEO y GEO de Éclair, redacta borradores y prepara cambios en tus páginas publicadas, que tú revisas en el editor. **Tu suscripción hace el trabajo: sin clave de API ni coste para el sitio.**
 
+- **Pilota el sitio, no solo los textos**: «Proponme una nueva apariencia, más cálida», «Rehaz el menú con nuestros cuatro servicios», «Pon las FAQ antes del formulario». La IA propone una **dirección de arte** (nunca CSS: los ajustes de Éclair, con los contrastes corregidos por el sitio), vuelve a maquetar las **secciones** de una página, prepara **menús, categorías y redirecciones**, y lee el análisis SEO, GEO y de Diseño de Éclair para saber qué mejorar. Cada propuesta se abre en la pantalla habitual, con la vista previa en directo: ajustas y guardas.
 - **No se publica ni se elimina nada**: solo borradores y propuestas; eres tú quien publica en Éclair.
-- **Acceso bajo tu control**: OAuth 2.1 con PKCE, permiso concedido tras iniciar sesión (verificación en dos pasos incluida), acceso revocado en un clic, o automáticamente si cambias la contraseña.
+- **Acceso bajo tu control**: OAuth 2.1 con PKCE, permiso concedido tras iniciar sesión (verificación en dos pasos incluida), acceso revocado en un clic, o automáticamente si cambias la contraseña. **Permisos separados por aplicación** (redacción, apariencia, estructura del sitio, publicación), que marcas en la pantalla de autorización, y un **registro** de todo lo que la IA ha escrito o propuesto.
 - **Ligero**: el servidor MCP y la autorización caben en menos de 25 KB de PHP, sin dependencias.
 - **También en el asistente integrado**, con tus claves de API de Claude y ChatGPT, eliges la IA en cada conversación.
 
@@ -379,7 +380,9 @@ En un hosting compartido real, suma la latencia de red y el arranque de PHP de t
 - **Instalación protegida**: un plazo de 2 horas, y la URL del sitio verificada por el propio servidor antes de cualquier redirección.
 - **Actualizaciones firmadas**: cada versión se anuncia con una firma Ed25519 del mantenedor, que tu sitio verifica antes de instalar nada; un repositorio de GitHub comprometido no basta para introducir código en tu sitio.
 - **Página Seguridad**: control de integridad de los archivos, prueba de protección de las carpetas, registro, copia de seguridad en un clic o en Google Drive.
-- **Conector MCP desactivado por defecto**: una vez activado, OAuth 2.1 con PKCE, permiso tras iniciar sesión, tokens almacenados con hash y revocables, sin posibilidad de publicar ni eliminar nada.
+- **Conector MCP desactivado por defecto**: una vez activado, OAuth 2.1 con PKCE, permiso tras iniciar sesión, tokens almacenados con hash y revocables, permisos separados por aplicación, sin posibilidad de publicar ni eliminar nada.
+- **Tres roles**: administrador, redactor y **colaborador**, que escribe borradores sin poder publicar ni retirar nada (regla que el sitio aplica en cada guardado, no solo en la interfaz).
+- **Enlace de vista previa de un borrador** para un revisor sin cuenta: secreto, 7 días, revocable, nunca indexado ni guardado en caché; solo se guarda la huella del token.
 
 > [!NOTE]
 > **Auditoría de seguridad ofensiva.** Condiciones de carrera, fuerza bruta, redirecciones, inyecciones, archivos trampa: se encontraron 17 vulnerabilidades (2 graves, 7 medias, 8 leves) y todas se corrigieron. Después se repitieron los 13 escenarios de ataque contra la versión corregida: todos neutralizados. Las pruebas automáticas (`php tests/run.php`) cubren gran parte de ellos.

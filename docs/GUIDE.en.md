@@ -10,17 +10,20 @@ Everything you need to know to install, use, secure and maintain Éclair. For th
 
 1. [Installation](#installation)
 2. [Features in detail](#features-in-detail)
-3. [Everyday use](#everyday-use)
+3. [Everyday use](#everyday-use) (including the [draft preview link](#have-a-draft-reviewed-without-creating-an-account) and [The three roles](#the-three-roles))
 4. [Visual mode](#visual-mode)
 5. [Art directions](#art-directions) (including [One-click tweaks](#one-click-tweaks), [Imagine my direction with AI](#imagine-my-direction-with-ai) and the [Design score](#design-score))
 6. [Themes](#themes)
 7. [Shop](#shop)
 8. [AI assistant](#ai-assistant) (including [Create a page with AI](#create-a-page-with-ai), the [Editorial calendar](#editorial-calendar), the [Old site](#old-site-wayback-machine), [Affiliate links](#affiliate-links) and [Google Discover](#google-discover))
-9. [MCP connector (Claude and ChatGPT)](#mcp-connector-claude-and-chatgpt)
-10. [Security](#security)
-11. [Updating, backing up, moving](#updating-backing-up-moving) (including [One-click update](#one-click-update) and [Google Drive backups](#google-drive-backups))
-12. [Troubleshooting](#troubleshooting) (including [Nginx](#nginx))
-13. [For developers](#for-developers)
+9. [MCP connector (Claude and ChatGPT)](#mcp-connector-claude-and-chatgpt) (including [Appearance, menus, categories and redirects](#appearance-menus-categories-and-redirects))
+10. [Internal links: an audit of your whole site](#internal-links-an-audit-of-your-whole-site)
+11. [Visits: where your visitors come from](#visits-where-your-visitors-come-from)
+12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+13. [Security](#security)
+14. [Updating, backing up, moving](#updating-backing-up-moving) (including [One-click update](#one-click-update) and [Google Drive backups](#google-drive-backups))
+15. [Troubleshooting](#troubleshooting) (including [Nginx](#nginx))
+16. [For developers](#for-developers)
 
 ---
 
@@ -106,7 +109,9 @@ The dashboard shows a “Getting started” checklist: logo and color, home page
 
 ### ✍️ Block editor
 
-- 18 blocks: text, subheading (H2-H4), list, quote, image, callout, FAQ, table, button, YouTube/Vimeo video (no cookies until clicked), code, separator, hero, features, team (portraits, roles, bios), latest posts, products (shop showcase), contact form.
+- 23 blocks: text, subheading (H2-H4), list, quote, image, callout, FAQ, table, button, YouTube/Vimeo video (no cookies until clicked), code, separator, hero, features, team (portraits, roles, bios), latest posts, products (shop showcase), contact form, and five showcase blocks: **testimonials**, **pricing** (plans with what is included, one plan highlighted), **gallery** (images from the media library, as responsive WebP), numbered **steps** and **key figures**.
+  - Showcase blocks follow your theme or your art direction (colors, corners, dark mode) and add no script. Their style is only inlined in the pages that use them: the other pages don't change by a single byte.
+  - They add no structured data: testimonials published by the site itself aren't verifiable reviews, and Éclair doesn't present them as such to Google. Only put real testimonials, real prices and real figures in them; the AI assistant, for its part, never makes any up.
 - Type **`/`** on an empty line to pick a block, drag and drop, formatting toolbar (bold, italic, link, code, highlight).
 - **Assisted internal links**: as you type a link, the editor suggests your pages and posts (internal linking in 2 seconds).
 - **Smart paste** from Word, Google Docs or a web page: headings, lists, tables and bold text become clean blocks.
@@ -117,7 +122,7 @@ The dashboard shows a “Getting started” checklist: logo and color, home page
 
 ### 🧩 Everything else
 
-Media library (drag and drop, alt text, detection of images in use), drag-and-drop menus (header and footer), “pillar” categories for a topic cluster, site search, spam-proof contact form **without a captcha** (honeypot field, token, limits per network and per day) with an inbox, administrator and editor accounts, 6 themes and 12 art directions with live preview, automatic dark mode, 6 system font stacks, main color with guaranteed WCAG contrast, admin in 7 languages (English, French, Spanish, German, Italian, Portuguese, Chinese), public site in 6 languages (fr, es, en, de, it, pt).
+Media library (drag and drop, alt text, detection of images in use), drag-and-drop menus (header and footer), “pillar” categories for a topic cluster, site search, spam-proof contact form **without a captcha** (honeypot field, token, limits per network and per day) with an inbox, administrator, editor and contributor accounts, a shareable preview link for a draft, webhooks, 6 themes and 12 art directions with live preview, automatic dark mode, 6 system font stacks, main color with guaranteed WCAG contrast, admin in 7 languages (English, French, Spanish, German, Italian, Portuguese, Chinese), public site in 6 languages (fr, es, en, de, it, pt).
 
 ---
 
@@ -134,6 +139,8 @@ Media library (drag and drop, alt text, detection of images in use), drag-and-dr
 | Add my own CSS | Settings › Appearance › Custom CSS |
 | Turn micro-animations on or off | Settings › Appearance › Micro-animations (site) · My profile › Interface (admin) |
 | See which AIs read my site | **AI bots** |
+| Find out where my visitors come from, and how many the AIs send me | Features › **Visits** |
+| Find broken links, orphan pages and duplicate keyphrases | **Internal links** |
 | Plan my articles, have the AI suggest and write them | **Planner** |
 | Give the old addresses of my domain a page again | **Old site** |
 | Manage my affiliate links, turn them into an article with the AI | **Affiliate links** |
@@ -146,10 +153,31 @@ Media library (drag and drop, alt text, detection of images in use), drag-and-dr
 | Allow or block AI | Settings › AI & GEO |
 | Turn on the AI assistant | Settings › AI assistant |
 | Connect Google Search Console | Settings › SEO |
+| Specify my business type (restaurant, plumber, hairdresser…) for Google | Settings › SEO › Address and opening hours (local business) › **Business type** |
+| Have a draft reviewed by someone who has no account | Editor › Document tab › Preview › **Share preview** |
+| Give “drafts only” access | Users › **Contributor** role |
+| Notify Make, Zapier or n8n every time I publish | Features › **Webhooks** |
+| Change the appearance, a menu or a redirect from Claude or ChatGPT | [MCP connector](#appearance-menus-categories-and-redirects) |
 | Add a link to the menu | Menus |
 | Redirect an old URL | Redirects |
 | Turn on two-factor authentication | My profile › Two-factor authentication |
 | Download a backup | Security › Backup |
+
+### Have a draft reviewed without creating an account
+
+Open the content in the editor, save it, then in the **Document › Preview** tab, click **Share preview**. Éclair shows a secret link (`https://ton-site.fr/_eclair/preview/…`): copy it right away with **Copy**, it won't be shown again. It is valid for 7 days (the date is shown) and always shows the latest saved version, in the site's theme, under the “Preview: this content is not published” banner. One link per piece of content: creating a new one cancels the previous one, and **Revoke** cuts it off at once. Once the content is published, the link leads to its public page; if the content is deleted, it no longer leads anywhere.
+
+The preview page is neither indexed nor cached, and the link gives access to nothing else (no other draft, no admin). Treat it like a password: anyone who has it can read the draft. It stays visible in your reviewer's browser history and in your host's access logs. Contributors can't create a link.
+
+### The three roles
+
+| Role | What it can do |
+|---|---|
+| **Administrator** | Everything: settings, appearance, accounts, security, updates, features. |
+| **Editor** | Write, publish, edit and delete content; media, categories, menus, messages, redirects. |
+| **Contributor** | Write and edit **drafts**, upload images. A contributor doesn't publish or schedule, doesn't edit or delete online content, doesn't change or delete an image, and sees neither the messages nor the settings. |
+
+The role is chosen in **Users**. For a contributor, the editor doesn't show the **Publish** button, and online content opens read-only. The rule is enforced by the site itself on every save, whatever the route (editor, AI assistant, MCP connector, features): it's not just a hidden button.
 
 Editor shortcuts: `/` insert a block · `Ctrl+S` save · `Ctrl+K` link · `Ctrl+B` bold · `Ctrl+I` italic · `Enter` new paragraph · `Shift+Enter` line break · `Ctrl+J` AI assistant · `Ctrl+Z` undo · `Ctrl+Shift+Z` or `Ctrl+Y` redo (`Cmd` on a Mac).
 
@@ -503,7 +531,7 @@ An image costs about $0.05 (FLUX 3 at 1 megapixel: $0.048). Public prices taken 
 
 ## MCP connector (Claude and ChatGPT)
 
-Would you rather work in **Claude** or **ChatGPT**, with the subscription you already have? The MCP connector (*Model Context Protocol*, the open standard that connects AI assistants to tools) opens your site to them: they read your content, write drafts in your voice and prepare changes. **No API key, no cost for the site**: your subscription does the work. Just like with the built-in assistant, **nothing is published or deleted** without you. The only exception is automatic publishing (below), which you turn on yourself and which is off by default.
+Would you rather work in **Claude** or **ChatGPT**, with the subscription you already have? The MCP connector (*Model Context Protocol*, the open standard that connects AI assistants to tools) opens your site to them: they read your content, write drafts in your voice, prepare changes and, if you want, suggest a new look, menus or redirects. **No API key, no cost for the site**: your subscription does the work. Just like with the built-in assistant, **nothing is published or deleted** without you. The only exception is automatic publishing (below), which you turn on yourself and which is off by default.
 
 ### Turn on the connector (3 minutes)
 
@@ -555,12 +583,49 @@ It starts with `get_site`, then uses the built-in assistant's tools, except imag
 | Tool | What it does |
 |---|---|
 | `get_site` | site inventory (pages, posts, products, categories and their IDs), editorial profile, SEO and GEO rules |
-| `search_content` · `get_content` | search for content, read it in Markdown |
+| `search_content` · `get_content` | search for content, read it in Markdown, with the **numbered outline of its sections** |
 | `find_media` | search for an image in the media library |
-| `create_draft` | create a post, a page or a product page **as a draft**, in Markdown or in layout sections (hero, features, FAQ…) |
+| `get_analysis` | a piece of content's SEO, GEO and Design scores and **every point to fix**, as in the editor; without an ID, the weakest online content and the **internal link audit** of the whole site (broken links, orphan pages, duplicate keyphrases) |
+| `create_draft` | create a post, a page or a product page **as a draft**, in Markdown or in layout sections (hero, features, FAQ…); with `translation_of`, the translation is linked to its original |
 | `update_content` | edit a draft; for published content, prepare a **suggestion** |
+| `update_sections` | change a piece of content's **layout**: replace, insert, move or remove a section (hero, features, FAQ, button, quote, video…); same rule: a draft is edited, published content gets a suggestion |
 
 Each draft comes back with a link to **open it in Éclair**; each suggestion, with a link that **applies it in the editor** without saving it: you review it, then you save (or you close it, and nothing changes). Claude and ChatGPT also ask for your approval before each write action, depending on their own settings.
+
+### Appearance, menus, categories and redirects
+
+On the consent screen, two checkboxes are added to writing. They are ticked if your account has the matching permission: **untick the ones you don't want to entrust** to this app. An app connected before 2.6 doesn't have them: reconnect it to grant them.
+
+| Consent screen checkbox | Tools | Where you approve |
+|---|---|---|
+| **Suggest a new look** (administrators) | `get_design`: the current appearance, the allowed colors, fonts and layouts, the method · `propose_design`: a complete art direction | Settings › Appearance: the suggestion is the selected card, visible in the **live preview** on your real pages; you adjust, then you save |
+| **Suggest menus, categories and redirects** | `get_structure` · `propose_menu` · `propose_category` · `propose_redirect` | Menus, Categories, Redirects: the usual form is prefilled; you check, then you save |
+
+Ask, for example: “Suggest a new look for me, something warmer, without touching the logo”, “Redo the main menu with our four service pages” or “My old page /tarifs-2024 no longer exists: suggest a redirect”.
+
+- **Never any CSS written by the AI**: it only picks from Éclair's settings (five colors, a font from the list, layouts). The site **corrects the contrast itself** (WCAG) and tells the AI which colors it adjusted.
+- **Nothing changes on the site before your click**: a suggestion waits 14 days, then is erased. The “Ignore this suggestion” link takes you back to the current setting.
+- A redirect is never suggested from the address of an online page, or from a reserved address.
+
+### Tools of the active features
+
+The features you activate add their own tools to the connector (the consent screen announces them):
+
+| Feature | Tools |
+|---|---|
+| **AI bots** | `get_ai_visits`: which AIs read your site, which pages, for what purpose, and which published pages none of them has read |
+| **Editorial calendar** | `get_plan`: the ideas and what became of them · `add_plan_idea`: add an idea (never an article) |
+| **Visits** | `get_visits`: arrivals by source family, by AI assistant, and the most frequent landing pages |
+
+A feature you install can declare some too: see the [feature contract](EXTENSION-CONTRACT.md).
+
+### Ready-made commands
+
+The connector publishes commands (the MCP protocol's “prompts”), which apps that support them offer in their menu: **New article**, **Improve a page**, **Site audit**, **New look** (if the checkbox is ticked) and **Finish the migration** (after a WordPress import). Each one starts a step-by-step sequence written for the tools your connection really has: you only have to give the topic or the page.
+
+### Connector log
+
+In **Settings › AI assistant › Latest connector actions**, you'll find what Claude or ChatGPT wrote or suggested: drafts created, changes and layout changes prepared, look, menus, categories and redirects suggested, articles published, with the app, the account, the time and a **View** link. Reads aren't listed there, and the text sent by the AI is never copied into it.
 
 ### Connector security
 
@@ -570,6 +635,7 @@ Each draft comes back with a link to **open it in Éclair**; each suggestion, wi
 - **Protected Allow button**: on every approval page, it starts out grayed out, only turns on after a moment and a gesture on the page, and turns off as soon as the window goes to the background. Without JavaScript, authorizing is impossible, and the page says so.
 - **One-hour tokens**, renewed automatically and replaced at each renewal; after 60 days without use, you have to give your approval again. Only their hashes are stored, excluded from backups.
 - **Revoke access**: one button per app in Settings › AI assistant. Turning off the connector cuts off all apps; so does changing your password or logging out all your devices.
+- **Separate permissions per app**: writing, appearance, site structure (menus, categories, redirects) and automatic publishing are each granted on the consent screen, and are then shown next to each connected app. Appearance is reserved for administrators; an account that loses a permission takes it away from its apps at once.
 - **Same permissions as the built-in assistant**: editors only have access if “Editors can use the assistant” is checked; at most 60 changes per hour per app, to prevent loops (a strict limit, which no longer refills after 15 minutes); searches are limited to 200 characters.
 - **What goes to Anthropic or OpenAI**: the content the AI reads to answer you, under the terms of your subscription.
 
@@ -579,6 +645,81 @@ Each draft comes back with a link to **open it in Éclair**; each suggestion, wi
 - **Éclair is installed in a subfolder**: some apps look for authorization at the root of the domain. Install Éclair at the root of a domain or subdomain instead.
 - **Firewall or bot protection** (Cloudflare…): let `/_eclair/` and `/.well-known/` through.
 - **A suggestion no longer applies**: the content has changed since; ask the AI for the change again.
+- **“This suggestion no longer exists”** (appearance, menu, category, redirect): it has already been saved, or it is more than 14 days old.
+- **The AI says it can't suggest a look or a menu**: the checkbox wasn't ticked when connecting, or the app was connected before 2.6. Revoke its access in Settings › AI assistant, then reconnect it.
+
+---
+
+## Internal links: an audit of your whole site
+
+The editor's analysis scores one page at a time. The **Internal links** menu goes through all your online content and shows you, for the whole site:
+
+- **Broken links**: a link that leads to an address on your site that doesn't exist, or no longer does (deleted page, draft, scheduled post, closed shop), including in your menus. Open the content, fix the link or remove it.
+- **Orphan pages**: an online page you can't reach from the home page or a menu by following the links the site displays. Add a link to it in content on a related topic, or put it in a menu. If it's your blog or your shop that nothing links to, Éclair tells you just once: add it to a menu.
+- **Duplicate keyphrases**: several pieces of content in the same language target the same keyphrase and compete with each other (case, accents and simple plurals ignored). Keep one main page, make the others' keyphrase more specific, or merge them.
+- **Never linked from a text**: content the site lists by itself (blog, category, shop) but that no text or menu links to. A link from a related post helps it.
+- Collapsed at the bottom of the page: content without a keyphrase, content that leads to no other page, and the number of links received and given by each piece of content.
+
+The analysis runs again by itself when you open the screen if your site has changed; the **Run the analysis again** button restarts it on demand. The dashboard shows a short card when there is something to fix. Nothing is computed on your public pages or when the dashboard is displayed: the analysis takes about 30 ms for 500 pieces of content and half a second for 10,000 (measured locally). On a very large site or slow hosting, it may be limited to the most recent content: the screen says so.
+
+Translations of the same content don't create a false problem, and pages excluded from search engines (noindex) are never reported as orphans. Your AI reads the same audit through the [MCP connector](#what-the-ai-can-do): `get_analysis`, without an ID, adds it to its overview.
+
+Limits: links added by a site theme aren't read, and a link's anchor (`#…`) isn't checked.
+
+---
+
+## Visits: where your visitors come from
+
+**AI bots** tells you which AIs *read* your site; **Visits** tells you how many people *arrive* from them. Add the feature in **Features › Visits**: nothing is recorded until you do.
+
+- **What is counted: arrivals**, not page views. An arrival is a person who opens a page of your site coming from elsewhere (a search engine, an AI assistant, a social network, another site) or with no origin (bookmark, typed address, link in an email). Navigation from one page of your site to another isn't counted: since Éclair preloads pages on hover, a server-side page view counter would be wrong.
+- **Five source families**: AI assistants (ChatGPT, Perplexity, Claude, Gemini, Copilot, Le Chat…), search engines, social networks, other sites, and direct access or unknown source. This last family also includes bots that don't declare themselves: read it as an order of magnitude.
+- **The screen** (7, 30 or 90 days): total arrivals, each family's share, breakdown by AI assistant, most frequent landing pages from AIs and from all sources combined.
+- **What is recorded for each arrival**: the hour (not the minute), the page's address, and the source, that is, the domain name the person comes from or the link's `utm_source` value (ChatGPT adds `utm_source=chatgpt.com` to its own). **What is never recorded**: the IP address, the browser, a cookie, an identifier, the full address of the originating page. Nothing links two arrivals by the same person, and the site still sets no cookie.
+- Not counted: declared bots, browser preloads, people logged in to the admin, errors, files (feeds, sitemap, `.md` versions).
+- The log is capped (256 KB per day, 13 months) and stays on your server, excluded from backups. Your AI can read it through the [MCP connector](#tools-of-the-active-features) (`get_visits`).
+
+These figures are orders of magnitude, not a certified audience measurement: some browsers and apps hide the origin, and the arrival is then filed under “direct access”.
+
+---
+
+## Webhooks (Make, Zapier, n8n)
+
+The **Webhooks** feature notifies the tool of your choice when your site changes: automatically post an article to your social networks, add it to your newsletter, send every contact message to your CRM…
+
+1. In **Features**, add **Webhooks**.
+2. In your tool (Make: *Webhooks › Custom webhook* module; Zapier: *Webhooks by Zapier › Catch Hook*; n8n: *Webhook* node), create an `https://` receiving address and copy it.
+3. In **Webhooks › Set the address**, paste it and tick what you want to receive: **content** (published, updated, taken offline, deleted) and, if you want, the **messages** from the contact form. This second checkbox sends the name, email and text of each message to that address: only tick it for a tool you control.
+4. Click **Send a test**: your tool should receive a `ping` event.
+
+Each delivery is a JSON `POST` request:
+
+```json
+{
+  "event": "content.published",
+  "site": "https://ton-site.fr",
+  "sent": "2026-12-01T09:30:00+01:00",
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+}
+```
+
+| Event | When |
+|---|---|
+| `content.published` | a piece of content goes online (a scheduled post: at its scheduled time) |
+| `content.updated` | online content is changed |
+| `content.unpublished` | online content goes back to draft |
+| `content.deleted` | online content is deleted |
+| `message.received` | a message arrives through the contact form (`data`: `name`, `email`, `message`, `page`, `date`) |
+| `ping` | you clicked “Send a test” |
+
+- **Your site doesn't slow down**: the delivery goes out after the reply to the visitor, only once, 5 seconds at most. A failure is recorded in **Latest deliveries**; it isn't retried.
+- **Check the signature**: the `X-Eclair-Signature` header is `sha256=` followed by the HMAC-SHA256 of the body with the **signing key** shown on the page. It stays on your server, excluded from backups; **New key** replaces the old one at once.
+- **Public `https://` address only**: never your own server or a private network, and redirects aren't followed.
+- At most 120 deliveries per hour; a bulk import (WordPress migration) triggers nothing.
+- A **scheduled** post is announced at its scheduled time if the features' scheduled task is called every hour (Features page), otherwise at the next change to the site.
+
+Developers can listen to the same events in their own feature: see the [feature contract](EXTENSION-CONTRACT.md).
 
 ---
 
@@ -613,7 +754,7 @@ Each draft comes back with a link to **open it in Éclair**; each suggestion, wi
 - **Images re-encoded on upload** (removes hidden payloads and EXIF/GPS data); animated GIFs rewritten block by block; any image containing code is refused; 40 megapixels maximum; SVGs refused, no scripts or file listing in `/media`.
 
 **Admin**
-- **Customizable admin URL** (fewer bots), administrator / editor roles; the site's “Edit” button doesn't reveal that URL.
+- **Customizable admin URL** (fewer bots), administrator / editor / contributor roles (see [The three roles](#the-three-roles)); the site's “Edit” button doesn't reveal that URL.
 - **Tightly scoped Google Drive backups**: access limited to the files created by Éclair, encrypted and revocable token, never included in a backup; connecting requires confirming your password and is tied to the session of the administrator who starts it: the code only shows there, and only within 15 minutes of starting. The Security page shows who connected it. If that account is deleted or is no longer an administrator, backups stop, the connection is removed and administrators are asked to connect it again.
 - **Bounded AI assistant**: drafts and suggestions only, API keys encrypted and excluded from backups, monthly budget and daily quota (details in [AI assistant](#security-and-privacy)).
 - **Bounded logs** (truncated fields, at most 2 MB per log): they can't be inflated. A full log becomes the previous segment (`*-1.php`) instead of losing its older half; stored email addresses and browsers are cut at 100 characters. Anonymous login failures have their own file, `data/logs/login-failures.php`: a flood of attempts no longer pushes real events out of the security log. The Security page shows the latest real events and the latest anonymous failures.

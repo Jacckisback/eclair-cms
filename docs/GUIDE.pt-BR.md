@@ -10,17 +10,20 @@ Tudo o que você precisa saber para instalar, usar, proteger e manter o Éclair.
 
 1. [Instalação](#instalação)
 2. [Recursos em detalhe](#recursos-em-detalhe)
-3. [Uso no dia a dia](#uso-no-dia-a-dia)
+3. [Uso no dia a dia](#uso-no-dia-a-dia) (incluindo o [link de pré-visualização de um rascunho](#pedir-a-revisão-de-um-rascunho-sem-criar-conta) e [Os três papéis](#os-três-papéis))
 4. [Modo Visual](#modo-visual)
 5. [Direções de arte](#direções-de-arte) (incluindo os [Ajustes em um clique](#ajustes-em-um-clique), [Imagine minha direção com a IA](#imagine-minha-direção-com-a-ia) e a [Pontuação de design](#pontuação-de-design))
 6. [Temas](#temas)
 7. [Loja](#loja)
 8. [Assistente de IA](#assistente-de-ia) (incluindo [Criar uma página com IA](#criar-uma-página-com-ia), o [Calendário editorial](#calendário-editorial), o [Site antigo](#site-antigo-wayback-machine), a [Afiliação](#afiliação) e o [Google Discover](#google-discover))
-9. [Conector MCP (Claude e ChatGPT)](#conector-mcp-claude-e-chatgpt)
-10. [Segurança](#segurança)
-11. [Atualizar, fazer backup, mudar de hospedagem](#atualizar-fazer-backup-mudar-de-hospedagem) (incluindo a [Atualização em um clique](#atualização-em-um-clique) e os [Backups no Google Drive](#backups-no-google-drive))
-12. [Solução de problemas](#solução-de-problemas) (incluindo [Nginx](#nginx))
-13. [Para desenvolvedores](#para-desenvolvedores)
+9. [Conector MCP (Claude e ChatGPT)](#conector-mcp-claude-e-chatgpt) (incluindo [Aparência, menus, categorias e redirecionamentos](#aparência-menus-categorias-e-redirecionamentos))
+10. [Ligações internas: a auditoria de todo o seu site](#ligações-internas-a-auditoria-de-todo-o-seu-site)
+11. [Visitas: de onde vêm os seus visitantes](#visitas-de-onde-vêm-os-seus-visitantes)
+12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+13. [Segurança](#segurança)
+14. [Atualizar, fazer backup, mudar de hospedagem](#atualizar-fazer-backup-mudar-de-hospedagem) (incluindo a [Atualização em um clique](#atualização-em-um-clique) e os [Backups no Google Drive](#backups-no-google-drive))
+15. [Solução de problemas](#solução-de-problemas) (incluindo [Nginx](#nginx))
+16. [Para desenvolvedores](#para-desenvolvedores)
 
 ---
 
@@ -106,7 +109,9 @@ O painel mostra uma checklist “Primeiros passos”: logo e cor, página inicia
 
 ### ✍️ Editor de blocos
 
-- 18 blocos: texto, subtítulo (H2-H4), lista, citação, imagem, quadro de destaque, FAQ, tabela, botão, vídeo do YouTube/Vimeo (sem cookies antes do clique), código, separador, destaque, diferenciais, equipe (retratos, cargos, apresentações), últimos artigos, produtos (vitrine da loja), formulário de contato.
+- 23 blocos: texto, subtítulo (H2-H4), lista, citação, imagem, quadro de destaque, FAQ, tabela, botão, vídeo do YouTube/Vimeo (sem cookies antes do clique), código, separador, destaque, diferenciais, equipe (retratos, cargos, apresentações), últimos artigos, produtos (vitrine da loja), formulário de contato, e cinco blocos de vitrine: **depoimentos**, **preços** (planos com o que cada um inclui, um plano em destaque), **galeria** (imagens da biblioteca de mídia, em WebP responsivo), **etapas** numeradas e **números-chave**.
+  - Os blocos de vitrine seguem o seu tema ou a sua direção de arte (cores, cantos, modo escuro) e não adicionam nenhum script. O estilo deles só é inserido nas páginas que os usam: as outras páginas não mudam nem um byte.
+  - Eles não adicionam nenhum dado estruturado: depoimentos publicados pelo próprio site não são avaliações verificáveis, e o Éclair não os apresenta como tais ao Google. Coloque neles só depoimentos, preços e números de verdade; o assistente de IA, por sua vez, nunca os inventa.
 - Digite **`/`** em uma linha vazia para escolher um bloco, arraste e solte, barra de formatação (negrito, itálico, link, código, marca-texto).
 - **Links internos assistidos**: enquanto você digita um link, o editor sugere suas páginas e artigos (links internos em 2 segundos).
 - **Colagem inteligente** do Word, do Google Docs ou de uma página web: títulos, listas, tabelas e negritos viram blocos limpos.
@@ -117,7 +122,7 @@ O painel mostra uma checklist “Primeiros passos”: logo e cor, página inicia
 
 ### 🧩 Todo o resto
 
-Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das imagens em uso), menus com arrastar e soltar (cabeçalho e rodapé), categorias “pilar” para um cluster de conteúdo, busca no site, formulário de contato antispam **sem captcha** (campo isca, token, limites por rede e por dia) com caixa de entrada, contas de administrador e redator, 6 temas e 12 direções de arte com pré-visualização ao vivo, modo escuro automático, 6 fontes do sistema, cor principal com contraste WCAG garantido, painel em 7 idiomas (português, inglês, francês, espanhol, alemão, italiano, chinês), site público em 6 idiomas (fr, es, en, de, it, pt).
+Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das imagens em uso), menus com arrastar e soltar (cabeçalho e rodapé), categorias “pilar” para um cluster de conteúdo, busca no site, formulário de contato antispam **sem captcha** (campo isca, token, limites por rede e por dia) com caixa de entrada, contas de administrador, redator e colaborador, link compartilhável de pré-visualização de um rascunho, webhooks, 6 temas e 12 direções de arte com pré-visualização ao vivo, modo escuro automático, 6 fontes do sistema, cor principal com contraste WCAG garantido, painel em 7 idiomas (português, inglês, francês, espanhol, alemão, italiano, chinês), site público em 6 idiomas (fr, es, en, de, it, pt).
 
 ---
 
@@ -134,6 +139,8 @@ Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das ima
 | Adicionar meu próprio CSS | Configurações › Aparência › CSS personalizado |
 | Ativar ou desativar as microanimações | Configurações › Aparência › Microanimações (site) · Meu perfil › Interface (administração) |
 | Ver quais IA leem meu site | **Robôs IA** |
+| Saber de onde vêm meus visitantes e quantos as IAs me enviam | Funcionalidades › **Visitas** |
+| Encontrar os links quebrados, as páginas órfãs e as frases-chave duplicadas | **Ligações internas** |
 | Planejar meus artigos, pedir à IA que os proponha e redija | **Planeamento** |
 | Devolver uma página aos endereços antigos do meu domínio | **Site antigo** |
 | Gerenciar meus links de afiliado e criar um artigo com a IA | **Afiliação** |
@@ -146,10 +153,31 @@ Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das ima
 | Permitir ou bloquear as IAs | Configurações › IA & GEO |
 | Ativar o assistente de IA | Configurações › Assistente de IA |
 | Conectar o Google Search Console | Configurações › SEO |
+| Informar minha atividade (restaurante, encanador, cabeleireiro…) ao Google | Configurações › SEO › Endereço e horário de funcionamento (comércio local) › **Atividade** |
+| Pedir a alguém sem conta que revise um rascunho | Editor › aba Documento › Visualizar › **Partilhar a pré-visualização** |
+| Dar um acesso “só rascunhos” | Usuários › papel **Colaborador** |
+| Avisar o Make, o Zapier ou o n8n a cada publicação | Funcionalidades › **Webhooks** |
+| Mudar a aparência, um menu ou um redirecionamento pelo Claude ou pelo ChatGPT | [Conector MCP](#aparência-menus-categorias-e-redirecionamentos) |
 | Adicionar um link ao menu | Menus |
 | Redirecionar uma URL antiga | Redirecionamentos |
 | Ativar a autenticação em dois fatores | Meu perfil › Autenticação de dois fatores |
 | Baixar um backup | Segurança › Backup |
+
+### Pedir a revisão de um rascunho sem criar conta
+
+Abra o conteúdo no editor, salve-o e, na aba **Documento › Visualizar**, clique em **Partilhar a pré-visualização**. O Éclair mostra um link secreto (`https://ton-site.fr/_eclair/preview/…`): copie-o na hora com **Copiar**, porque ele não será mais exibido depois. Ele vale por 7 dias (a data é indicada) e mostra sempre a última versão salva, no tema do site, sob o aviso “Pré-visualização: este conteúdo não está publicado”. Um único link por conteúdo: criar um novo cancela o anterior, e **Revogar** o corta na hora. Depois que o conteúdo é publicado, o link leva à página pública dele; se o conteúdo for excluído, o link não leva mais a lugar nenhum.
+
+A página de pré-visualização não é indexada nem guardada em cache, e o link não dá acesso a mais nada (nem a outro rascunho, nem ao painel). Trate-o como uma senha: qualquer pessoa que o tenha pode ler o rascunho. Ele continua visível no histórico do navegador do seu revisor e nos registros de acesso da sua hospedagem. Os colaboradores não podem criar link.
+
+### Os três papéis
+
+| Papel | O que ele pode fazer |
+|---|---|
+| **Administrador** | Tudo: configurações, aparência, contas, segurança, atualizações, funções. |
+| **Editor** (redator) | Escrever, publicar, alterar e excluir os conteúdos; mídia, categorias, menus, mensagens, redirecionamentos. |
+| **Colaborador** | Escrever e alterar **rascunhos**, enviar imagens. Ele não publica, não agenda, não altera nem exclui um conteúdo no ar, não troca nem exclui uma imagem, e não vê as mensagens nem as configurações. |
+
+O papel é escolhido em **Usuários**. Para um colaborador, o editor não mostra o botão **Publicar**, e um conteúdo no ar abre só para leitura. A regra é aplicada pelo próprio site a cada salvamento, seja qual for o caminho (editor, assistente de IA, conector MCP, funções): não é só um botão escondido.
 
 Atalhos do editor: `/` inserir um bloco · `Ctrl+S` salvar · `Ctrl+K` link · `Ctrl+B` negrito · `Ctrl+I` itálico · `Enter` novo parágrafo · `Shift+Enter` quebra de linha · `Ctrl+J` assistente de IA · `Ctrl+Z` desfazer · `Ctrl+Shift+Z` ou `Ctrl+Y` refazer (`Cmd` no Mac).
 
@@ -503,7 +531,7 @@ Uma imagem custa cerca de US$ 0,05 (FLUX 3 em 1 megapixel: US$ 0,048). Preços p
 
 ## Conector MCP (Claude e ChatGPT)
 
-Você prefere trabalhar no **Claude** ou no **ChatGPT**, com a assinatura que já tem? O conector MCP (*Model Context Protocol*, o padrão aberto que conecta as IAs a ferramentas) abre o seu site para eles, que leem os seus conteúdos, escrevem rascunhos no seu tom e preparam alterações. **Sem chave de API e sem custo para o site**: quem trabalha é a sua assinatura. Assim como no assistente integrado, **nada é publicado nem excluído** sem você. A única exceção é a publicação automática (abaixo), que você mesmo ativa e que vem desativada por padrão.
+Você prefere trabalhar no **Claude** ou no **ChatGPT**, com a assinatura que já tem? O conector MCP (*Model Context Protocol*, o padrão aberto que conecta as IAs a ferramentas) abre o seu site para eles, que leem os seus conteúdos, escrevem rascunhos no seu tom, preparam alterações e, se você quiser, propõem uma nova aparência, menus ou redirecionamentos. **Sem chave de API e sem custo para o site**: quem trabalha é a sua assinatura. Assim como no assistente integrado, **nada é publicado nem excluído** sem você. A única exceção é a publicação automática (abaixo), que você mesmo ativa e que vem desativada por padrão.
 
 ### Ativar o conector (3 minutos)
 
@@ -555,12 +583,49 @@ Ela começa por `get_site` e depois usa as ferramentas do assistente integrado, 
 | Ferramenta | Função |
 |---|---|
 | `get_site` | inventário do site (páginas, artigos, produtos, categorias e seus identificadores), perfil editorial, regras de SEO e GEO |
-| `search_content` · `get_content` | buscar um conteúdo e lê-lo em Markdown |
+| `search_content` · `get_content` | buscar um conteúdo e lê-lo em Markdown, com a **lista numerada das seções dele** |
 | `find_media` | buscar uma imagem na biblioteca de mídia |
-| `create_draft` | criar um artigo, uma página ou uma página de produto **como rascunho**, em Markdown ou em seções de layout (destaque, diferenciais, FAQ…) |
+| `get_analysis` | as notas de SEO, GEO e Design de um conteúdo e **cada ponto a corrigir**, como no editor; sem identificador, os conteúdos no ar mais fracos e a **auditoria dos links internos** do site inteiro (links quebrados, páginas órfãs, frases-chave duplicadas) |
+| `create_draft` | criar um artigo, uma página ou uma página de produto **como rascunho**, em Markdown ou em seções de layout (destaque, diferenciais, FAQ…); com `translation_of`, a tradução fica ligada ao original |
 | `update_content` | alterar um rascunho; para um conteúdo publicado, preparar uma **proposta** |
+| `update_sections` | mudar o **layout** de um conteúdo: substituir, inserir, mover ou remover uma seção (destaque, diferenciais, FAQ, botão, citação, vídeo…); mesma regra: um rascunho é alterado, e um conteúdo publicado recebe uma proposta |
 
 Cada rascunho volta com um link para **abri-lo no Éclair**; cada proposta, com um link que a **aplica no editor** sem salvá-la: você revisa e depois salva (ou fecha, e nada muda). Além disso, o Claude e o ChatGPT pedem a sua autorização antes de cada ação de escrita, conforme as configurações deles.
+
+### Aparência, menus, categorias e redirecionamentos
+
+Na tela de autorização, duas caixas se somam à redação. Elas vêm marcadas se a sua conta tiver a permissão correspondente: **desmarque as que você não quer confiar** a esse aplicativo. Um aplicativo conectado antes da 2.6 não as tem: reconecte-o para dá-las a ele.
+
+| Caixa da tela de autorização | Ferramentas | Onde você valida |
+|---|---|---|
+| **Propor uma nova aparência** (administradores) | `get_design`: a aparência atual, as cores, fontes e composições permitidas, o método · `propose_design`: uma direção de arte completa | Configurações › Aparência: a proposta é o cartão selecionado, visível na **pré-visualização ao vivo** nas suas páginas reais; você ajusta e depois salva |
+| **Propor menus, categorias e redirecionamentos** | `get_structure` · `propose_menu` · `propose_category` · `propose_redirect` | Menus, Categorias, Redirecionamentos: o formulário habitual vem preenchido; você revisa e depois salva |
+
+Peça, por exemplo: “Proponha uma nova aparência, mais acolhedora, sem mexer no logo”, “Refaça o menu principal com as nossas quatro páginas de serviços” ou “Minha página antiga /tarifs-2024 não existe mais: proponha um redirecionamento”.
+
+- **Nunca CSS escrito pela IA**: ela só escolhe entre os ajustes do Éclair (cinco cores, uma fonte da lista, composições). O próprio site **corrige os contrastes** (WCAG) e diz à IA quais cores ajustou.
+- **Nada muda no site antes do seu clique**: uma proposta espera 14 dias e depois é apagada. O link “Ignorar esta proposta” leva você de volta à configuração atual.
+- Um redirecionamento nunca é proposto a partir do endereço de uma página no ar, nem a partir de um endereço reservado.
+
+### Ferramentas das funções ativas
+
+As funções que você ativa adicionam as próprias ferramentas ao conector (a tela de autorização as anuncia):
+
+| Função | Ferramentas |
+|---|---|
+| **Robôs IA** | `get_ai_visits`: quais IA leem o seu site, quais páginas, para quê, e quais páginas publicadas nenhuma leu |
+| **Calendário editorial** | `get_plan`: as ideias e o que elas se tornaram · `add_plan_idea`: adicionar uma ideia (nunca um artigo) |
+| **Visitas** | `get_visits`: chegadas por família de origens, por assistente de IA, e páginas de chegada mais frequentes |
+
+Uma função que você instala também pode declarar ferramentas: veja o [contrato das funções](EXTENSION-CONTRACT.md).
+
+### Comandos prontos para usar
+
+O conector publica comandos (os “prompts” do protocolo MCP), que os aplicativos que os suportam oferecem no menu deles: **Novo artigo**, **Melhorar uma página**, **Auditoria do site**, **Nova aparência** (se a caixa estiver marcada) e **Concluir a migração** (depois de uma importação do WordPress). Cada um inicia um passo a passo escrito para as ferramentas que a sua conexão realmente tem: você só precisa informar o tema ou a página.
+
+### Registro do conector
+
+Em **Configurações › Assistente de IA › Últimas ações do conector**, você encontra o que o Claude ou o ChatGPT escreveram ou propuseram: rascunhos criados, alterações e layouts preparados, aparência, menus, categorias e redirecionamentos propostos, artigos publicados, com o aplicativo, a conta, a hora e um link **Ver**. As leituras não aparecem ali, e o texto enviado pela IA nunca é copiado para lá.
 
 ### Segurança do conector
 
@@ -570,6 +635,7 @@ Cada rascunho volta com um link para **abri-lo no Éclair**; cada proposta, com 
 - **Botão Permitir protegido**: em cada página de autorização, ele começa acinzentado, só é ativado depois de um instante e de um gesto na página, e é desativado assim que a janela vai para segundo plano. Sem JavaScript, é impossível autorizar, e a página avisa.
 - **Tokens de uma hora**, renovados automaticamente e substituídos a cada renovação; depois de 60 dias sem uso, é preciso dar a sua autorização de novo. Só os hashes deles são armazenados, fora dos backups.
 - **Revogar acesso**: um botão por aplicativo em Configurações › Assistente de IA. Desativar o conector corta o acesso de todos os aplicativos; trocar a senha ou desconectar todos os seus dispositivos também.
+- **Permissões separadas por aplicativo**: redação, aparência, estrutura do site (menus, categorias, redirecionamentos) e publicação automática são dadas uma a uma na tela de autorização e aparecem depois ao lado de cada aplicativo conectado. A aparência é reservada aos administradores; uma conta que perde uma permissão a retira na hora dos aplicativos dela.
 - **Mesmas permissões do assistente integrado**: os redatores só têm acesso se a opção “Os editores podem usar o assistente” estiver marcada; no máximo 60 alterações por hora e por aplicativo, para evitar loops (um limite rígido, que não se recarrega mais depois de 15 minutos); buscas limitadas a 200 caracteres.
 - **O que vai para a Anthropic ou a OpenAI**: os conteúdos que a IA lê para responder a você, conforme os termos da sua assinatura.
 
@@ -579,6 +645,81 @@ Cada rascunho volta com um link para **abri-lo no Éclair**; cada proposta, com 
 - **O Éclair está instalado em uma subpasta**: alguns aplicativos procuram a autorização na raiz do domínio. Prefira instalar o Éclair na raiz de um domínio ou de um subdomínio.
 - **Firewall ou proteção contra robôs** (Cloudflare…): libere `/_eclair/` e `/.well-known/`.
 - **Uma proposta não pode mais ser aplicada**: o conteúdo mudou desde então; peça a alteração de novo à IA.
+- **“Esta proposta não existe mais”** (aparência, menu, categoria, redirecionamento): ela já foi salva ou tem mais de 14 dias.
+- **A IA diz que não pode propor aparência nem menu**: a caixa não estava marcada na conexão, ou o aplicativo foi conectado antes da 2.6. Corte o acesso dele em Configurações › Assistente de IA e depois reconecte-o.
+
+---
+
+## Ligações internas: a auditoria de todo o seu site
+
+A análise do editor dá nota a uma página de cada vez. O menu **Ligações internas** relê todos os seus conteúdos no ar e mostra, para o site inteiro:
+
+- **Links quebrados**: um link que leva a um endereço do seu site que não existe ou não existe mais (página excluída, rascunho, artigo agendado, loja fechada), inclusive nos seus menus. Abra o conteúdo e corrija o link ou remova-o.
+- **Páginas órfãs**: uma página no ar à qual não dá para chegar a partir da página inicial ou de um menu seguindo os links que o site mostra. Adicione um link para ela em um conteúdo de assunto próximo ou coloque-a em um menu. Se for o seu blog ou a sua loja que nada cita, o Éclair avisa você uma única vez: adicione-o a um menu.
+- **Frases-chave duplicadas**: vários conteúdos do mesmo idioma miram a mesma frase e competem entre si (maiúsculas, acentos e plurais simples são ignorados). Mantenha uma página principal e dê às outras uma frase mais precisa, ou junte-as.
+- **Nunca citados em um texto**: conteúdos que o site lista sozinho (blog, categoria, loja), mas que nenhum texto nem menu cita. Um link a partir de um artigo de assunto próximo ajuda.
+- Recolhidos no fim da página: os conteúdos sem frase-chave, os que não levam a nenhuma outra página e o número de links recebidos e dados por cada conteúdo.
+
+A análise se refaz sozinha quando você abre a tela e o site mudou; o botão **Refazer a análise** a repete quando você quiser. O painel mostra um cartão curto quando há algo a corrigir. Nada é calculado nas suas páginas públicas nem na exibição do painel: a análise leva cerca de 30 ms para 500 conteúdos e meio segundo para 10.000 (medido localmente). Em um site muito grande ou em uma hospedagem lenta, ela pode se limitar aos conteúdos mais recentes: a tela avisa.
+
+As traduções de um mesmo conteúdo não criam falsos problemas, e as páginas excluídas dos buscadores (noindex) nunca são apontadas como órfãs. A sua IA lê a mesma auditoria pelo [conector MCP](#o-que-a-ia-pode-fazer): `get_analysis`, sem identificador, a inclui na visão geral que devolve.
+
+Limites: os links adicionados por um tema do site não são lidos, e a âncora de um link (`#…`) não é verificada.
+
+---
+
+## Visitas: de onde vêm os seus visitantes
+
+**Robôs IA** diz quais IA *leem* o seu site; **Visitas** diz quantas pessoas *chegam* a partir delas. Adicione a função em **Funcionalidades › Visitas**: nada é registrado enquanto você não fizer isso.
+
+- **O que é contado: as chegadas**, não as páginas vistas. Uma chegada é uma pessoa que abre uma página do seu site vindo de outro lugar (um mecanismo de busca, um assistente de IA, uma rede social, outro site) ou sem origem (favorito, endereço digitado, link de um e-mail). A navegação de uma página para outra do seu site não é contada: como o Éclair pré-carrega as páginas quando o mouse passa sobre um link, um contador de páginas vistas no servidor estaria errado.
+- **Cinco famílias de origens**: assistentes de IA (ChatGPT, Perplexity, Claude, Gemini, Copilot, Le Chat…), mecanismos de busca, redes sociais, outros sites e acesso direto ou origem desconhecida. Essa última família também contém robôs que não se declaram: leia-a como uma ordem de grandeza.
+- **A tela** (7, 30 ou 90 dias): total de chegadas, parcela de cada família, detalhe por assistente de IA, páginas de chegada mais frequentes a partir das IAs e de todas as origens juntas.
+- **O que é registrado em cada chegada**: a hora (não o minuto), o endereço da página e a origem, ou seja, o nome de domínio de onde a pessoa vem ou o valor de `utm_source` do link (o ChatGPT adiciona `utm_source=chatgpt.com` aos dele). **O que nunca é registrado**: o endereço IP, o navegador, um cookie, um identificador, o endereço completo da página de origem. Nada liga duas chegadas de uma mesma pessoa, e o site continua sem colocar nenhum cookie.
+- Não são contados: os robôs declarados, os pré-carregamentos do navegador, as pessoas logadas no painel, os erros, os arquivos (feeds, sitemap, versões `.md`).
+- O registro é limitado (256 KB por dia, 13 meses) e fica no seu servidor, fora dos backups. A sua IA pode lê-lo pelo [conector MCP](#ferramentas-das-funções-ativas) (`get_visits`).
+
+Esses números são ordens de grandeza, não uma medição de audiência certificada: alguns navegadores e aplicativos escondem a origem, e a chegada é então classificada como “acesso direto”.
+
+---
+
+## Webhooks (Make, Zapier, n8n)
+
+A função **Webhooks** avisa a ferramenta que você escolher quando o seu site muda: publicar automaticamente um artigo nas suas redes, adicioná-lo à sua newsletter, enviar cada mensagem de contato ao seu CRM…
+
+1. Em **Funcionalidades**, adicione **Webhooks**.
+2. Na sua ferramenta (Make: módulo *Webhooks › Custom webhook*; Zapier: *Webhooks by Zapier › Catch Hook*; n8n: nó *Webhook*), crie um endereço de recebimento em `https://` e copie-o.
+3. Em **Webhooks › Configurar o endereço**, cole-o e marque o que você quer receber: os **conteúdos** (publicado, alterado, retirado, excluído) e, se quiser, as **mensagens** do formulário de contato. Essa segunda caixa envia o nome, o e-mail e o texto de cada mensagem para esse endereço: só a marque para uma ferramenta que você controla.
+4. Clique em **Enviar um teste**: a sua ferramenta deve receber um evento `ping`.
+
+Cada envio é uma requisição `POST` em JSON:
+
+```json
+{
+  "event": "content.published",
+  "site": "https://ton-site.fr",
+  "sent": "2026-12-01T09:30:00+01:00",
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+}
+```
+
+| Evento | Quando |
+|---|---|
+| `content.published` | um conteúdo entra no ar (um artigo agendado: no horário dele) |
+| `content.updated` | um conteúdo no ar é alterado |
+| `content.unpublished` | um conteúdo no ar volta a ser rascunho |
+| `content.deleted` | um conteúdo no ar é excluído |
+| `message.received` | uma mensagem chega pelo formulário de contato (`data`: `name`, `email`, `message`, `page`, `date`) |
+| `ping` | você clicou em “Enviar um teste” |
+
+- **O seu site não fica mais lento**: o envio sai depois da resposta ao visitante, uma única vez, em 5 segundos no máximo. Uma falha é anotada em **Últimos envios** e não é tentada de novo.
+- **Verifique a assinatura**: o cabeçalho `X-Eclair-Signature` vale `sha256=` seguido do HMAC-SHA256 do corpo com a **chave de assinatura** exibida na página. Ela fica no seu servidor, fora dos backups; **Nova chave** substitui a antiga na hora.
+- **Só endereço público em `https://`**: nunca o seu próprio servidor nem uma rede privada, e os redirecionamentos não são seguidos.
+- No máximo 120 envios por hora; uma importação em lote (migração do WordPress) não dispara nada.
+- Um artigo **agendado** é anunciado no horário dele se a tarefa agendada das funções for chamada a cada hora (página Funcionalidades); caso contrário, na próxima alteração do site.
+
+Os desenvolvedores podem escutar os mesmos eventos na própria função: veja o [contrato das funções](EXTENSION-CONTRACT.md).
 
 ---
 
@@ -613,7 +754,7 @@ O Éclair foi feito para um ambiente hostil (hospedagem compartilhada, robôs te
 - **Imagens recodificadas no envio** (remove cargas ocultas e dados EXIF/GPS); GIFs animados reescritos bloco a bloco; qualquer imagem que contenha código é recusada; no máximo 40 megapixels; SVGs recusados, nenhum script nem listagem de arquivos em `/media`.
 
 **Painel**
-- **Endereço do painel personalizável** (menos robôs), papéis de administrador / redator; o botão “Editar” do site não revela esse endereço.
+- **Endereço do painel personalizável** (menos robôs), papéis de administrador / redator / colaborador (veja [Os três papéis](#os-três-papéis)); o botão “Editar” do site não revela esse endereço.
 - **Backups no Google Drive isolados**: acesso limitado aos arquivos criados pelo Éclair, token criptografado e revogável, nunca incluído em um backup; conexão sujeita à confirmação da senha e vinculada à sessão do administrador que a inicia: o código só aparece ali, e só nos 15 minutos seguintes ao seu início. A página Segurança mostra quem fez a conexão. Se essa conta for excluída ou deixar de ser administradora, os backups param, a conexão é removida e os administradores são convidados a refazê-la.
 - **Assistente de IA com limites**: só rascunhos e propostas, chaves de API criptografadas e excluídas dos backups, orçamento mensal e cota diária (detalhes em [Assistente de IA](#segurança-e-privacidade)).
 - **Registros limitados** (campos truncados, no máximo 2 MB por registro): impossível inflá-los. Um registro cheio vira o segmento anterior (`*-1.php`) em vez de perder a metade mais antiga; os e-mails e navegadores gravados são cortados em 100 caracteres. As falhas de login anônimas têm um arquivo próprio, `data/logs/login-failures.php`: uma enxurrada de tentativas não expulsa mais os eventos reais do registro de segurança. A página Segurança mostra os últimos eventos reais e as últimas falhas anônimas.

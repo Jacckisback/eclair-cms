@@ -128,8 +128,9 @@ Type what you need, as you would to a colleague: *“Write an article about choo
 
 Already working in Claude or ChatGPT? Connect them to your site with the built-in **MCP connector**: turn it on in Settings › AI assistant, paste its URL into Claude or ChatGPT, and give your approval. Your AI reads your site, gets your editorial profile and Éclair's SEO and GEO rules, writes drafts and prepares changes to your published pages, which you review in the editor. **Your subscription does the work: no API key, no cost for the site.**
 
+- **It steers the site, not just the text**: “Suggest a new look for me, something warmer”, “Redo the menu with our four services”, “Put the FAQ before the form”. The AI suggests an **art direction** (never CSS: Éclair's settings, with contrast corrected by the site), rearranges the **sections** of a page, prepares **menus, categories and redirects**, and reads Éclair's SEO, GEO and Design analysis to know what to improve. Each suggestion opens in the usual screen, with the live preview: you adjust, you save.
 - **Nothing is published or deleted**: drafts and suggestions only, and you're the one who publishes in Éclair.
-- **Access under your control**: OAuth 2.1 with PKCE, approval given after you log in (two-factor authentication included), access revoked in one click, or automatically if you change your password.
+- **Access under your control**: OAuth 2.1 with PKCE, approval given after you log in (two-factor authentication included), access revoked in one click, or automatically if you change your password. **Separate permissions per app** (writing, appearance, site structure, publishing), which you tick on the consent screen, and a **log** of everything the AI wrote or suggested.
 - **Lightweight**: the MCP server and authorization fit in under 25 KB of PHP, with no dependencies.
 - **In the built-in assistant too**, with your Claude and ChatGPT API keys, you choose the AI for each conversation.
 
@@ -379,7 +380,9 @@ On real shared hosting, add your host's network latency and PHP startup time.
 - **Protected installation**: a 2-hour window, and the site URL verified by the server itself before any redirect.
 - **Signed updates**: each version is announced with an Ed25519 signature from the maintainer, which your site verifies before installing anything; a hacked GitHub repository isn't enough to push code to your site.
 - **Security page**: file integrity check, folder protection test, security log, backup in one click or to Google Drive.
-- **MCP connector disabled by default**: once enabled, OAuth 2.1 with PKCE, approval after login, hashed and revocable tokens, no publishing or deleting possible.
+- **MCP connector disabled by default**: once enabled, OAuth 2.1 with PKCE, approval after login, hashed and revocable tokens, separate permissions per app, no publishing or deleting possible.
+- **Three roles**: administrator, editor, and **contributor**, who writes drafts without being able to put anything online or take anything down (a rule enforced by the site on every save, not just in the interface).
+- **Draft preview link** for a reviewer without an account: secret, 7 days, revocable, never indexed or cached; only the token's hash is kept.
 
 > [!NOTE]
 > **Offensive security review.** Race conditions, brute force, redirects, injections, booby-trapped files: 17 vulnerabilities were found (2 high, 7 medium, 8 low) and all of them fixed. The 13 attack scenarios were then replayed against the fixed version: all neutralized. The automated tests (`php tests/run.php`) cover a large part of them.

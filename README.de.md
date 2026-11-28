@@ -128,8 +128,9 @@ Aktivierung in 5 Minuten und Preise im Detail: siehe [Handbuch, Abschnitt KI-Ass
 
 Du arbeitest schon mit Claude oder ChatGPT? Verbinde sie über den integrierten **MCP-Connector** mit deiner Website: Aktiviere ihn unter Einstellungen › KI-Assistent, füge seine Adresse in Claude oder ChatGPT ein und gib deine Zustimmung. Deine KI liest deine Website, erhält dein Redaktionsprofil und die SEO- und GEO-Regeln von Éclair, schreibt Entwürfe und bereitet Änderungen an deinen veröffentlichten Seiten vor, die du im Editor prüfst. **Dein Abo erledigt die Arbeit: kein API-Schlüssel, keine Kosten für die Website.**
 
+- **Sie steuert die Website, nicht nur die Texte**: „Schlag mir ein neues Design vor, wärmer“, „Bau das Menü mit unseren vier Leistungen neu auf“, „Setz die FAQ vor das Formular“. Die KI schlägt eine **Art Direction** vor (nie CSS: die Einstellungen von Éclair, Kontraste von der Website korrigiert), ordnet die **Abschnitte** einer Seite neu an, bereitet **Menüs, Kategorien und Weiterleitungen** vor und liest die SEO-, GEO- und Design-Analyse von Éclair, um zu wissen, was zu verbessern ist. Jeder Vorschlag öffnet sich auf dem gewohnten Bildschirm, mit der Live-Vorschau: Du passt an, du speicherst.
 - **Nichts wird veröffentlicht oder gelöscht**: nur Entwürfe und Vorschläge, das Veröffentlichen übernimmst du selbst in Éclair.
-- **Zugriff unter deiner Kontrolle**: OAuth 2.1 mit PKCE, Zustimmung nach der Anmeldung (Zwei-Faktor-Authentifizierung inklusive), Zugriff mit einem Klick entzogen, oder automatisch, wenn du dein Passwort änderst.
+- **Zugriff unter deiner Kontrolle**: OAuth 2.1 mit PKCE, Zustimmung nach der Anmeldung (Zwei-Faktor-Authentifizierung inklusive), Zugriff mit einem Klick entzogen, oder automatisch, wenn du dein Passwort änderst. **Getrennte Rechte pro App** (Schreiben, Design, Struktur der Website, Veröffentlichung), die du auf dem Zustimmungsbildschirm anhakst, und ein **Protokoll** über alles, was die KI geschrieben oder vorgeschlagen hat.
 - **Leichtgewichtig**: MCP-Server und Autorisierung kommen mit weniger als 25 KB PHP aus, ohne Abhängigkeiten.
 - **Auch im integrierten Assistenten** wählst du die KI für jede Unterhaltung, mit deinen API-Schlüsseln für Claude und ChatGPT.
 
@@ -379,7 +380,9 @@ Auf echtem Shared Hosting kommen die Netzwerklatenz und der PHP-Start deines Hos
 - **Geschützte Installation**: ein Zeitfenster von 2 Stunden, und die Adresse der Website wird vom Server selbst geprüft, bevor weitergeleitet wird.
 - **Signierte Updates**: Jede Version wird mit einer Ed25519-Signatur des Maintainers angekündigt, die deine Website vor jeder Installation prüft; ein gehacktes GitHub-Repository reicht nicht aus, um Code in deine Website einzuschleusen.
 - **Seite „Sicherheit“**: Integritätsprüfung der Dateien, Test des Ordnerschutzes, Sicherheitsprotokoll, Backup mit einem Klick oder auf Google Drive.
-- **MCP-Connector standardmäßig deaktiviert**: Ist er aktiviert, gelten OAuth 2.1 mit PKCE, Zustimmung nach der Anmeldung sowie gehashte und widerrufbare Tokens; Veröffentlichen und Löschen sind nicht möglich.
+- **MCP-Connector standardmäßig deaktiviert**: Ist er aktiviert, gelten OAuth 2.1 mit PKCE, Zustimmung nach der Anmeldung, gehashte und widerrufbare Tokens sowie getrennte Rechte pro App; Veröffentlichen und Löschen sind nicht möglich.
+- **Drei Rollen**: Administrator, Redakteur und **Mitwirkender**, der Entwürfe schreibt, ohne etwas online stellen oder entfernen zu können (die Regel setzt die Website bei jedem Speichern durch, nicht nur in der Oberfläche).
+- **Vorschau-Link eines Entwurfs** für jemanden, der ohne Konto gegenliest: geheim, 7 Tage, widerrufbar, nie indexiert oder gecacht; gespeichert wird nur der Hash des Tokens.
 
 > [!NOTE]
 > **Offensives Sicherheitsaudit.** Race Conditions, Brute Force, Weiterleitungen, Injections, präparierte Dateien: 17 Schwachstellen wurden gefunden (2 schwere, 7 mittlere, 8 geringe) und alle behoben. Anschließend wurden die 13 Angriffsszenarien gegen die korrigierte Version wiederholt: alle abgewehrt. Die automatischen Tests (`php tests/run.php`) decken einen großen Teil davon ab.
