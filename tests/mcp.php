@@ -447,6 +447,12 @@ try {
         && in_array('idea', array_column((array) ($plan['data']['ideas'] ?? []), 'state'), true), $plan['text']);
     $bots = $call('get_ai_visits', ['days' => '7']);
     check('get_ai_visits : rapport des robots d’IA', $bots['error'] === false && ($bots['data']['days'] ?? 0) === 7 && isset($bots['data']['by_purpose']['user_questions'], $bots['data']['published_never_read']), $bots['text']);
+    $c->req('POST', '/gestion/extensions', $c->token($c->req('GET', '/gestion/extensions')['body']) + ['action' => 'add', 'id' => 'visits']);
+    $v->req('GET', '/', [], ['Referer: https://chatgpt.com/', 'User-Agent: Mozilla/5.0 (Macintosh) Safari/605.1.15']);
+    usleep(200000);
+    $arrivals = $call('get_visits', ['days' => '7']);
+    check('get_visits : arrivées par famille de sources, dont les assistants IA', $arrivals['error'] === false && ($arrivals['data']['arrivals'] ?? 0) >= 1
+        && ($arrivals['data']['by_family']['ai'] ?? 0) >= 1 && ($arrivals['data']['ai_assistants'][0]['name'] ?? '') === 'ChatGPT' && !isset($arrivals['data']['by_day']), $arrivals['text']);
     check('accord : fonctions qui apportent des outils annoncées', str_contains($c->req('GET', $auth())['body'], 'Utiliser les outils des fonctions actives') && str_contains($c->req('GET', $auth())['body'], 'Planning éditorial'));
     check('commandes : l’audit s’appuie sur les outils présents', str_contains((string) ($json($rpc('prompts/get', ['name' => 'site_audit']))['result']['messages'][0]['content']['text'] ?? ''), 'get_ai_visits'));
 

@@ -114,6 +114,14 @@ final class Cache
                 $data['ai'] = $ai['ai'];
                 $data['ai_re'] = $ai['ai_re'];
             }
+            // Arrivées sur le site notées par index.php : seulement si la fonction « Visites » est ajoutée (dossier du journal,
+            // agents à ne pas compter). Un dossier impossible à créer coupe ce journal, jamais le chemin rapide.
+            $visits = Store::exists('extensions') ? Extensions::invoke('visits', 'runtime') : null;
+            if (is_array($visits) && is_string($visits['visits'] ?? null) && is_string($visits['visits_re'] ?? null)
+                && (is_dir($visits['visits']) || @mkdir($visits['visits'], 0700, true) || is_dir($visits['visits']))) {
+                $data['visits'] = $visits['visits'];
+                $data['visits_re'] = $visits['visits_re'];
+            }
             Store::ensureDir(ECLAIR_ROOT . '/cache');
             Store::atomic(ECLAIR_ROOT . '/cache/runtime.php', Store::GUARD . json_encode($data));
         } catch (\Throwable $e) {

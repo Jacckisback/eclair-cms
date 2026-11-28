@@ -15,9 +15,10 @@ final class Backup
 {
     /**
      * Jamais dans une sauvegarde : sessions, compteurs, conversations IA, secrets (coffre des clés), état des services, liens
-     * d'aperçu partagés (une restauration ne ranime aucun lien révoqué).
+     * d'aperçu partagés (une restauration ne ranime aucun lien révoqué), et journal des arrivées de la fonction « Visites »
+     * (un fichier par jour, comme le journal des robots IA rangé dans ai/).
      */
-    private const SKIP = '~^data/(sessions/|limits/|ai/|reset\.php$|vault\.php$|drive\.php$|update\.php$|shares\.php$|ext/[^/]+/secrets)~';
+    private const SKIP = '~^data/(sessions/|limits/|ai/|reset\.php$|vault\.php$|drive\.php$|update\.php$|shares\.php$|ext/[^/]+/secrets|ext/visits/\d)~';
     /** Les mêmes, désignés sur le disque (dossiers terminés par « / ») : comparés à l'emplacement réel de chaque fichier. */
     private const SECRET = ['sessions/', 'limits/', 'ai/', 'reset.php', 'vault.php', 'drive.php', 'update.php', 'shares.php'];
     /** Dossiers de travail du site (installation en cours d'un thème) : jamais sauvegardés. */

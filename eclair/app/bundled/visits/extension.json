@@ -1,0 +1,23 @@
+{
+  "schema": "eclair-extension/1",
+  "id": "visits",
+  "name": "Visites",
+  "version": "1.0.0",
+  "description": "D'où viennent tes visiteurs, et combien arrivent depuis un assistant IA (ChatGPT, Perplexity, Claude, Gemini, Copilot…). Chaque arrivée sur le site est notée avec son heure, sa page et sa source, sans cookie, sans adresse IP et sans identifiant.",
+  "requires": { "eclair": ">=2.5.0", "php": ">=8.1" },
+  "provides": ["visits"],
+  "entry": "extension.php",
+  "routes": {
+    "public": [],
+    "admin": [{ "method": "GET", "path": "", "handler": "page", "right": "content" }]
+  },
+  "nav": [{ "label": "Visites", "path": "", "icon": "chart", "right": "content" }],
+  "mcp": [{
+    "name": "get_visits",
+    "description": "Where visitors come from over the last 7, 30 or 90 days: arrivals on the site by family of source (AI assistants, search engines, social networks, other sites, direct or unknown), by AI assistant, and the most frequent landing pages. Arrivals only (internal navigation is not counted), without cookie or IP address; the direct family also holds undeclared robots. Use it to see which pages AI assistants and search engines send people to.",
+    "handler": "mcpReport", "right": "content",
+    "params": [{ "key": "days", "type": "select", "options": ["30", "7", "90"], "label": "Period in days (default 30)" }]
+  }],
+  "data": { "schema": 1 },
+  "provenance": { "source": "Éclair CMS (fonction livrée avec le noyau)", "license": "AGPL-3.0-only" }
+}
