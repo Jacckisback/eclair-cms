@@ -183,6 +183,8 @@ input.invalid{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
 .notice.warn>span:first-child{color:var(--warn)}
 .notice.bad{background:var(--bad-soft);border-color:color-mix(in oklch,var(--bad) 28%,transparent)}
 .notice.bad>span:first-child{color:var(--bad)}
+/* Message qui cite une adresse ou un e-mail : jamais plus large que l'écran. */
+.notice p{min-width:0;overflow-wrap:anywhere}
 .notice p:last-child{margin:0}
 .notice a{font-weight:600}
 .notice a svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:.15em}
