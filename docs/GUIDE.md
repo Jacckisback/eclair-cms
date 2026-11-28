@@ -17,12 +17,13 @@ Tout ce qu'il faut savoir pour installer, utiliser, sécuriser et maintenir Écl
 7. [Boutique](#boutique)
 8. [Assistant IA](#assistant-ia) (dont [Créer une page avec l'IA](#créer-une-page-avec-lia), le [Planning éditorial](#planning-éditorial), l'[Ancien site](#ancien-site-wayback-machine), l'[Affiliation](#affiliation) et [Google Discover](#google-discover))
 9. [Connecteur MCP (Claude et ChatGPT)](#connecteur-mcp-claude-et-chatgpt) (dont [Apparence, menus, catégories et redirections](#apparence-menus-catégories-et-redirections))
-10. [Visites : d'où viennent tes visiteurs](#visites--doù-viennent-tes-visiteurs)
-11. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
-12. [Sécurité](#sécurité)
-13. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
-14. [Dépannage](#dépannage) (dont [Nginx](#nginx))
-15. [Pour les développeurs](#pour-les-développeurs)
+10. [Liens internes : l'audit de tout ton site](#liens-internes--laudit-de-tout-ton-site)
+11. [Visites : d'où viennent tes visiteurs](#visites--doù-viennent-tes-visiteurs)
+12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+13. [Sécurité](#sécurité)
+14. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
+15. [Dépannage](#dépannage) (dont [Nginx](#nginx))
+16. [Pour les développeurs](#pour-les-développeurs)
 
 ---
 
@@ -139,6 +140,7 @@ Médiathèque (glisser-déposer, textes alternatifs, détection des images utili
 | Activer ou couper les micro-animations | Réglages › Apparence › Micro-animations (site) · Mon profil › Interface (administration) |
 | Voir quelles IA lisent mon site | **Robots IA** |
 | Savoir d'où viennent mes visiteurs, et combien m'envoient les IA | Fonctions › **Visites** |
+| Trouver les liens cassés, les pages orphelines et les expressions-clés en double | **Liens internes** |
 | Planifier mes articles, en faire proposer et rédiger par l'IA | **Planning** |
 | Redonner une page aux anciennes adresses de mon domaine | **Ancien site** |
 | Gérer mes liens d'affiliation, en tirer un article avec l'IA | **Affiliation** |
@@ -583,7 +585,7 @@ Elle commence par `get_site`, puis utilise les outils de l'assistant intégré, 
 | `get_site` | inventaire du site (pages, articles, produits, catégories et leurs identifiants), profil éditorial, règles SEO et GEO |
 | `search_content` · `get_content` | chercher un contenu, le lire en Markdown, avec le **plan numéroté de ses sections** |
 | `find_media` | chercher une image dans la médiathèque |
-| `get_analysis` | les notes SEO, GEO et Design d'un contenu et **chaque point à corriger**, comme dans l'éditeur ; sans identifiant, les contenus en ligne les plus faibles |
+| `get_analysis` | les notes SEO, GEO et Design d'un contenu et **chaque point à corriger**, comme dans l'éditeur ; sans identifiant, les contenus en ligne les plus faibles et l'**audit des liens internes** du site entier (liens cassés, pages orphelines, expressions-clés en double) |
 | `create_draft` | créer un article, une page ou une fiche produit **en brouillon**, en Markdown ou en sections de mise en page (bandeau, atouts, FAQ…) ; avec `translation_of`, la traduction est reliée à son original |
 | `update_content` | modifier un brouillon ; pour un contenu publié, préparer une **proposition** |
 | `update_sections` | changer la **mise en page** d'un contenu : remplacer, insérer, déplacer ou retirer une section (bandeau, atouts, FAQ, bouton, citation, vidéo…) ; même règle : brouillon modifié, contenu publié proposé |
@@ -645,6 +647,24 @@ Dans **Réglages › Assistant IA › Dernières actions du connecteur**, tu ret
 - **Une proposition ne s'applique plus** : le contenu a changé depuis ; redemande la modification à l'IA.
 - **« Cette proposition n'existe plus »** (apparence, menu, catégorie, redirection) : elle a déjà été enregistrée, ou elle a plus de 14 jours.
 - **L'IA dit qu'elle ne peut pas proposer d'apparence ou de menu** : la case n'était pas cochée à la connexion, ou l'application a été connectée avant la 2.6. Coupe son accès dans Réglages › Assistant IA, puis reconnecte-la.
+
+---
+
+## Liens internes : l'audit de tout ton site
+
+L'analyse de l'éditeur note une page à la fois. Le menu **Liens internes** relit tous tes contenus en ligne et te montre, pour le site entier :
+
+- **Liens cassés** : un lien qui mène à une adresse de ton site qui n'existe pas ou plus (page supprimée, brouillon, article programmé, boutique fermée), y compris dans tes menus. Ouvre le contenu, corrige le lien ou retire-le.
+- **Pages orphelines** : une page en ligne à laquelle on ne peut pas arriver depuis l'accueil ou un menu en suivant les liens que le site affiche. Ajoute un lien vers elle dans un contenu proche du sujet, ou place-la dans un menu. Si c'est ton blog ou ta boutique que rien ne cite, Éclair te le dit une seule fois : ajoute-le à un menu.
+- **Expressions-clés en double** : plusieurs contenus de la même langue visent la même expression et se font concurrence (casse, accents et pluriels simples ignorés). Garde une page principale, précise l'expression des autres ou réunis-les.
+- **Jamais cités dans un texte** : contenus que le site liste tout seul (blog, catégorie, boutique) mais qu'aucun texte ni menu ne cite. Un lien depuis un article proche les aide.
+- Repliés en bas de page : les contenus sans expression-clé, ceux qui ne mènent vers aucune autre page, et le nombre de liens reçus et donnés par chaque contenu.
+
+L'analyse se refait toute seule à l'ouverture de l'écran quand ton site a changé ; le bouton **Refaire l'analyse** la relance à la demande. Le tableau de bord affiche une courte carte quand il y a quelque chose à corriger. Rien n'est calculé sur tes pages publiques ni à l'affichage du tableau de bord : l'analyse prend environ 30 ms pour 500 contenus et une demi-seconde pour 10 000 (mesuré en local). Sur un très gros site ou un hébergement lent, elle peut se limiter aux contenus les plus récents : l'écran le dit.
+
+Les traductions d'un même contenu ne créent pas de faux problème, et les pages exclues des moteurs (noindex) ne sont jamais signalées comme orphelines. Ton IA lit le même audit par le [connecteur MCP](#ce-que-lia-peut-faire) : `get_analysis`, sans identifiant, le joint à sa vue d'ensemble.
+
+Limites : les liens ajoutés par un thème du site ne sont pas lus, et l'ancre d'un lien (`#…`) n'est pas vérifiée.
 
 ---
 
