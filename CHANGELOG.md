@@ -32,6 +32,9 @@ All notable changes to Éclair CMS are recorded here. Release notes for each ver
 
 - The AI-crawler log no longer records technical `/_eclair/…` addresses.
 - The outbound-address check (https, public host, pinned IP) moved from `AiImage` to `Net::pin`, shared with webhooks.
+- Admin notices that quote a long address or e-mail no longer overflow on a phone.
+- The dashboard loads the internal-links audit only once an audit exists.
+- **Budgets raised** (`tools/budgets.json`), for the features above: archive 920,000 → 1,075,000 bytes (measured 916,730 → 1,063,888, +147 KB compressed: Google Search Console 39 KB, Visits 14.4 KB and Webhooks 13.1 KB, three shipped features never loaded until a site adds them; core texts in 6 languages 25.8 KB; core code 33.5 KB; admin views and assets 11 KB), installed core size 1,510,000 → 1,565,000 (measured 1,548,132), cold home memory 2,500,000 → 2,600,000 (measured without OPcache, compiled code included: 2,238,928 → 2,292,568 on PHP 8.3, 2,537,024 on PHP 8.5). Public pages are byte-identical (HTML 22,287, CSS 17,541, JS 2,525 bytes), still served by 1 PHP file from the cache and 26 when generated; the dashboard loads the same 38 files and the login page the same 19 until an account has a passkey.
 
 ## 2.5.0 — 2026-11-20
 
