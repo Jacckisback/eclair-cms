@@ -26,7 +26,7 @@ const base = process.argv[2];
   await page.fill('input[name=password]', 'Un-mot-de-passe-solide');
   await Promise.all([page.waitForNavigation(), page.click('button[type=submit]')]);
   // Toutes les fonctions livrées, et un contenu avec un bloc d'une fonction absente (bloc conservé).
-  for (const id of ['wayback', 'ai-visits', 'visits', 'discover', 'affiliate', 'planning', 'wordpress', 'drive']) {
+  for (const id of ['wayback', 'ai-visits', 'visits', 'webhooks', 'search-console', 'discover', 'affiliate', 'planning', 'wordpress', 'drive']) {
     await page.goto(base + '/gestion/extensions');
     const tok = await page.$eval('input[name=_csrf]', (i) => i.value);
     await page.request.post(base + '/gestion/extensions', { form: { _csrf: tok, action: 'add', id } });
@@ -36,7 +36,7 @@ const base = process.argv[2];
   const saved = await page.request.post(base + '/gestion/api/save', { headers: { 'X-CSRF-Token': csrf, 'Content-Type': 'application/json', Accept: 'application/json' },
     data: { type: 'post', title: 'Article avec bloc conservé', status: 'draft', blocks: [{ type: 'paragraph', text: 'Avant' }, { type: 'boutique-x/carte', titre: 'Carte' }] } });
   const id = (await saved.json()).item.id;
-  const pages = ['', 'themes', 'extensions', 'ads', 'security', 'x/wayback', 'x/ai-visits', 'x/visits', 'x/discover', 'x/affiliate', 'x/planning', 'x/wordpress', 'x/drive', 'edit/' + id];
+  const pages = ['', 'themes', 'extensions', 'ads', 'security', 'audit', 'profile', 'x/wayback', 'x/ai-visits', 'x/visits', 'x/webhooks', 'x/search-console', 'x/discover', 'x/affiliate', 'x/planning', 'x/wordpress', 'x/drive', 'edit/' + id];
   const report = {};
   for (const p of pages) {
     const res = await page.goto(base + '/gestion/' + p);
