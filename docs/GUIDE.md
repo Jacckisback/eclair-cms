@@ -679,7 +679,14 @@ Limites : les liens ajoutés par un thème du site ne sont pas lus, et l'ancre d
 - Ne sont pas comptés : les robots déclarés, les préchargements du navigateur, les personnes connectées à l'administration, les erreurs, les fichiers (flux, sitemap, versions `.md`).
 - Le journal est borné (256 Ko par jour, 13 mois) et reste sur ton serveur, hors des sauvegardes. Ton IA peut le lire par le [connecteur MCP](#outils-des-fonctions-actives) (`get_visits`).
 
-Ces chiffres sont des ordres de grandeur, pas une mesure d'audience certifiée : certains navigateurs et applications masquent la provenance, et l'arrivée est alors rangée en « accès direct ».
+À savoir pour lire ces chiffres :
+
+- Ce sont des **arrivées, pas des visiteurs uniques** : une personne qui revient trois fois compte trois fois.
+- Le chiffre des **assistants IA est un minimum** : certaines applications n'indiquent pas d'où vient le clic, et l'arrivée est alors rangée en « accès direct ». Les réponses IA intégrées à Google ou à Bing arrivent, elles, comme des visites de moteur de recherche.
+- Tes propres visites ne sont pas comptées tant que tu es connecté à l'administration.
+- Pour reconnaître tes campagnes, ajoute `?utm_source=lettre` (ou un autre mot) à tes liens : ce mot apparaît dans les sources.
+
+Ce sont des ordres de grandeur, pas une mesure d'audience certifiée.
 
 ---
 

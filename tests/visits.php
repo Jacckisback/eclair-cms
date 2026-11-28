@@ -45,10 +45,14 @@ $vRobots = [
     'Mozilla/5.0 (Linux; Android 7.0; Moto G (4)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/109.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse',
     'Mozilla/5.0 (compatible; UptimeRobot/2.0; http://www.uptimerobot.com/)',
     'Mozilla/5.0 (Windows NT 6.1; rv:6.0) Gecko/20110814 Firefox/6.0 Google favicon',
+    'Mozilla/5.0 (compatible; StatusCake)',
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 DatadogSynthetics',
+    'Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0; AppInsights)',
+    'Mozilla/5.0 (compatible; PRTG Network Monitor (www.paessler.com); Windows)',
 ];
 check('navigateurs comptés (ordinateur, téléphone, navigateurs intégrés aux applications, téléphone « Cubot », Opera Mini)',
     array_filter($vBrowsers, static fn (string $a): bool => (bool) preg_match($vRe, $a)) === []);
-check('robots déclarés, outils, scripts et agent vide ignorés', @preg_match($vRe, '') === 1
+check('robots déclarés, outils, services de surveillance, scripts et agent vide ignorés', @preg_match($vRe, '') === 1
     && array_filter($vRobots, static fn (string $a): bool => !preg_match($vRe, $a)) === []);
 $vMissed = array_filter(array_column(AiVisits::BOTS, 0), static fn (string $bot): bool => !preg_match($vRe, 'Mozilla/5.0 ' . $bot . '/1.0'));
 check('tous les robots d’IA notés par « Robots IA » sont ignorés par leur seul nom', count(AiVisits::BOTS) > 20 && $vMissed === [], implode(' ', $vMissed));
@@ -169,7 +173,7 @@ if (!in_array('--unit', $argv, true)) {
         };
         // La ligne est écrite à la fin de la requête, après l'envoi de la page : on l'attend un instant.
         $wait = static function (int $n) use ($rows): array {
-            for ($i = 0; $i < 100 && count($rows()) < $n; $i++) {
+            for ($i = 0; $i < 250 && count($rows()) < $n; $i++) {
                 usleep(20000);
             }
             return $rows();

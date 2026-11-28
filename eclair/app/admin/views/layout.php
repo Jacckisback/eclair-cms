@@ -26,8 +26,10 @@ $nav = [
     ['ads', 'ads', 'target', t('Publicité'), 'settings'],
 ];
 // Entrées des capacités actives (droit vérifié par Extensions::nav, comme par la route elle-même).
+// Libellé d'une fonction livrée : traduit comme le reste du menu (ses traductions sont dans le noyau, voir tools/i18n.php) ;
+// celui d'une fonction installée par le site reste tel que son manifeste l'écrit.
 foreach (\Eclair\Extensions::nav() as [$extPath, $extIcon, $extLabel, $extRight]) {
-    $nav[] = [$extPath, $extPath, $extIcon, $extLabel, $extRight];
+    $nav[] = [$extPath, $extPath, $extIcon, t((string) $extLabel), $extRight];
 }
 $adminNav = [
     ['settings', 'settings', 'settings', t('Réglages'), 'settings'],

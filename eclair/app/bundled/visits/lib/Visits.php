@@ -115,13 +115,16 @@ final class Visits
 
     /**
      * Agents qui ne sont pas comptés (morceaux d'expression, sans tenir compte de la casse) : robots et outils qui se
-     * déclarent, dont tous les robots d'IA que note la fonction « Robots IA » (vérifié par les tests). S'y ajoute, dans
-     * pattern(), tout agent qui ne se présente pas comme un navigateur (vide, curl, bibliothèque de programmation…).
-     * « cubot » est une marque de téléphones, pas un robot ; une adresse web ou un e-mail dans l'agent signe un robot.
+     * déclarent, dont tous les robots d'IA que note la fonction « Robots IA » (vérifié par les tests) et les services de
+     * surveillance, qui demandent l'accueil toutes les minutes sans référent. S'y ajoute, dans pattern(), tout agent qui
+     * ne se présente pas comme un navigateur (vide, curl, bibliothèque de programmation…). « cubot » est une marque de
+     * téléphones, pas un robot ; une adresse web ou un e-mail dans l'agent signe un robot.
      */
     public const BOTS = [
-        '(?<!cu)bot', 'crawl', 'spider', 'slurp', 'fetch', 'preview', 'scan', 'monitor', 'uptime', 'pingdom', 'gtmetrix', 'lighthouse', 'pagespeed',
-        'headless', 'archiver', 'zgrab', 'mediapartners', 'google-', 'googleother', 'google favicon',
+        '(?<!cu)bot', 'crawl', 'spider', 'slurp', 'fetch', 'preview', 'archiver', 'headless', 'zgrab',
+        'monitor', 'uptime', 'pingdom', 'statuscake', 'site24x7', 'synthetic', 'appinsights', 'healthcheck',
+        'gtmetrix', 'lighthouse', 'pagespeed', 'ptst/',
+        'mediapartners', 'google-', 'googleother', 'google favicon',
         '-user\b', 'anthropic-ai', 'cohere-ai', 'omgili', 'meta-external',
         'https?://', '@',
     ];
