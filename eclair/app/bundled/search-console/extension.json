@@ -1,0 +1,32 @@
+{
+  "schema": "eclair-extension/1",
+  "id": "search-console",
+  "name": "Google Search Console",
+  "version": "2.6.0",
+  "description": "Les requêtes qui affichent ton site dans Google, avec les clics et les positions (28 derniers jours comparés aux 28 précédents), dans ton administration et pour ton IA par le connecteur MCP. Lecture seule, par un compte de service Google (gratuit) ; rien n'est chargé sur les pages publiques.",
+  "requires": { "eclair": ">=2.0.0", "php": ">=8.1" },
+  "provides": ["search-performance"],
+  "entry": "extension.php",
+  "routes": {
+    "public": [],
+    "admin": [
+      { "method": "GET", "path": "", "handler": "page", "right": "content" },
+      { "method": "POST", "path": "/refresh", "handler": "refresh", "right": "content" },
+      { "method": "POST", "path": "/connect", "handler": "connect", "right": "settings" },
+      { "method": "POST", "path": "/test", "handler": "test", "right": "settings" },
+      { "method": "POST", "path": "/disconnect", "handler": "disconnect", "right": "settings" }
+    ]
+  },
+  "nav": [{ "label": "Search Console", "path": "", "icon": "chart", "right": "content" }],
+  "dashboard": [{ "handler": "card", "right": "content" }],
+  "assets": ["assets/search-console.css"],
+  "tasks": [{ "handler": "tick", "every": 3600 }],
+  "mcp": [{
+    "name": "get_search_performance",
+    "description": "Google Search performance of this site, from Google Search Console: clicks, impressions, CTR and average position over the latest 28 days Google has data for, compared with the 28 days before; top queries; top pages; and \"within reach\" queries (position 5 to 20) with the page shown for each. Pass page (a path of this site) to get the queries of that page. Use it to choose what to write or improve. These are Google's figures for the dates returned: observations, never a promise of ranking or traffic.",
+    "handler": "mcpPerformance", "right": "content",
+    "params": [{ "key": "page", "type": "text", "max": 300, "label": "Path of a page of this site, e.g. /blog/my-article (optional)" }]
+  }],
+  "data": { "schema": 1 },
+  "provenance": { "source": "Éclair CMS (fonction livrée avec le noyau)", "license": "AGPL-3.0-only" }
+}
