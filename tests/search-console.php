@@ -156,6 +156,16 @@ $site = 'http://127.0.0.1:' . $port;
 file_put_contents($copy . '/eclair-config.php', "<?php\ndefined('ECLAIR') || exit;\ndefine('ECLAIR_GOOGLE_ENDPOINTS', ['token' => '$g/token', 'searchconsole' => '$g/webmasters/v3']);\n");
 file_put_contents($gdir . '/public.pem', $gscPublic);
 usleep(300000);
+// Le faux Google répond-il ? Tout le reste en dépend : une demande de jeton vide doit être refusée proprement (400).
+// En cas d'échec, le détail donne le statut reçu, le début de la réponse et ce que dit « php -l » du faux serveur.
+$probe = curl_init($g . '/token');
+curl_setopt_array($probe, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => 'grant_type=essai', CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]);
+$probed = (string) curl_exec($probe);
+$probed = curl_getinfo($probe, CURLINFO_RESPONSE_CODE) . ' ' . substr($probed, 0, 300) . ' ' . curl_error($probe);
+exec(escapeshellarg(PHP_BINARY) . ' -l ' . escapeshellarg(__DIR__ . '/fake-gsc.php') . ' 2>&1', $lint);
+check('faux Google en service : une demande de jeton vide est refusée proprement', str_starts_with($probed, '400 ') && str_contains($probed, 'invalid_grant'), $probed . ' | ' . implode(' ', $lint));
+@unlink($gdir . '/log.txt');
+@unlink($gdir . '/jwt.txt');
 // Petit programme qui appelle l'outil MCP comme le connecteur le fait (Extensions::mcpTools puis mcpCall), sur la copie
 // du site et avec ses adresses de test ; « openssl » : ce que dit la fonction quand PHP n'a pas OpenSSL.
 $harness = $gdir . '/harness.php';
@@ -305,7 +315,10 @@ try {
     $r = $post($c, 'connect', ['key' => $gscFile(), 'property' => '', 'confirm_password' => 'Un-mot-de-passe-solide']);
     $body = $r['page'];
     check('connexion : acceptée, e-mail du compte de service et identifiant de la clé affichés', str_contains($body, 'Search Console connectée') && str_contains($body, 'value="' . $gscEmail . '"')
-        && str_contains($body, 'data-copy="' . $gscEmail . '"') && str_contains($body, sha1('clé de test')) && !str_contains($body, 'name="key"'), substr(strip_tags($body), 0, 300));
+        && str_contains($body, 'data-copy="' . $gscEmail . '"') && str_contains($body, sha1('clé de test')) && !str_contains($body, 'name="key"'),
+        // Détail : les messages affichés et l'erreur notée par la fonction (pas le début de la page, fait d'espaces).
+        trim((string) preg_replace('~\s+~', ' ', strip_tags(implode(' | ', preg_match_all('~<div class="(?:notice|flash)[^"]*"[^>]*>(.*?)</div>~s', $body, $seen) ? $seen[1] : []))))
+        . ' | ' . json_encode($stored('ext/search-console/state'), JSON_UNESCAPED_UNICODE) . ' | ' . implode(' ; ', $calls()));
     check('JWT : RS256 vérifié avec la clé publique, en-tête et revendications exacts (iss, scope, aud, iat, exp ≤ 1 h)', trim((string) @file_get_contents($gdir . '/jwt.txt')) === ''
         && is_file($gdir . '/jwt.txt') && count(file($gdir . '/tokens.txt') ?: []) === 1, (string) @file_get_contents($gdir . '/jwt.txt'));
     $log = $calls();
