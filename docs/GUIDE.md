@@ -1010,6 +1010,8 @@ tests/blocks.php         blocs de vitrine de la 2.6 (nettoyage, rendu, CSS insé
 tests/audit.php          audit des liens internes de la 2.6 (liens cassés, orphelines, expressions en double, cache, plafonds)
 tests/visits.php         fonction Visites de la 2.6 (arrivées notées par index.php sans IP ni cookie, sources, plafond)
 tests/local.php          activité du commerce local dans les données structurées
+tests/passkeys.php       clés d'accès de la 2.6 (authentificateur simulé : ajout, connexion, défi à usage unique, compteur, limites de tentatives)
+tests/search-console.php fonction Google Search Console de la 2.6 (tests/fake-gsc.php : faux Google local, clé jamais renvoyée, cache, outil MCP)
 tests/sec-*.php          tests de non-régression de la sécurité de la 1.10.3
 tests/fixtures/          sites de référence et empreinte de leur rendu public (une version ne change pas un octet du site)
 tools/router.php         routeur pour le serveur PHP intégré (développement)
