@@ -20,9 +20,10 @@ final class Store
     /**
      * Fichiers dérivés des contenus, relus en entier à chaque page générée (index) ou à chaque recherche : écrits sans
      * indentation. Sur un site de 3 000 contenus, l'index pèse 27 % de moins et se décode un tiers plus vite ; les autres
-     * fichiers (réglages, contenus…) restent indentés, lisibles et comparables à la main.
+     * fichiers (réglages, contenus…) restent indentés, lisibles et comparables à la main. Le résultat gardé de l'audit du
+     * site (SiteAudit), dérivé lui aussi et jamais lu à la main, est écrit de la même façon.
      */
-    private const COMPACT = ['index' => true, 'index-lite' => true, 'search' => true];
+    private const COMPACT = ['index' => true, 'index-lite' => true, 'search' => true, 'audit' => true, 'audit-detail' => true];
     /** Réparation d'un fichier de verrou laissée en plan au-delà de ce délai (secondes) : abandonnée, on peut reprendre. */
     private const REPAIR_STALE = 30;
 

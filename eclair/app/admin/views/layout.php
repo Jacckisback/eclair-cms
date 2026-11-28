@@ -22,6 +22,7 @@ $nav = [
     ['menus', 'menus', 'menu', t('Menus'), 'menus'],
     ['messages', 'messages', 'mail', t('Messages'), 'messages'],
     ['redirects', 'redirects', 'redirect', t('Redirections'), 'redirects'],
+    ['audit', 'audit', 'link', t('Liens internes'), 'content'],
     ['ads', 'ads', 'target', t('Publicité'), 'settings'],
 ];
 // Entrées des capacités actives (droit vérifié par Extensions::nav, comme par la route elle-même).

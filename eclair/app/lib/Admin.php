@@ -88,6 +88,8 @@ final class Admin
             'GET /ads' => [AdminAds::class, 'page', 'settings'],
             'POST /ads' => [AdminAds::class, 'save', 'settings'],
             'POST /redirects' => [AdminSite::class, 'saveRedirect', 'redirects'],
+            'GET /audit' => [AdminSite::class, 'audit', 'content'],
+            'POST /audit' => [AdminSite::class, 'runAudit', 'content'],
             'GET /settings' => [AdminSettings::class, 'page', 'settings'],
             'POST /settings' => [AdminSettings::class, 'save', 'settings'],
             'GET /appearance/preview' => [AdminSettings::class, 'preview', 'settings'],
@@ -391,6 +393,8 @@ final class Admin
             'health' => $user['role'] === 'admin' ? self::health($user) : [],
             // Robots IA des 30 derniers jours (rien si la mesure est coupée).
             'ai' => $ai,
+            // Liens internes : le dernier audit gardé, jamais recalculé ici (null : site jamais analysé).
+            'audit' => SiteAudit::summary(),
         ], t('Tableau de bord'));
     }
 

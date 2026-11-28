@@ -7,7 +7,7 @@ namespace Eclair;
 
 defined('ECLAIR') || exit;
 
-/** Menus, catégories, messages et redirections. */
+/** Menus, catégories, messages, redirections et liens internes. */
 final class AdminSite
 {
     public static function menus(array $user): never
@@ -126,6 +126,21 @@ final class AdminSite
         }
         Messages::markRead($id);
         Admin::back('messages');
+    }
+
+    /**
+     * Liens internes : audit du site entier (pages orphelines, liens cassés, expressions-clés en double). Le résultat gardé
+     * est affiché tant que le site n'a pas changé ; sinon il est recalculé à l'ouverture de l'écran (SiteAudit).
+     */
+    public static function audit(array $user): never
+    {
+        Admin::view('audit', ['audit' => SiteAudit::run()], t('Liens internes'));
+    }
+
+    public static function runAudit(array $user): never
+    {
+        SiteAudit::run(true);
+        Admin::back('audit', t('Analyse refaite.'));
     }
 
     public static function redirects(array $user): never

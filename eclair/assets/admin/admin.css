@@ -1026,3 +1026,33 @@ tr.leaving{animation:leave .22s var(--ease) forwards}
 .usage-state{font-size:var(--fs-2);color:var(--muted);line-height:1.35}
 .usage-state.ok{color:var(--ok)}
 .usage-state.warn{color:var(--warn)}
+
+/* Liens internes (audit du site) : compteurs, listes de constats */
+.audit-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.audit-tile{display:flex;flex-direction:column;gap:.2rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;text-decoration:none!important}
+a.audit-tile:hover{border-color:var(--brand)}
+.audit-tile b{font-size:var(--fs-7);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.audit-tile span{font-size:var(--fs-2);color:var(--muted);line-height:1.35}
+.audit-tile.bad b{color:var(--bad)}
+.audit-tile.warn b{color:var(--warn)}
+.audit-card>h2{margin-bottom:.35rem}
+.audit-card>p.muted{margin:0 0 .5rem;max-width:60rem;line-height:1.5}
+.audit-list{list-style:none;margin:0;padding:0}
+.audit-list>li{display:flex;align-items:flex-start;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;padding:.65rem 0;border-top:1px solid var(--line)}
+.audit-main{flex:1 1 18rem;min-width:0}
+.audit-title{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+a.audit-title:hover{color:var(--brand)}
+.audit-main small{display:block;color:var(--muted);font-size:var(--fs-2);margin-top:.1rem;overflow-wrap:anywhere}
+.audit-main p{margin:.3rem 0 0}
+.audit-side{display:flex;align-items:center;gap:.4rem;flex:none}
+.audit-links{list-style:none;margin:.35rem 0 0;padding:0;display:grid;gap:.3rem;font-size:var(--fs-3)}
+.audit-links li{overflow-wrap:anywhere}
+.audit-links span{color:var(--muted)}
+.audit-links code{overflow-wrap:anywhere;white-space:normal}
+.audit-more>summary,.audit-fold>summary{cursor:pointer;font-weight:650}
+.audit-more>summary{color:var(--brand);font-size:var(--fs-3);padding:.6rem 0;border-top:1px solid var(--line)}
+.audit-fold>summary{font-size:var(--fs-5)}
+.audit-fold>summary .count-of{font-weight:500;color:var(--muted);font-size:var(--fs-3);margin-left:.5rem;font-variant-numeric:tabular-nums}
+.audit-fold[open]>summary{margin-bottom:.5rem}
+.audit-table td:not(:first-child),.audit-table th:not(:first-child){width:5rem;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.audit-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-table td:not(:first-child),.audit-table th:not(:first-child){width:3.6rem;padding-left:.3rem;padding-right:.3rem}}

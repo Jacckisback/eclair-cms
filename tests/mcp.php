@@ -311,6 +311,8 @@ try {
     check('get_analysis sans identifiant : contenus en ligne, les plus faibles d’abord', $all['error'] === false && ($all['data']['published'] ?? 0) >= 1
         && in_array('/', array_column((array) ($all['data']['weakest'] ?? []), 'path'), true) && !in_array($lid, array_column((array) ($all['data']['weakest'] ?? []), 'id'), true), $all['text']);
     check('get_analysis : identifiant inconnu', $call('get_analysis', ['id' => 'inconnu'])['error'] === true);
+    check('get_analysis sans identifiant : audit des liens internes du site entier', isset($all['data']['internal_links']['counts']['broken_links'], $all['data']['internal_links']['counts']['orphans'])
+        && is_array($all['data']['internal_links']['orphan_pages'] ?? null) && str_contains((string) ($all['data']['internal_links']['analysed'] ?? ''), 'published contents'), substr($all['text'], -700));
     $en = $call('create_draft', ['type' => 'page', 'title' => 'Saturday workshops', 'lang' => 'en', 'translation_of' => $lid, 'body' => 'Three hours at the wheel.']);
     $eid = (string) ($en['data']['id'] ?? '');
     check('create_draft avec translation_of : traduction reliée à l’original', $en['error'] === false && $eid !== '' && ($stored($eid)['tgroup'] ?? '') !== ''

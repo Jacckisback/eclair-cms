@@ -45,7 +45,8 @@ final class SiteTools
             [
                 'name' => 'get_analysis', 'scope' => '', 'right' => 'content', 'read' => true,
                 'description' => 'Éclair\'s own analysis. With an id: the SEO, GEO and Design scores of one page or article and every point to fix or improve, as the editor shows them. '
-                    . 'Without id: the published contents with the lowest scores, to decide what to improve first. Scores are internal quality checks, not a promise of ranking or of being quoted by an AI.',
+                    . 'Without id: the published contents with the lowest scores and the internal-link audit of the whole site (broken links, orphan pages, contents no text or menu links to, '
+                    . 'key phrases targeted by several contents), to decide what to improve first. Scores are internal quality checks, not a promise of ranking or of being quoted by an AI.',
                 'schema' => ['type' => 'object', 'properties' => ['id' => $str('Content id; leave out for the site overview')], 'additionalProperties' => false],
             ],
             [
@@ -178,7 +179,34 @@ final class SiteTools
         usort($rows, static fn (array $a, array $b): int => ($a['seo_score'] + $a['geo_score']) <=> ($b['seo_score'] + $b['geo_score']) ?: strcmp($a['updated'], $b['updated']));
         return ['published' => $n, 'average_seo' => $n ? (int) round($sum['seo'] / $n) : 0, 'average_geo' => $n ? (int) round($sum['geo'] / $n) : 0,
             'weakest' => array_slice($rows, 0, 20),
+            'internal_links' => self::links(),
             'next' => 'Call get_analysis with an id for the points to fix, then update_content or update_sections.'];
+    }
+
+    /**
+     * Liens internes du site entier (SiteAudit) pour la vue d'ensemble : nombres exacts, et les premiers constats de chaque
+     * liste. L'audit est borné en temps et gardé tant que le site ne change pas : le demander ici ne coûte qu'une lecture.
+     */
+    private static function links(): array
+    {
+        $a = SiteAudit::run();
+        $short = static fn (array $rows, int $max = 10): array => array_map(static fn (array $r): array => array_filter([
+            'id' => (string) ($r['id'] ?? ''), 'title' => (string) ($r['title'] ?? ''), 'path' => (string) ($r['path'] ?? ''), 'type' => (string) ($r['type'] ?? ''),
+            'links_received' => (int) ($r['in'] ?? 0), 'links_given' => (int) ($r['out'] ?? 0),
+            'broken' => array_map(static fn (array $l): string => $l['url'] . ' (' . $l['reason'] . ')', array_slice((array) ($r['links'] ?? []), 0, 5)),
+            'menu' => (string) ($r['menu'] ?? ''),
+        ], static fn (mixed $v): bool => $v !== '' && $v !== []), array_slice($rows, 0, $max));
+        return [
+            'analysed' => $a['analyzed'] . ' of ' . $a['total'] . ' published contents' . ($a['limited'] ? ' (the most recent ones only)' : ''),
+            'counts' => $a['counts'],
+            'broken_links' => $short($a['broken']),
+            'orphan_pages' => $short($a['orphans']),
+            'not_linked_from_any_text_or_menu' => $short($a['unlinked']),
+            'same_key_phrase' => array_map(static fn (array $g): array => ['key_phrase' => (string) $g['keyword'], 'lang' => (string) $g['lang'], 'contents' => $short((array) $g['items'], 5)],
+                array_slice($a['cannibalization'], 0, 10)),
+            'how' => 'broken_links: fix the link with update_content (replace) or prepare a redirect. orphan_pages and not_linked: add a link from a related content (2 to 4 internal links per article) '
+                . 'or propose a menu entry. same_key_phrase: give each content its own key phrase, or merge them.',
+        ];
     }
 
     /* ─────────────────────────────── Apparence ─────────────────────────────── */
