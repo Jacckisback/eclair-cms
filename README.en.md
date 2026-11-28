@@ -59,7 +59,7 @@ WordPress can do everything, but it needs a database, plugins for SEO, security 
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Secure by default</h3>
-      Two-factor authentication, brute-force protection, strict headers, sanitized content. <b>An offensive security review</b>, every vulnerability fixed.
+      Two-factor authentication, <b>passkeys</b>, brute-force protection, strict headers, sanitized content. <b>An offensive security review</b>, every vulnerability fixed.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultra-light</h3>
@@ -67,7 +67,7 @@ WordPress can do everything, but it needs a database, plugins for SEO, security 
     </td>
     <td width="33%" valign="top">
       <h3>😊 Dead simple</h3>
-      Guided setup in 4 questions, block editor with <code>/</code> or <b>Visual mode</b> (the page as it actually looks), getting-started checklist. Admin in <b>7 languages</b>, site in 6 languages.
+      Guided setup in 4 questions, block editor with <code>/</code> or <b>Visual mode</b> (the page as it actually looks), showcase blocks (testimonials, pricing, gallery), getting-started checklist. Admin in <b>7 languages</b>, site in 6 languages.
     </td>
   </tr>
 </table>
@@ -282,7 +282,7 @@ How to use it: [guide, Updating, backing up, moving section](docs/GUIDE.en.md#up
 | **GEO: llms.txt, Markdown, AI bots** | Plugins, rarely complete | ✅ Built in |
 | **Public pages** | Generated on every visit, unless you add a cache plugin | ✅ Served from a static cache |
 | **Cookies on the public site** | Often many | ✅ None |
-| **Two-factor authentication, brute-force protection** | Plugins | ✅ Built in |
+| **Two-factor authentication, passkeys, brute-force protection** | Plugins | ✅ Built in |
 | **Plugin updates** | Frequent, the #1 source of vulnerabilities | ✅ No plugins to update |
 | **Automatic backups** | A plugin to install (UpdraftPlus…) | ✅ Built in: Google Drive every day or every week, or download |
 | **AI assistant (writing, images)** | Plugins, often with a subscription | ✅ Built in: Claude or ChatGPT, with your own key |
@@ -326,6 +326,8 @@ On real shared hosting, add your host's network latency and PHP startup time.
         <li><b>Google Discover</b>: a “ready for Discover” check of your posts (large images, titles, authors), today's Google Trends to find ideas, and compliant AdSense ads on posts only (consent, <code>ads.txt</code>, “Advertisements” label).</li>
         <li><b>Site purpose</b>: media, affiliate, old site to relaunch, business site or blog… the dashboard puts your purpose's tools first.</li>
         <li><b>IndexNow</b>: Bing and other compatible engines are notified every time you publish.</li>
+        <li><b>Google Search Console</b>: your queries, your clicks and your positions in your admin, with the “within reach” queries (5th to 20th position), which your AI can read too.</li>
+        <li><b>Internal links</b>: an audit of the whole site, with broken links, orphan pages and duplicate keyphrases.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -335,6 +337,7 @@ On real shared hosting, add your host's network latency and PHP startup time.
         <li><b>A Markdown version of every page</b>: add <code>.md</code> to any URL.</li>
         <li><b>One-click AI bot policy</b>: open, citations only or closed, for 30 bots (GPTBot, ClaudeBot, PerplexityBot…).</li>
         <li><b>AI bots</b>: which AIs read your pages, which pages and why (answering a question, indexing, training), with no IP address and no cookie.</li>
+        <li><b>Visits</b>: where your visitors come from, and how many arrive from ChatGPT, Perplexity or Claude, with no IP address and no cookie.</li>
         <li>A <b>“Key takeaways”</b> block at the top of each article: the summary AI likes to quote.</li>
         <li><b>GEO score</b>: FAQ, question-style subheadings, concrete figures, sources, identified author (E-E-A-T)…</li>
       </ul>
@@ -374,7 +377,7 @@ On real shared hosting, add your host's network latency and PHP startup time.
 Éclair is built for a hostile environment: shared hosting, bots trying passwords around the clock.
 
 - **No database**, so no SQL injection. Data files are doubly protected (`.htaccess` and a `<?php exit; ?>` line), private and written atomically.
-- **Hardened login**: Argon2id password hashing, limits per network and per account (your usual device is never locked out by an attacker), **two-factor authentication** with recovery codes.
+- **Hardened login**: Argon2id password hashing, limits per network and per account (your usual device is never locked out by an attacker), **two-factor authentication** with recovery codes, and **passkeys** to log in without a password, with a fingerprint or a security key.
 - **Password re-prompt** for sensitive actions, temporary passwords that must be changed, short and revocable sessions.
 - **Locked-down public site**: strict Content-Security-Policy, allowlist-based content sanitizing, no open redirects, re-encoded images.
 - **Protected installation**: a 2-hour window, and the site URL verified by the server itself before any redirect.

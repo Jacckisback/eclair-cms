@@ -59,7 +59,7 @@ WordPress kann alles, braucht dafür aber eine Datenbank, Plugins für SEO, Sich
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Sicher ab Werk</h3>
-      Zwei-Faktor-Authentifizierung, Brute-Force-Schutz, strenge Header, bereinigte Inhalte. <b>Ein offensives Sicherheitsaudit</b>, alle Lücken geschlossen.
+      Zwei-Faktor-Authentifizierung, <b>Passkeys</b>, Brute-Force-Schutz, strenge Header, bereinigte Inhalte. <b>Ein offensives Sicherheitsaudit</b>, alle Lücken geschlossen.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultraleicht</h3>
@@ -67,7 +67,7 @@ WordPress kann alles, braucht dafür aber eine Datenbank, Plugins für SEO, Sich
     </td>
     <td width="33%" valign="top">
       <h3>😊 Kinderleicht</h3>
-      Geführte Installation mit 4 Fragen, Block-Editor mit <code>/</code> oder <b>visueller Modus</b> (die Seite so, wie sie wirklich aussieht), Checkliste für den Start. Verwaltung in <b>7 Sprachen</b>, Website in 6 Sprachen (jeweils auch auf Deutsch).
+      Geführte Installation mit 4 Fragen, Block-Editor mit <code>/</code> oder <b>visueller Modus</b> (die Seite so, wie sie wirklich aussieht), Präsentationsblöcke (Kundenstimmen, Preise, Galerie), Checkliste für den Start. Verwaltung in <b>7 Sprachen</b>, Website in 6 Sprachen (jeweils auch auf Deutsch).
     </td>
   </tr>
 </table>
@@ -282,7 +282,7 @@ Anleitung: [Handbuch, Abschnitt Aktualisieren, sichern, umziehen](docs/GUIDE.de.
 | **GEO: llms.txt, Markdown, KI-Bots** | Plugins, selten vollständig | ✅ Integriert |
 | **Öffentliche Seiten** | Bei jedem Aufruf neu erzeugt, außer mit Cache-Plugin | ✅ Aus einem statischen Cache ausgeliefert |
 | **Cookies auf der öffentlichen Website** | Oft viele | ✅ Keine |
-| **Zwei-Faktor-Authentifizierung, Brute-Force-Schutz** | Plugins | ✅ Integriert |
+| **Zwei-Faktor-Authentifizierung, Passkeys, Brute-Force-Schutz** | Plugins | ✅ Integriert |
 | **Plugin-Updates** | Ständig, die häufigste Ursache für Sicherheitslücken | ✅ Keine Plugins zu aktualisieren |
 | **Automatische Backups** | Ein Plugin, das installiert werden muss (UpdraftPlus …) | ✅ Integriert: täglich oder wöchentlich auf Google Drive, oder als Download |
 | **KI-Assistent (Texte, Bilder)** | Plugins, oft mit Abo | ✅ Integriert: Claude oder ChatGPT, mit deinem Schlüssel |
@@ -326,6 +326,8 @@ Auf echtem Shared Hosting kommen die Netzwerklatenz und der PHP-Start deines Hos
         <li><b>Google Discover</b>: Prüfung „bereit für Discover“ deiner Artikel (große Bilder, Titel, Autoren), die Trends des Tages aus Google Trends für neue Ideen und regelkonforme AdSense-Werbung nur auf Artikeln (Einwilligung, <code>ads.txt</code>, Kennzeichnung „Werbung“).</li>
         <li><b>Zweck der Website</b>: Magazin, Affiliate, alte Website zum Neustart, Unternehmenswebsite oder Blog … das Dashboard zeigt die Werkzeuge deines Zwecks zuerst.</li>
         <li><b>IndexNow</b>: Bing und andere kompatible Suchmaschinen werden bei jeder Veröffentlichung benachrichtigt.</li>
+        <li><b>Google Search Console</b>: deine Suchanfragen, deine Klicks und deine Positionen in deiner Verwaltung, mit den Suchanfragen „in Reichweite“ (Platz 5 bis 20), die auch deine KI lesen kann.</li>
+        <li><b>Interne Links</b>: ein Audit der ganzen Website, mit defekten Links, verwaisten Seiten und doppelten Keyphrasen.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -335,6 +337,7 @@ Auf echtem Shared Hosting kommen die Netzwerklatenz und der PHP-Start deines Hos
         <li><b>Markdown-Version jeder Seite</b>: Hänge <code>.md</code> an eine beliebige Adresse an.</li>
         <li><b>KI-Bot-Regeln mit einem Klick</b>: offen, nur Zitate oder gesperrt, für 30 Bots (GPTBot, ClaudeBot, PerplexityBot …).</li>
         <li><b>KI-Bots</b>: welche KIs deine Seiten lesen, welche Seiten und wozu (Antwort auf eine Frage, Indexierung, Training), ohne IP-Adresse und ohne Cookie.</li>
+        <li><b>Besuche</b>: woher deine Besucher kommen und wie viele von ChatGPT, Perplexity oder Claude kommen, ohne IP-Adresse und ohne Cookie.</li>
         <li>Ein Block <b>„Das Wichtigste“</b> am Anfang jedes Artikels: die Zusammenfassung, die KI gern zitiert.</li>
         <li><b>GEO-Score</b>: FAQ, Zwischenüberschriften als Fragen, konkrete Zahlen, Quellen, erkennbarer Autor (E-E-A-T) …</li>
       </ul>
@@ -374,7 +377,7 @@ Auf echtem Shared Hosting kommen die Netzwerklatenz und der PHP-Start deines Hos
 Éclair ist für eine feindliche Umgebung gebaut: Shared Hosting und Bots, die rund um die Uhr Passwörter ausprobieren.
 
 - **Keine Datenbank**, also keine SQL-Injection. Die Datendateien sind doppelt geschützt (`.htaccess` und eine Zeile `<?php exit; ?>`), privat und werden atomar geschrieben.
-- **Abgesicherte Anmeldung**: Passwörter mit Argon2id, Limits pro Netzwerk und pro Konto (dein gewohntes Gerät wird nie von einem Angreifer ausgesperrt), **Zwei-Faktor-Authentifizierung** mit Wiederherstellungscodes.
+- **Abgesicherte Anmeldung**: Passwörter mit Argon2id, Limits pro Netzwerk und pro Konto (dein gewohntes Gerät wird nie von einem Angreifer ausgesperrt), **Zwei-Faktor-Authentifizierung** mit Wiederherstellungscodes sowie **Passkeys**, mit denen du dich ohne Passwort anmeldest, per Fingerabdruck oder mit einem Sicherheitsschlüssel.
 - **Erneute Passwortabfrage** bei sensiblen Aktionen, vorläufige Passwörter, die geändert werden müssen, kurze und widerrufbare Sitzungen.
 - **Abgeriegelte öffentliche Website**: strenge Content-Security-Policy, Inhaltsbereinigung per Allowlist, keine offenen Weiterleitungen, neu kodierte Bilder.
 - **Geschützte Installation**: ein Zeitfenster von 2 Stunden, und die Adresse der Website wird vom Server selbst geprüft, bevor weitergeleitet wird.

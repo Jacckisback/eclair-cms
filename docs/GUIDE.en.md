@@ -10,7 +10,7 @@ Everything you need to know to install, use, secure and maintain Éclair. For th
 
 1. [Installation](#installation)
 2. [Features in detail](#features-in-detail)
-3. [Everyday use](#everyday-use) (including the [draft preview link](#have-a-draft-reviewed-without-creating-an-account) and [The three roles](#the-three-roles))
+3. [Everyday use](#everyday-use) (including the [draft preview link](#have-a-draft-reviewed-without-creating-an-account), [The three roles](#the-three-roles) and [passkeys](#log-in-without-a-password-passkey))
 4. [Visual mode](#visual-mode)
 5. [Art directions](#art-directions) (including [One-click tweaks](#one-click-tweaks), [Imagine my direction with AI](#imagine-my-direction-with-ai) and the [Design score](#design-score))
 6. [Themes](#themes)
@@ -19,11 +19,12 @@ Everything you need to know to install, use, secure and maintain Éclair. For th
 9. [MCP connector (Claude and ChatGPT)](#mcp-connector-claude-and-chatgpt) (including [Appearance, menus, categories and redirects](#appearance-menus-categories-and-redirects))
 10. [Internal links: an audit of your whole site](#internal-links-an-audit-of-your-whole-site)
 11. [Visits: where your visitors come from](#visits-where-your-visitors-come-from)
-12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
-13. [Security](#security)
-14. [Updating, backing up, moving](#updating-backing-up-moving) (including [One-click update](#one-click-update) and [Google Drive backups](#google-drive-backups))
-15. [Troubleshooting](#troubleshooting) (including [Nginx](#nginx))
-16. [For developers](#for-developers)
+12. [Google Search Console: your queries and your positions](#google-search-console-your-queries-and-your-positions)
+13. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+14. [Security](#security)
+15. [Updating, backing up, moving](#updating-backing-up-moving) (including [One-click update](#one-click-update) and [Google Drive backups](#google-drive-backups))
+16. [Troubleshooting](#troubleshooting) (including [Nginx](#nginx))
+17. [For developers](#for-developers)
 
 ---
 
@@ -122,7 +123,7 @@ The dashboard shows a “Getting started” checklist: logo and color, home page
 
 ### 🧩 Everything else
 
-Media library (drag and drop, alt text, detection of images in use), drag-and-drop menus (header and footer), “pillar” categories for a topic cluster, site search, spam-proof contact form **without a captcha** (honeypot field, token, limits per network and per day) with an inbox, administrator, editor and contributor accounts, a shareable preview link for a draft, webhooks, 6 themes and 12 art directions with live preview, automatic dark mode, 6 system font stacks, main color with guaranteed WCAG contrast, admin in 7 languages (English, French, Spanish, German, Italian, Portuguese, Chinese), public site in 6 languages (fr, es, en, de, it, pt).
+Media library (drag and drop, alt text, detection of images in use), drag-and-drop menus (header and footer), “pillar” categories for a topic cluster, site search, spam-proof contact form **without a captcha** (honeypot field, token, limits per network and per day) with an inbox, administrator, editor and contributor accounts, passkey login, a shareable preview link for a draft, webhooks, Google Search Console figures, 6 themes and 12 art directions with live preview, automatic dark mode, 6 system font stacks, main color with guaranteed WCAG contrast, admin in 7 languages (English, French, Spanish, German, Italian, Portuguese, Chinese), public site in 6 languages (fr, es, en, de, it, pt).
 
 ---
 
@@ -140,6 +141,7 @@ Media library (drag and drop, alt text, detection of images in use), drag-and-dr
 | Turn micro-animations on or off | Settings › Appearance › Micro-animations (site) · My profile › Interface (admin) |
 | See which AIs read my site | **AI bots** |
 | Find out where my visitors come from, and how many the AIs send me | Features › **Visits** |
+| See my site's queries, clicks and positions in Google | Features › **Google Search Console** |
 | Find broken links, orphan pages and duplicate keyphrases | **Internal links** |
 | Plan my articles, have the AI suggest and write them | **Planner** |
 | Give the old addresses of my domain a page again | **Old site** |
@@ -152,7 +154,7 @@ Media library (drag and drop, alt text, detection of images in use), drag-and-dr
 | Choose the home page | Settings › General |
 | Allow or block AI | Settings › AI & GEO |
 | Turn on the AI assistant | Settings › AI assistant |
-| Connect Google Search Console | Settings › SEO |
+| Have my site verified by Google Search Console (tag) | Settings › SEO |
 | Specify my business type (restaurant, plumber, hairdresser…) for Google | Settings › SEO › Address and opening hours (local business) › **Business type** |
 | Have a draft reviewed by someone who has no account | Editor › Document tab › Preview › **Share preview** |
 | Give “drafts only” access | Users › **Contributor** role |
@@ -161,6 +163,7 @@ Media library (drag and drop, alt text, detection of images in use), drag-and-dr
 | Add a link to the menu | Menus |
 | Redirect an old URL | Redirects |
 | Turn on two-factor authentication | My profile › Two-factor authentication |
+| Log in without a password (fingerprint, face, security key) | My profile › [Passkeys](#log-in-without-a-password-passkey) |
 | Download a backup | Security › Backup |
 
 ### Have a draft reviewed without creating an account
@@ -178,6 +181,23 @@ The preview page is neither indexed nor cached, and the link gives access to not
 | **Contributor** | Write and edit **drafts**, upload images. A contributor doesn't publish or schedule, doesn't edit or delete online content, doesn't change or delete an image, and sees neither the messages nor the settings. |
 
 The role is chosen in **Users**. For a contributor, the editor doesn't show the **Publish** button, and online content opens read-only. The rule is enforced by the site itself on every save, whatever the route (editor, AI assistant, MCP connector, features): it's not just a hidden button.
+
+### Log in without a password (passkey)
+
+A passkey replaces the password and the 6-digit code with a gesture: your fingerprint, your face or your device PIN.
+
+1. Open **My profile › Passkeys**, give the passkey a name (“my phone”, “the office USB key”) and click **Add a passkey**. Éclair asks for your password again if you logged in more than 15 minutes ago.
+2. Your browser offers where to store it: this device, your phone, your password manager or a USB security key. Confirm with your fingerprint, your face or the device PIN.
+3. Next time, on the login page, click **Log in with a passkey**: no email, no password, no code.
+
+Good to know:
+
+- Up to 5 passkeys per account: one per device, or a single one stored in a password manager that syncs it. Each passkey shows the date it was added and when it was last used; delete the one from a lost device.
+- **Your password still works** (with your code if two-factor authentication is on): keep it, it's your fallback if you lose the device.
+- A passkey only works on your site's address: a fake login page can't use it. Your site only keeps its public part: nothing usable to steal.
+- After logging in with a passkey, Éclair asks for your password again for sensitive actions (backups, accounts, updates…).
+- Passkeys stay after a password change. They are erased if an administrator resets your password, or by the [FTP reset](#troubleshooting).
+- Requirements: a site served over `https://` at its official address, with a domain name (not an IP address), and the `openssl` or `sodium` PHP extension. Otherwise, **My profile** explains what is missing. The button on the login page only appears once an account has a passkey.
 
 Editor shortcuts: `/` insert a block · `Ctrl+S` save · `Ctrl+K` link · `Ctrl+B` bold · `Ctrl+I` italic · `Enter` new paragraph · `Shift+Enter` line break · `Ctrl+J` AI assistant · `Ctrl+Z` undo · `Ctrl+Shift+Z` or `Ctrl+Y` redo (`Cmd` on a Mac).
 
@@ -616,6 +636,7 @@ The features you activate add their own tools to the connector (the consent scre
 | **AI bots** | `get_ai_visits`: which AIs read your site, which pages, for what purpose, and which published pages none of them has read |
 | **Editorial calendar** | `get_plan`: the ideas and what became of them · `add_plan_idea`: add an idea (never an article) |
 | **Visits** | `get_visits`: arrivals by source family, by AI assistant, and the most frequent landing pages |
+| **Google Search Console** | `get_search_performance`: clicks, impressions, click-through rate and position over 28 days, top queries and top pages, “within reach” queries; with `page`, the queries of a specific page |
 
 A feature you install can declare some too: see the [feature contract](EXTENSION-CONTRACT.md).
 
@@ -679,7 +700,49 @@ Limits: links added by a site theme aren't read, and a link's anchor (`#…`) is
 - Not counted: declared bots, browser preloads, people logged in to the admin, errors, files (feeds, sitemap, `.md` versions).
 - The log is capped (256 KB per day, 13 months) and stays on your server, excluded from backups. Your AI can read it through the [MCP connector](#tools-of-the-active-features) (`get_visits`).
 
-These figures are orders of magnitude, not a certified audience measurement: some browsers and apps hide the origin, and the arrival is then filed under “direct access”.
+Good to know when reading these figures:
+
+- These are **arrivals, not unique visitors**: a person who comes back three times counts three times.
+- The **AI assistants figure is a minimum**: some apps don't say where the click comes from, and the arrival is then filed under “direct access”. AI answers built into Google or Bing, for their part, arrive as search engine visits.
+- Your own visits aren't counted as long as you're logged in to the admin.
+- To recognize your campaigns, add `?utm_source=newsletter` (or another word) to your links: that word appears in the sources.
+
+These are orders of magnitude, not a certified audience measurement.
+
+---
+
+## Google Search Console: your queries and your positions
+
+**Visits** counts the people who arrive; **Google Search Console** tells you what they searched for in Google, how many times your site was shown and in what position. Add the feature in **Features › Google Search Console**: your figures appear in your admin, and your AI can read them through the [MCP connector](#tools-of-the-active-features) to choose what to write or improve. It is read-only: Éclair can't change anything in your Search Console, and nothing is loaded on your public pages.
+
+**Before you start**: your site must already be a property in your [Search Console](https://search.google.com/search-console) (the verification tag is pasted in **Settings › SEO**).
+
+**The connection (about ten minutes, once)** goes through a “service account”: a free technical access that you create at Google and authorize to read your property. The feature's page guides you, with a link for each step:
+
+1. In the Google Cloud console, create a project and enable the **Google Search Console API** for it.
+2. Create a service account (no role to choose).
+3. Create a key for this account, in **JSON** format: a `.json` file is downloaded.
+4. In Search Console, **Settings › Users and permissions › Add user**: paste the service account's email address (it ends with `gserviceaccount.com`), with Restricted permission.
+5. Open the `.json` file with a text editor, copy its entire contents, paste them into the feature's page, enter your property and click **Connect**.
+
+The property is written exactly as in Search Console: `https://www.example.com/` (URL prefix, with the trailing slash) or `sc-domain:example.com` (domain). **Test the connection** tells you precisely what Google refuses: API not enabled, service account not added to the property, property written incorrectly, key deleted, server clock out of sync.
+
+**What the screen shows**, over the last 28 days Google has figures for, compared with the previous 28:
+
+- clicks, impressions, click-through rate and average position, with their trend, and clicks day by day;
+- **Within reach**: the queries for which Google already shows one of your pages between 5th and 20th position. It is seen, but still seldom chosen: this is often where it pays to rework a title, an answer or the links from your other pages;
+- the top queries and the top pages, with a link to each page's editor.
+
+Good to know:
+
+- Google publishes its figures a few days late, and only returns the top rows: the sum of the queries can be lower than the totals.
+- The figures are kept on your site and refreshed at most once every 12 hours: automatically if the features' scheduled task is called every hour (**Features** page), otherwise with the **Refresh** button. Neither the dashboard nor your public pages call Google.
+- **The key is a secret**: it stays on your server, excluded from backups, and is never shown again, nor given to your AI. **Disconnect** erases it from the site; so that it can no longer be used anywhere, also delete it in Google Cloud (service account, “Keys” tab).
+- Connecting and disconnecting require the Settings permission and your password; viewing the figures, the Content permission.
+- If Google refuses to create the key at step 3, your Google Workspace organization forbids it: ask its administrator to lift that rule, or create the project with a personal Google account.
+- The `openssl` and `curl` PHP extensions are required (available at almost every host).
+
+These are observations to help you decide what to work on, never a promise of position or traffic.
 
 ---
 
@@ -740,6 +803,7 @@ Developers can listen to the same events in their own feature: see the [feature 
 - **Brute-force protection**: each attempt is reserved before it is checked, and every limit is strict: never more attempts per period, even in parallel or after a lockout; limits per network (IPv4 address or /64 block in IPv6) and per targeted account. **Your usual device is never locked out** by an attacker who fails on purpose. At most two password checks at a time for unknown devices, plus one slot reserved for your usual devices and signed-in users: a flood of requests cannot exhaust the memory or keep you out.
 - **Usual devices**: a new password, “Log out my other devices” or “Log everyone out”, a password reset by an administrator and the FTP reset make the account forget its usual devices; the browser that makes the change stays recognized. After updating to 1.10.3, each device becomes a usual device again at its next successful login.
 - **TOTP two-factor authentication** (Google Authenticator, 1Password, Bitwarden…) with a QR code and 8 recovery codes shown only once; each code works only once, even when sent in parallel; after 10 wrong codes, the account's 2FA is locked for 15 minutes and its owner is notified by email. While it's on, it can no longer be set up again from the profile: to change phones, disable it with your current password, then enable it again. Enabling it asks for your password again if you logged in more than 15 minutes ago, and wrong setup codes are limited to 10 per 15 minutes. In **Users**, an administrator can no longer disable their **own** 2FA: they use **My profile**, which asks for the current password.
+- **Passkeys (WebAuthn)**: passwordless login from a phone, a computer, a password manager or a security key, [added from My profile](#log-in-without-a-password-passkey) (at most 5 per account). Éclair requires the device to verify the person (fingerprint, face or PIN): a passkey therefore counts as both factors, and no extra code is asked for. The site only keeps the public key; each login signs a single-use challenge, bound to the site's exact address (phishing-resistant); a passkey whose signature counter goes backwards is refused and the event is recorded in the security log. Same attempt limits as for the password. Adding a passkey asks for the password again; a session opened with a passkey asks for it again for sensitive actions. A password reset (administrator or FTP reset) erases the account's passkeys. No library and no third-party service.
 - **Accounts updated atomically**: a login in progress can never undo a password change, a global logout, enabling 2FA, a demotion or a deletion. Two administrators deleting or demoting each other at the same moment can no longer leave the site without an administrator, and two accounts can never share the same login email.
 - **Password re-prompt** for sensitive actions (backups, connecting Google Drive, updates, account management, advanced settings, email change) more than 15 minutes after logging in. A wrong current password counts toward the same limit everywhere (changing the password in the profile, disabling 2FA, new backup codes, confirming sensitive actions): 10 attempts per 15 minutes. Temporary passwords must be replaced at first login.
 - **Hardened sessions**: no session before login (bots can't fill the disk), `HttpOnly`, `Secure`, `SameSite=Strict` cookies, regenerated at login, logout after inactivity, bound to the browser, “Log out my other devices” and “Log everyone out”. These two buttons no longer renew the password confirmation (15 minutes) or the session lifetime (48 hours), and a request still in progress can no longer undo a logout. The admin is forced onto HTTPS as soon as the site uses it.
@@ -851,7 +915,7 @@ YourNewPassword2026
 
 Replace the example on the third line with your own new password (at least 10 characters): copied as is, it's refused.
 
-Within 24 hours, **log in with that email and that new password**: the password is replaced, two-factor authentication for that account is turned off, your other sessions are closed and the file is deleted automatically. Nobody else can trigger it (they would need to know its contents); a file without the first line, or dated more than one hour in the future, is refused and deleted.
+Within 24 hours, **log in with that email and that new password**: the password is replaced, two-factor authentication for that account is turned off, its passkeys are erased, your other sessions are closed and the file is deleted automatically. Nobody else can trigger it (they would need to know its contents); a file without the first line, or dated more than one hour in the future, is refused and deleted.
 
 **“The server is very busy” at every login**: if the message persists while nobody is attacking your site, one of the `data/.login-N.lock` files may be unusable: delete them via FTP (Éclair recreates them).
 
@@ -926,7 +990,7 @@ i18n/                    human-readable translation sources (compiled by tools/i
 tests/run.php            unit tests + HTTP integration (including the attacks from the security review)
 tests/fake-ai.php        fake AI providers (Claude, ChatGPT, images): the assistant is tested with no key and no spending
 tests/shop.php           themes and shop (product pages, Stripe, PayPal, Revolut, JSON-LD, Merchant Center feed)
-tests/mcp.php            MCP connector (OAuth, PKCE, protocol, revocation) and choosing the AI
+tests/mcp.php            MCP connector (OAuth, PKCE, protocol, revocation, permissions per connection, appearance, sections, structure, log) and choosing the AI
 tests/design.php         art directions (contrast, CSS, fonts, booby-trapped settings, AI) and Design score
 tests/ux.php             1.11 usability (undo/redo, confirmation dialogs, Visual mode toolbar, micro-animations)
 tests/ai-visits.php      1.12 AI bots (detection, log written by index.php without IP, cap, page and card)
@@ -937,6 +1001,15 @@ tests/discover.php       Google Discover in 1.14 (ready for Discover; AdSense ad
 tests/usage.php          site purposes in 1.14 (site types, adapted dashboard, setting)
 tests/update.php         one-click update (fake signed channel: signature, booby-trapped archive, syntax, automatic and manual rollback)
 tests/drive.php          Google Drive backups (tests/fake-google.php: fake OAuth and fake Drive, chunked upload, resume)
+tests/webhooks.php       feature events and webhooks in 2.6 (tests/fake-hook.php: signed delivery, internal addresses refused, scheduled content)
+tests/roles.php          contributor role in 2.6 (drafts only, through the editor, the API and media)
+tests/share.php          shareable preview link in 2.6 (hashed token, the site's 404, limits, headers, revocation)
+tests/blocks.php         showcase blocks in 2.6 (sanitizing, rendering, CSS inlined only in the pages that use them)
+tests/audit.php          internal links audit in 2.6 (broken links, orphans, duplicate keyphrases, cache, caps)
+tests/visits.php         Visits feature in 2.6 (arrivals recorded by index.php without IP or cookie, sources, cap)
+tests/local.php          local business type in the structured data
+tests/passkeys.php       passkeys in 2.6 (simulated authenticator: adding, login, single-use challenge, counter, attempt limits)
+tests/search-console.php Google Search Console feature in 2.6 (tests/fake-gsc.php: local fake Google, key never returned, cache, MCP tool)
 tests/sec-*.php          1.10.3 security regression tests
 tests/fixtures/          reference sites and a fingerprint of their public rendering (a new version doesn't change a single byte of the site)
 tools/router.php         router for PHP's built-in server (development)
