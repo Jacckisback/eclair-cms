@@ -165,7 +165,7 @@ Media library (drag and drop, alt text, detection of images in use), drag-and-dr
 
 ### Have a draft reviewed without creating an account
 
-Open the content in the editor, save it, then in the **Document › Preview** tab, click **Share preview**. Éclair shows a secret link (`https://ton-site.fr/_eclair/preview/…`): copy it right away with **Copy**, it won't be shown again. It is valid for 7 days (the date is shown) and always shows the latest saved version, in the site's theme, under the “Preview: this content is not published” banner. One link per piece of content: creating a new one cancels the previous one, and **Revoke** cuts it off at once. Once the content is published, the link leads to its public page; if the content is deleted, it no longer leads anywhere.
+Open the content in the editor, save it, then in the **Document › Preview** tab, click **Share preview**. Éclair shows a secret link (`https://example.com/_eclair/preview/…`): copy it right away with **Copy**, it won't be shown again. It is valid for 7 days (the date is shown) and always shows the latest saved version, in the site's theme, under the “Preview: this content is not published” banner. One link per piece of content: creating a new one cancels the previous one, and **Revoke** cuts it off at once. Once the content is published, the link leads to its public page; if the content is deleted, it no longer leads anywhere.
 
 The preview page is neither indexed nor cached, and the link gives access to nothing else (no other draft, no admin). Treat it like a password: anyone who has it can read the draft. It stays visible in your reviewer's browser history and in your host's access logs. Contributors can't create a link.
 
@@ -697,10 +697,10 @@ Each delivery is a JSON `POST` request:
 ```json
 {
   "event": "content.published",
-  "site": "https://ton-site.fr",
+  "site": "https://example.com",
   "sent": "2026-12-01T09:30:00+01:00",
-  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
-            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://example.com/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://example.com/media/…", "date": "…", "updated": "…", "category": "…" }
 }
 ```
 

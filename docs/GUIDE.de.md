@@ -165,7 +165,7 @@ Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs
 
 ### Einen Entwurf gegenlesen lassen, ohne ein Konto anzulegen
 
-Öffne den Inhalt im Editor, speichere ihn und klicke dann im Tab **Dokument › Vorschau** auf **Vorschau teilen**. Éclair zeigt einen geheimen Link an (`https://ton-site.fr/_eclair/preview/…`): Kopiere ihn sofort mit **Kopieren**, danach wird er nicht mehr angezeigt. Er ist 7 Tage gültig (das Datum wird angezeigt) und zeigt immer die zuletzt gespeicherte Version, im Theme der Website, unter dem Banner „Vorschau: Dieser Inhalt ist nicht veröffentlicht“. Nur ein Link pro Inhalt: Ein neuer Link macht den vorherigen ungültig, und **Widerrufen** sperrt ihn sofort. Ist der Inhalt veröffentlicht, führt der Link zu seiner öffentlichen Seite; wird der Inhalt gelöscht, führt er nirgendwohin mehr.
+Öffne den Inhalt im Editor, speichere ihn und klicke dann im Tab **Dokument › Vorschau** auf **Vorschau teilen**. Éclair zeigt einen geheimen Link an (`https://beispiel.de/_eclair/preview/…`): Kopiere ihn sofort mit **Kopieren**, danach wird er nicht mehr angezeigt. Er ist 7 Tage gültig (das Datum wird angezeigt) und zeigt immer die zuletzt gespeicherte Version, im Theme der Website, unter dem Banner „Vorschau: Dieser Inhalt ist nicht veröffentlicht“. Nur ein Link pro Inhalt: Ein neuer Link macht den vorherigen ungültig, und **Widerrufen** sperrt ihn sofort. Ist der Inhalt veröffentlicht, führt der Link zu seiner öffentlichen Seite; wird der Inhalt gelöscht, führt er nirgendwohin mehr.
 
 Die Vorschauseite wird weder indexiert noch gecacht, und der Link gibt auf nichts anderes Zugriff (weder auf einen anderen Entwurf noch auf die Verwaltung). Behandle ihn wie ein Passwort: Wer ihn hat, kann den Entwurf lesen. Er bleibt im Browserverlauf der Person, die gegenliest, und in den Zugriffsprotokollen deines Hosters sichtbar. Mitwirkende können keinen Link erstellen.
 
@@ -697,10 +697,10 @@ Jede Zustellung ist eine `POST`-Anfrage im JSON-Format:
 ```json
 {
   "event": "content.published",
-  "site": "https://ton-site.fr",
+  "site": "https://beispiel.de",
   "sent": "2026-12-01T09:30:00+01:00",
-  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
-            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://beispiel.de/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://beispiel.de/media/…", "date": "…", "updated": "…", "category": "…" }
 }
 ```
 

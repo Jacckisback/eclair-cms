@@ -168,7 +168,7 @@
 
 ### 不创建账户也能请人审阅草稿
 
-在编辑器中打开内容并保存，然后在**文档 › 预览**标签页中点击**分享预览**。Éclair 会显示一个私密链接（`https://ton-site.fr/_eclair/preview/…`）：请立即用**复制**把它复制下来，之后不会再显示。链接有效期为 7 天（会标明日期），始终显示最近保存的版本，采用网站的主题，顶部带有“Preview: this content is not published”提示条（文字随内容的语言变化）。每个内容只有一个链接：新建链接会让旧链接失效，**撤销**则会立即切断它。内容发布后，链接会通向它的公开页面；如果内容被删除，链接就不再通向任何地方。
+在编辑器中打开内容并保存，然后在**文档 › 预览**标签页中点击**分享预览**。Éclair 会显示一个私密链接（`https://example.com/_eclair/preview/…`）：请立即用**复制**把它复制下来，之后不会再显示。链接有效期为 7 天（会标明日期），始终显示最近保存的版本，采用网站的主题，顶部带有“Preview: this content is not published”提示条（文字随内容的语言变化）。每个内容只有一个链接：新建链接会让旧链接失效，**撤销**则会立即切断它。内容发布后，链接会通向它的公开页面；如果内容被删除，链接就不再通向任何地方。
 
 预览页面既不会被索引，也不会被缓存，这个链接也不能访问其他任何东西（其他草稿和后台都不行）。请像对待密码一样对待它：任何拿到链接的人都能阅读这篇草稿。它会留在审阅者的浏览器历史记录和你主机商的访问日志中。投稿者不能创建链接。
 
@@ -700,10 +700,10 @@ AI 会参考你的编辑风格档案、已发布页面和文章的列表（确�
 ```json
 {
   "event": "content.published",
-  "site": "https://ton-site.fr",
+  "site": "https://example.com",
   "sent": "2026-12-01T09:30:00+01:00",
-  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
-            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://example.com/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://example.com/media/…", "date": "…", "updated": "…", "category": "…" }
 }
 ```
 

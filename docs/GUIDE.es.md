@@ -165,7 +165,7 @@ Biblioteca de medios (arrastrar y soltar, textos alternativos, detección de las
 
 ### Dar a revisar un borrador sin crear una cuenta
 
-Abre el contenido en el editor, guárdalo y, en la pestaña **Documento › Vista previa**, haz clic en **Compartir la vista previa**. Éclair muestra un enlace secreto (`https://ton-site.fr/_eclair/preview/…`): cópialo enseguida con **Copiar**, porque después ya no se mostrará. Es válido durante 7 días (se indica la fecha) y muestra siempre la última versión guardada, con el tema del sitio, bajo el aviso «Vista previa: este contenido no está publicado». Un solo enlace por contenido: crear uno nuevo anula el anterior, y **Revocar** lo corta al instante. Una vez publicado el contenido, el enlace lleva a su página pública; si el contenido se elimina, ya no lleva a ninguna parte.
+Abre el contenido en el editor, guárdalo y, en la pestaña **Documento › Vista previa**, haz clic en **Compartir la vista previa**. Éclair muestra un enlace secreto (`https://ejemplo.es/_eclair/preview/…`): cópialo enseguida con **Copiar**, porque después ya no se mostrará. Es válido durante 7 días (se indica la fecha) y muestra siempre la última versión guardada, con el tema del sitio, bajo el aviso «Vista previa: este contenido no está publicado». Un solo enlace por contenido: crear uno nuevo anula el anterior, y **Revocar** lo corta al instante. Una vez publicado el contenido, el enlace lleva a su página pública; si el contenido se elimina, ya no lleva a ninguna parte.
 
 La página de vista previa no se indexa ni se guarda en caché, y el enlace no da acceso a nada más (ni a otro borrador ni al panel). Trátalo como una contraseña: cualquiera que lo tenga puede leer el borrador. Sigue visible en el historial del navegador de tu revisor y en los registros de acceso de tu proveedor de hosting. Los colaboradores no pueden crear enlaces.
 
@@ -697,10 +697,10 @@ Cada envío es una petición `POST` en JSON:
 ```json
 {
   "event": "content.published",
-  "site": "https://ton-site.fr",
+  "site": "https://ejemplo.es",
   "sent": "2026-12-01T09:30:00+01:00",
-  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
-            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ejemplo.es/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://ejemplo.es/media/…", "date": "…", "updated": "…", "category": "…" }
 }
 ```
 

@@ -165,7 +165,7 @@ Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das ima
 
 ### Pedir a revisão de um rascunho sem criar conta
 
-Abra o conteúdo no editor, salve-o e, na aba **Documento › Visualizar**, clique em **Partilhar a pré-visualização**. O Éclair mostra um link secreto (`https://ton-site.fr/_eclair/preview/…`): copie-o na hora com **Copiar**, porque ele não será mais exibido depois. Ele vale por 7 dias (a data é indicada) e mostra sempre a última versão salva, no tema do site, sob o aviso “Pré-visualização: este conteúdo não está publicado”. Um único link por conteúdo: criar um novo cancela o anterior, e **Revogar** o corta na hora. Depois que o conteúdo é publicado, o link leva à página pública dele; se o conteúdo for excluído, o link não leva mais a lugar nenhum.
+Abra o conteúdo no editor, salve-o e, na aba **Documento › Visualizar**, clique em **Partilhar a pré-visualização**. O Éclair mostra um link secreto (`https://seu-site.com.br/_eclair/preview/…`): copie-o na hora com **Copiar**, porque ele não será mais exibido depois. Ele vale por 7 dias (a data é indicada) e mostra sempre a última versão salva, no tema do site, sob o aviso “Pré-visualização: este conteúdo não está publicado”. Um único link por conteúdo: criar um novo cancela o anterior, e **Revogar** o corta na hora. Depois que o conteúdo é publicado, o link leva à página pública dele; se o conteúdo for excluído, o link não leva mais a lugar nenhum.
 
 A página de pré-visualização não é indexada nem guardada em cache, e o link não dá acesso a mais nada (nem a outro rascunho, nem ao painel). Trate-o como uma senha: qualquer pessoa que o tenha pode ler o rascunho. Ele continua visível no histórico do navegador do seu revisor e nos registros de acesso da sua hospedagem. Os colaboradores não podem criar link.
 
@@ -697,10 +697,10 @@ Cada envio é uma requisição `POST` em JSON:
 ```json
 {
   "event": "content.published",
-  "site": "https://ton-site.fr",
+  "site": "https://seu-site.com.br",
   "sent": "2026-12-01T09:30:00+01:00",
-  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
-            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://seu-site.com.br/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://seu-site.com.br/media/…", "date": "…", "updated": "…", "category": "…" }
 }
 ```
 

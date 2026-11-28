@@ -165,7 +165,7 @@ Libreria media (trascina e rilascia, testi alternativi, rilevamento delle immagi
 
 ### Far rileggere una bozza senza creare un account
 
-Apri il contenuto nell’editor, salvalo, poi nella scheda **Documento › Anteprima** clicca su **Condividi l’anteprima**. Éclair mostra un link segreto (`https://ton-site.fr/_eclair/preview/…`): copialo subito con **Copia**, dopo non verrà più mostrato. È valido 7 giorni (la data è indicata) e mostra sempre l’ultima versione salvata, con il tema del sito, sotto l’avviso «Anteprima: questo contenuto non è pubblicato». Un solo link per contenuto: crearne uno nuovo annulla il precedente, e **Revoca** lo disattiva subito. Una volta pubblicato il contenuto, il link porta alla sua pagina pubblica; se il contenuto viene eliminato, non porta più da nessuna parte.
+Apri il contenuto nell’editor, salvalo, poi nella scheda **Documento › Anteprima** clicca su **Condividi l’anteprima**. Éclair mostra un link segreto (`https://tuo-sito.it/_eclair/preview/…`): copialo subito con **Copia**, dopo non verrà più mostrato. È valido 7 giorni (la data è indicata) e mostra sempre l’ultima versione salvata, con il tema del sito, sotto l’avviso «Anteprima: questo contenuto non è pubblicato». Un solo link per contenuto: crearne uno nuovo annulla il precedente, e **Revoca** lo disattiva subito. Una volta pubblicato il contenuto, il link porta alla sua pagina pubblica; se il contenuto viene eliminato, non porta più da nessuna parte.
 
 La pagina di anteprima non viene né indicizzata né messa in cache, e il link non dà accesso a nient’altro (né a un’altra bozza, né all’amministrazione). Trattalo come una password: chiunque lo abbia può leggere la bozza. Resta visibile nella cronologia del browser di chi rilegge e nei registri di accesso del tuo provider. I collaboratori non possono creare link.
 
@@ -697,10 +697,10 @@ Ogni invio è una richiesta `POST` in JSON:
 ```json
 {
   "event": "content.published",
-  "site": "https://ton-site.fr",
+  "site": "https://tuo-sito.it",
   "sent": "2026-12-01T09:30:00+01:00",
-  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
-            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://tuo-sito.it/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://tuo-sito.it/media/…", "date": "…", "updated": "…", "category": "…" }
 }
 ```
 
