@@ -40,6 +40,8 @@ Données : `data/ext/<id>/…` via `Eclair\Store` (préfixe fourni dans `$ctx['d
 | `blocks[]` | `{ "type": "<id>/<nom>", "label", "render", "fields": [...] }` — champs validés par le noyau, rendu par la fonction |
 | `assets[]` | Actifs publiés (`Extensions::asset(id, fichier)`) |
 | `tasks[]` | `{ "handler", "every" }` (≥ 3 600 s), via l’adresse secrète `/_eclair/tasks/<jeton>` à appeler chaque heure |
+| `events[]` | `{ "on": "content.published", "handler": "onPublish" }` — événements du noyau écoutés (voir §4 bis) |
+| `mcp[]` | `{ "name", "description", "handler", "right", "write", "params": [...] }` — outils ajoutés au connecteur MCP (Claude, ChatGPT), voir §4 ter |
 | `migrations[]` | Identifiants exécutés une seule fois, dans l’ordre, journalisés (`migrate($id, $ctx)`) |
 | `data.schema` | Version du schéma de données de la fonction |
 | `provenance` | Source, commit, licence (informatif ; la vérification porte sur `files`) |
@@ -73,6 +75,34 @@ return new class {
 `$ctx` : `id`, `settings` (valeurs validées), `lang`, `data` (préfixe `Store`). Jamais de secret du noyau.
 
 Une page d’administration complète peut être rendue par `Eclair\Admin::extensionPage($id, $fichierDeVue, $v, $titre)` : la vue reçoit `$v` et prend place dans la mise en page de l’administration.
+
+### 4 bis. Événements
+
+Une fonction peut écouter ce qui se passe sur le site : `"events": [{ "on": "content.published", "handler": "onPublish" }]`, puis `public function onPublish(string $event, array $data, array $ctx): void`.
+
+| Événement | Quand | Données |
+|---|---|---|
+| `content.published` | Un contenu arrive en ligne (publication, ou brouillon republié) | `id`, `type`, `title`, `url`, `path`, `lang`, `summary`, `image`, `date`, `updated`, `category` |
+| `content.updated` | Un contenu en ligne est modifié | idem |
+| `content.unpublished` | Un contenu en ligne repasse en brouillon ou à une date future | idem |
+| `content.scheduled` | Un contenu est enregistré « publié » à une date future (rien n’est encore en ligne) | idem ; `date` est l’heure prévue |
+| `content.deleted` | Un contenu en ligne est supprimé | idem (ce qu’il était) |
+| `message.received` | Un message non suspect arrive par le formulaire de contact | `name`, `email`, `message`, `page`, `date` (jamais l’adresse IP) |
+
+L’appel a lieu **après la réponse** : une fonction lente ne retarde ni l’enregistrement ni le visiteur. Rien n’est lu ni chargé si aucune fonction active n’écoute. Un import groupé (migration WordPress) ne déclenche aucun événement. Les données d’un contenu sont celles que le site publie déjà : jamais le texte d’un brouillon, un compte ou un réglage. Exemple complet : la fonction livrée [`webhooks`](../eclair/app/bundled/webhooks) (envoi signé vers Make, Zapier, n8n).
+
+### 4 ter. Outils du connecteur MCP
+
+`"mcp": [{ "name": "bonjour_message", "description": "…", "handler": "mcpMessage", "right": "content", "write": false, "params": [{ "key": "name", "type": "text", "max": 60 }] }]`, puis `public function mcpMessage(array $args, array $user, array $ctx): array`.
+
+* `name` : `[a-z][a-z0-9_]{2,40}` ; les noms des outils du noyau (`Extensions::MCP_RESERVED`) sont refusés. Si deux fonctions actives déclarent le même nom, la première activée le garde.
+* `description` : en anglais, pour le modèle (600 caractères au plus). Dis ce que l’outil fait, quand s’en servir, et ce qu’il ne garantit pas.
+* `right` : droit du compte exigé (`Auth::allows`) ; l’outil n’est proposé qu’aux connexions de comptes qui l’ont.
+* `write: true` si l’outil modifie quelque chose : il compte alors dans la limite de 60 écritures par heure de la connexion et son appel est noté au journal du connecteur.
+* `params` : champs déclaratifs du contrat (`text`, `textarea`, `url`, `number`, `bool`, `select`) ; le noyau en tire le schéma JSON et **nettoie les valeurs** avant de les passer au `handler`.
+* Le `handler` renvoie un tableau (encodé en JSON pour le modèle). Clés réservées : `error` (échec expliqué au modèle), `log` (libellé pour le journal du connecteur) et `review` (chemin de l’administration, par exemple `x/planning`, remis à la personne sous forme de `review_url`).
+
+Même règle que pour le noyau : **un outil ne publie pas, ne supprime pas et ne change aucun réglage du site** ; il lit, ou il prépare quelque chose qu’une personne valide dans l’administration.
 
 **Tout ce que la fonction affiche doit être échappé avec `e()`** (le HTML qu’elle renvoie est inséré tel quel). Une exception dans un appel est journalisée ; la page continue de s’afficher sans l’apport de la fonction.
 

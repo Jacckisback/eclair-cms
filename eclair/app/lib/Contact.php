@@ -58,6 +58,8 @@ final class Contact
         }
         if (!$suspect) {
             self::mail($record);
+            // Fonctions à l'écoute (webhooks vers un CRM…) : prévenues après la réponse au visiteur ; jamais son adresse IP.
+            Extensions::emit('message.received', array_diff_key($record, ['ip' => 1, 'suspect' => 1]) + ['date' => date('c')]);
         }
         self::reply(true, 200, $lang);
     }

@@ -780,8 +780,9 @@ final class Content
         // Dès la première écriture, le cache est vidé même si une écriture suivante échoue (index de recherche sur un disque
         // plein…) : une page dépubliée n'y reste jamais servie.
         $written = false;
+        $change = null;
         try {
-            $result = Store::locked(function () use ($data, $user, $expect, &$written): array {
+            $result = Store::locked(function () use ($data, $user, $expect, &$written, &$change): array {
                 self::hold(null);
                 $index = self::index();
                 $id = preg_replace('/[^a-z0-9]/', '', (string) ($data['id'] ?? '')) ?? '';
@@ -826,6 +827,7 @@ final class Content
                 if ($item['status'] !== 'draft') {
                     Redirects::remove(self::path($entry));
                 }
+                $change = [$oldEntry !== null && self::visible($oldEntry), $entry];
                 return $item;
             });
         } finally {
@@ -833,7 +835,27 @@ final class Content
                 Cache::purge();
             }
         }
+        // Fonctions à l'écoute (webhooks…) : prévenues après la réponse, jamais pendant un import groupé.
+        if ($change !== null && self::$batch === 0) {
+            [$was, $entry] = $change;
+            $now = self::visible($entry);
+            $event = $now ? ($was ? 'content.updated' : 'content.published') : ($was ? 'content.unpublished' : ($entry['status'] === 'published' ? 'content.scheduled' : ''));
+            if ($event !== '') {
+                Extensions::emit($event, self::eventData($entry));
+            }
+        }
         return $result;
+    }
+
+    /** Ce qu'une fonction à l'écoute reçoit d'un contenu : ce que le site publie déjà (titre, adresse, résumé, image), rien de privé. */
+    public static function eventData(array $entry): array
+    {
+        $image = Media::get((string) ($entry['image'] ?? ''));
+        $path = self::path($entry);
+        return ['id' => (string) $entry['id'], 'type' => (string) $entry['type'], 'title' => (string) $entry['title'], 'url' => absolute_url($path), 'path' => $path,
+            'lang' => (string) $entry['lang'], 'summary' => (string) ($entry['summary'] !== '' ? $entry['summary'] : $entry['excerpt']),
+            'image' => $image ? absolute_url(Media::url($image)) : '', 'date' => date('c', (int) $entry['date']), 'updated' => date('c', (int) $entry['updated']),
+            'category' => (string) (Categories::get((string) $entry['category'])['name'] ?? '')];
     }
 
     /**
@@ -981,8 +1003,9 @@ final class Content
     {
         // Dès la première écriture, le cache est vidé même si une écriture suivante échoue (voir save()).
         $written = false;
+        $gone = null;
         try {
-            Store::locked(function () use ($id, $redirectTo, &$written): void {
+            Store::locked(function () use ($id, $redirectTo, &$written, &$gone): void {
                 self::hold(null);
                 $index = self::index();
                 if (!isset($index[$id])) {
@@ -990,6 +1013,8 @@ final class Content
                 }
                 $entry = $index[$id];
                 $written = true;
+                // Contenu en ligne supprimé : les fonctions à l'écoute en sont prévenues (ce qu'il était, relevé avant la suppression).
+                $gone = self::visible($entry) ? self::eventData($entry) : null;
                 // Le fichier d'abord : s'il ne peut pas être supprimé (droits du dossier), rien ne change et l'erreur est signalée,
                 // au lieu d'un fichier orphelin qu'une reconstruction de l'index remettrait en ligne.
                 Store::delete('content/' . $id);
@@ -1018,6 +1043,9 @@ final class Content
             if ($written) {
                 Cache::purge();
             }
+        }
+        if ($gone !== null) {
+            Extensions::emit('content.deleted', $gone);
         }
     }
 
