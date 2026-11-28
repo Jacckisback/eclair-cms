@@ -2186,4 +2186,8 @@ return [
     'peut publier' => 'can publish',
     'Publier sans toi les articles qu’elle rédige : {n} par 24 heures au plus' => 'Publish the articles it writes without you: {n} per 24 hours at most',
     'Jamais publier une page ou un produit, supprimer, ni toucher aux réglages et aux comptes' => 'Never publish a page or a product, delete, or touch settings and accounts',
+    'Partager l’aperçu' => 'Share preview',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => 'Secret link valid for 7 days: it shows the saved version of this content, no account needed. A new link replaces the previous one.',
+    'Révoquer' => 'Revoke',
+    'Lien actif jusqu’au {date}.' => 'Link active until {date}.',
 ];

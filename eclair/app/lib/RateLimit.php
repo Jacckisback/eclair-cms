@@ -94,7 +94,7 @@ final class RateLimit
     /**
      * Clés actuellement bloquées (pour la page Sécurité). Le dossier est lu un fichier à la fois, sans garder les
      * compteurs en mémoire : la page reste légère même avec des centaines de milliers de compteurs. Les comptes, appareils
-     * et confirmations bloqués passent avant les réseaux (login-ip, contact) : pendant une attaque venue de nombreuses
+     * et confirmations bloqués passent avant les réseaux (login-ip, contact, share) : pendant une attaque venue de nombreuses
      * adresses, celle qu'un administrateur doit débloquer reste visible. Au plus SCAN fichiers lus.
      */
     public static function active(): array
@@ -115,7 +115,7 @@ final class RateLimit
                 continue;
             }
             $entry = ['key' => (string) ($row['k'] ?? ''), 'until' => (int) $row['b']];
-            if (preg_match('/^(login-ip|contact):/', $entry['key'])) {
+            if (preg_match('/^(login-ip|contact|share):/', $entry['key'])) {
                 if (count($networks) < self::SHOWN) {
                     $networks[] = $entry;
                 }

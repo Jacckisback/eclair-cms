@@ -1187,6 +1187,8 @@
     const view = $('#view-link');
     view.hidden = !(cfg.visible && cfg.path);
     view.href = D.base + cfg.path;
+    // Lien d'aperçu partagé : pour un contenu enregistré qui n'est pas en ligne (brouillon, programmé).
+    $('#share').hidden = !item.id || cfg.visible;
   };
 
   let saving = false;
@@ -1276,6 +1278,18 @@
     const res = await api('api/delete', { id: item.id, redirect: typeof redirect === 'string' && redirect !== '/' ? redirect : '' });
     if (res.ok) { saved = JSON.stringify(serialize()); location.href = D.admin + '/content'; }
   });
+
+  /* Lien d'aperçu partagé : son adresse n'est montrée (et copiable) qu'à sa création ; ensuite, seule son échéance est connue. */
+  const shared = (res) => {
+    $('#share-url').value = $('#share-copy').dataset.copy = res.url || '';
+    $('#share-url').parentNode.hidden = !res.url;
+    $('#share-until').textContent = res.until || '';
+    $('#share-off').hidden = !res.until;
+  };
+  const share = async (off) => { const res = await api('api/share', { id: item.id, off }); if (res.ok) shared(res); };
+  $('#share-new').addEventListener('click', () => share(false));
+  $('#share-off').addEventListener('click', () => share(true));
+  shared({ until: cfg.share });
 
   /* Garde la session ouverte tant que l'on écrit. */
   let activity = Date.now();

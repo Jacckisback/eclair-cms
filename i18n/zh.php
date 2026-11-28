@@ -2186,4 +2186,8 @@ return [
     'peut publier' => '可发布',
     'Publier sans toi les articles qu’elle rédige : {n} par 24 heures au plus' => '无需你确认即可发布它撰写的文章：每 24 小时最多 {n} 篇',
     'Jamais publier une page ou un produit, supprimer, ni toucher aux réglages et aux comptes' => '绝不发布页面或产品、删除内容，也不改动设置和账户',
+    'Partager l’aperçu' => '分享预览',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => '私密链接，7 天内有效：无需账号即可查看此内容已保存的版本。新链接会取代旧链接。',
+    'Révoquer' => '撤销',
+    'Lien actif jusqu’au {date}.' => '链接有效期至 {date}。',
 ];

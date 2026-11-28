@@ -2186,4 +2186,8 @@ return [
     'peut publier' => 'pode publicar',
     'Publier sans toi les articles qu’elle rédige : {n} par 24 heures au plus' => 'Publicar sem você os artigos que ele redige: {n} a cada 24 horas no máximo',
     'Jamais publier une page ou un produit, supprimer, ni toucher aux réglages et aux comptes' => 'Nunca publicar uma página ou um produto, excluir nem mexer nas configurações e contas',
+    'Partager l’aperçu' => 'Partilhar a pré-visualização',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => 'Link secreto válido durante 7 dias: mostra a versão guardada deste conteúdo, sem conta. Um novo link substitui o anterior.',
+    'Révoquer' => 'Revogar',
+    'Lien actif jusqu’au {date}.' => 'Link ativo até {date}.',
 ];
