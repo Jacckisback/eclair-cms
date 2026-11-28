@@ -107,7 +107,9 @@ Le tableau de bord affiche une checklist « Premiers pas » : logo et couleur, p
 
 ### ✍️ Éditeur de blocs
 
-- 18 blocs : texte, intertitre (H2-H4), liste, citation, image, encadré, FAQ, tableau, bouton, vidéo YouTube/Vimeo (sans cookie avant le clic), code, séparateur, bannière, atouts, équipe (portraits, fonctions, présentations), derniers articles, produits (vitrine de la boutique), formulaire de contact.
+- 23 blocs : texte, intertitre (H2-H4), liste, citation, image, encadré, FAQ, tableau, bouton, vidéo YouTube/Vimeo (sans cookie avant le clic), code, séparateur, bannière, atouts, équipe (portraits, fonctions, présentations), derniers articles, produits (vitrine de la boutique), formulaire de contact, et cinq blocs de vitrine : **témoignages**, **tarifs** (offres avec leurs points inclus, une offre mise en avant), **galerie** (images de la médiathèque, en WebP responsive), **étapes** numérotées et **chiffres clés**.
+  - Les blocs de vitrine suivent ton thème ou ta direction artistique (couleurs, coins, mode sombre) et n'ajoutent aucun script. Leur style n'est inséré que dans les pages qui les utilisent : les autres pages ne changent pas d'un octet.
+  - Ils n'ajoutent aucune donnée structurée : des témoignages publiés par le site lui-même ne sont pas des avis vérifiables, et Éclair ne les présente pas comme tels à Google. N'y mets que de vrais témoignages, de vrais prix et de vrais chiffres ; l'assistant IA, lui, n'en invente jamais.
 - Tape **`/`** sur une ligne vide pour choisir un bloc, glisser-déposer, barre de mise en forme (gras, italique, lien, code, surlignage).
 - **Liens internes assistés** : en tapant un lien, l'éditeur propose tes pages et articles (maillage interne en 2 secondes).
 - **Collage intelligent** depuis Word, Google Docs ou une page web : titres, listes, tableaux et gras sont convertis en blocs propres.
