@@ -23,6 +23,8 @@ $events = [
     'drive_revoked' => t('Accès à Google Drive retiré'), 'drive_backup' => t('Sauvegarde envoyée sur Google Drive'),
     'drive_app_saved' => t('Application Google enregistrée'), 'drive_app_removed' => t('Application Google retirée de ce site'),
     'drive_unbound' => t('Google Drive déconnecté : le compte qui l’avait connecté n’est plus administrateur'),
+    'passkey_login' => t('Connexion par clé d’accès'), 'passkey_added' => t('Clé d’accès ajoutée'), 'passkey_removed' => t('Clé d’accès supprimée'),
+    'passkey_counter' => t('Clé d’accès refusée : son compteur de signatures a reculé (clé peut-être copiée)'),
 ];
 ?>
 <div class="page">
@@ -110,7 +112,7 @@ $events = [
       <thead><tr><th><?= e(t('Date')) ?></th><th><?= e(t('Événement')) ?></th><th><?= e(t('Compte')) ?></th><th>IP</th></tr></thead>
       <tbody><?php foreach ($v['log'] as $row): ?>
         <tr><td><?= e(fmt_date((int) $row['t'], \Eclair\I18n::lang(), true)) ?></td>
-          <td><?= in_array($row['event'], ['login_failed', 'login_locked', 'login_blocked', 'totp_failed'], true) ? '<span class="dot warn"></span> ' : '' ?><?= e($events[$row['event']] ?? $row['event']) ?></td>
+          <td><?= in_array($row['event'], ['login_failed', 'login_locked', 'login_blocked', 'totp_failed', 'passkey_counter'], true) ? '<span class="dot warn"></span> ' : '' ?><?= e($events[$row['event']] ?? $row['event']) ?></td>
           <td class="small"><?= e($row['user'] ?? '') ?></td><td class="mono small"><?= e($row['ip'] ?? '') ?></td></tr>
       <?php endforeach ?></tbody>
     </table></div>
