@@ -32,7 +32,8 @@ final class Analyzer
         $words = word_count($text);
         $isPost = ($item['type'] ?? 'post') === 'post';
         $isProduct = ($item['type'] ?? '') === 'product' && isset($item['product']);
-        $landing = (bool) array_filter($blocks, fn ($b) => in_array($b['type'], ['hero', 'features'], true));
+        // Page de vitrine (bannière, atouts, témoignages, tarifs, galerie, étapes, chiffres clés) : moins de texte attendu.
+        $landing = (bool) array_filter($blocks, fn ($b) => in_array($b['type'], ['hero', 'features'], true) || isset(Blocks::SHOWCASE[$b['type']]));
         $title = (string) ($item['title'] ?? '');
         $seo = $item['seo'] ?? [];
         $metaTitle = Seo::title($item);
@@ -40,7 +41,8 @@ final class Analyzer
         $kw = mb_strtolower(trim((string) ($seo['keyword'] ?? '')));
         $intro = Blocks::intro($blocks);
         $headings = array_map(fn ($b) => plain($b['text']), array_filter($blocks, fn ($b) => $b['type'] === 'heading'));
-        $images = array_filter($blocks, fn ($b) => $b['type'] === 'image');
+        // Images du contenu : blocs Image et images de chaque galerie.
+        $images = array_merge(array_filter($blocks, fn ($b) => $b['type'] === 'image'), ...array_column(array_filter($blocks, fn ($b) => $b['type'] === 'gallery'), 'items'));
         $links = Blocks::links($blocks);
         $host = (string) parse_url((string) Settings::get('url'), PHP_URL_HOST);
         $internal = array_filter($links, fn ($u) => str_starts_with($u, '/') && !str_starts_with($u, '//') || ($host !== '' && parse_url($u, PHP_URL_HOST) === $host));
@@ -142,7 +144,7 @@ final class Analyzer
                 : t('Ajoute un bloc FAQ : les questions-réponses sont très reprises par les IA.'), 2);
             $add('geo', count($questions) >= 1 || $faq ? 'good' : 'ok', t('Intertitres formulés en questions (« Comment… ? »).'));
         }
-        $structured = array_filter($blocks, fn ($b) => in_array($b['type'], ['list', 'table'], true));
+        $structured = array_filter($blocks, fn ($b) => in_array($b['type'], ['list', 'table', 'steps', 'pricing', 'stats'], true));
         $add('geo', $structured ? 'good' : 'ok', t('Listes ou tableaux : des données faciles à extraire.'));
         $add('geo', preg_match('/\d+(?:[.,]\d+)?\s?(?:%|€|\$|ans|mois|jours|heures|km|kg|m²|x\b)/u', $text) || preg_match_all('/\b\d{2,}\b/', $text) >= 2 ? 'good' : 'ok',
             t('Chiffres concrets (statistiques, prix, durées) : ils rendent le contenu citable.'));

@@ -739,6 +739,12 @@ dialog.small{width:min(30rem,calc(100vw - 2rem))}
 .member-fields{display:flex;flex-direction:column;gap:.4rem;min-width:0}
 .member-fields .row>input{flex:1;min-width:8rem}
 .b-team .item-grid{grid-template-columns:1fr}
+/* Blocs de vitrine (témoignages, tarifs, étapes, chiffres clés, galerie) : champs d'un élément empilés, croix de suppression à côté */
+.b-testimonials .item-row,.b-pricing .item-row,.b-steps .item-row,.b-stats .item-row{display:grid;gap:.5rem;align-content:start;padding-right:2.6rem}
+.b-testimonials .sub-fields,.b-pricing .sub-fields{margin:0}
+.b-steps .item-grid{counter-reset:step}
+.b-steps .item-row::before{counter-increment:step;content:counter(step);position:absolute;right:.4rem;bottom:.45rem;width:1.85rem;text-align:center;color:var(--muted);font:700 var(--fs-3) var(--font)}
+.b-gallery .member-pic{border-radius:10px}
 .ai-prompt-title svg{width:1.3rem;height:1.3rem;color:var(--brand);flex:none}
 .side-pane>.row:first-child{margin-bottom:.8rem;gap:.4rem}
 #summary-add[hidden]+.ai-mini{display:none}

@@ -55,6 +55,27 @@ check('bandeau de tête retiré : le titre de la page (H1) réapparaît', $noher
 check('section piégée ou vide : refusée', count($problems) === 1 && str_contains($problems[0], 'empty or invalid'));
 [, , , $problems] = \Eclair\AiTools::apply($page0, ['operations' => [['action' => 'remove', 'position' => 1], ['action' => 'remove', 'position' => 1], ['action' => 'remove', 'position' => 1]]]);
 check('un contenu ne reste jamais sans section', count($problems) === 1);
+$it0 = ['title' => '', 'text' => '', 'icon' => '', 'role' => '', 'value' => '', 'points' => [], 'button' => '', 'url' => ''];
+$show = \Eclair\AiTools::sections([
+    ['type' => 'testimonials', 'title' => 'Ils en parlent', 'items' => [['title' => 'Léa Martin', 'role' => 'Cliente', 'text' => 'Un stage **formidable**.<script>x</script>'] + $it0, ['text' => 'Sans nom'] + $it0]] + $sec0,
+    ['type' => 'pricing', 'title' => 'Tarifs', 'items' => [['title' => 'Découverte', 'value' => '49 €', 'role' => '/ séance', 'text' => 'Trois heures.', 'points' => ['Terre fournie', '<b>Cuisson</b> comprise', ''],
+        'button' => 'Réserver', 'url' => '/contact', 'icon' => '★'] + $it0, ['title' => 'Piège', 'value' => '1 €', 'button' => 'Clique', 'url' => 'javascript:alert(1)'] + $it0, ['title' => 'Sans prix'] + $it0]] + $sec0,
+    ['type' => 'steps', 'items' => [['title' => 'Centrer', 'text' => 'Poser la terre.'] + $it0, ['title' => 'Monter', 'text' => 'Lever les parois.'] + $it0]] + $sec0,
+    ['type' => 'stats', 'items' => [['value' => '1 200', 'title' => 'pièces par an'] + $it0, ['value' => '', 'title' => 'sans chiffre'] + $it0]] + $sec0,
+    ['type' => 'gallery', 'items' => [['value' => 'inconnue', 'title' => 'Image inventée'] + $it0]] + $sec0,
+    ['type' => 'steps', 'items' => [['title' => 'Une seule étape', 'text' => 'x'] + $it0]] + $sec0,
+]);
+$plans = $show[1]['items'] ?? [];
+check('sections de vitrine : témoignages, tarifs, étapes et chiffres deviennent des blocs propres', array_column($show, 'type') === ['testimonials', 'pricing', 'steps', 'stats']
+    && count($show[0]['items']) === 1 && $show[0]['items'][0]['name'] === 'Léa Martin' && !str_contains((string) json_encode($show), 'script')
+    && count($plans) === 2 && $plans[0]['price'] === '49 €' && $plans[0]['featured'] === true && $plans[0]['features'] === ['Terre fournie', 'Cuisson comprise']
+    && $plans[1]['url'] === '' && count($show[3]['items']) === 1, json_encode($show, JSON_UNESCAPED_UNICODE));
+check('galerie : image inconnue jamais gardée ; une seule étape ne fait pas un bloc', !in_array('gallery', array_column($show, 'type'), true) && count(array_keys(array_column($show, 'type'), 'steps', true)) === 1);
+check('plan des sections : blocs de vitrine résumés par leurs éléments', \Eclair\AiTools::outline($show)[1] === '2. pricing: Tarifs Découverte · Piège'
+    && \Eclair\AiTools::outline($show)[3] === '4. stats: 1 200 pièces par an', json_encode(\Eclair\AiTools::outline($show), JSON_UNESCAPED_UNICODE));
+[$swapped, $swapLabels] = \Eclair\AiTools::apply(['title' => 'x', 'summary' => '', 'image' => '', 'seo' => ['title' => '', 'description' => '', 'keyword' => ''], 'blocks' => $show],
+    ['replace' => [['find' => 'Poser la terre.', 'replace' => 'Poser la terre au centre du tour.']]]);
+check('update_content : un passage d’un bloc de vitrine se réécrit', count($swapLabels) === 1 && $swapped['blocks'][2]['items'][0]['text'] === 'Poser la terre au centre du tour.');
 check('plan des sections : position, type, début du texte', \Eclair\AiTools::outline($page0['blocks']) === ['1. hero: Atelier Bienvenue', '2. paragraph: Un', '3. paragraph: Deux']);
 
 /* ─────────────────────────── Intégration HTTP ─────────────────────────── */

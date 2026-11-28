@@ -276,7 +276,10 @@ final class AiTools
                 'list' => implode(' · ', array_map('strval', (array) ($b['items'] ?? []))),
                 'faq' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'q')),
                 'features' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'title')),
-                'team' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'name')),
+                'team', 'testimonials', 'pricing' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'name')),
+                'steps' => ($b['title'] ?? '') . ' ' . implode(' · ', array_column((array) ($b['items'] ?? []), 'title')),
+                'stats' => ($b['title'] ?? '') . ' ' . implode(' · ', array_map(static fn (array $i): string => $i['value'] . ' ' . $i['label'], (array) ($b['items'] ?? []))),
+                'gallery' => ($b['title'] ?? '') . ' (' . count((array) ($b['items'] ?? [])) . ')',
                 'image' => (string) ($b['alt'] ?? ''),
                 'button' => ($b['text'] ?? '') . ' → ' . ($b['url'] ?? ''),
                 'video' => (string) ($b['url'] ?? ''),
@@ -414,15 +417,20 @@ final class AiTools
         $str = static fn (string $d = ''): array => $d === '' ? ['type' => 'string'] : ['type' => 'string', 'description' => $d];
         $obj = static fn (array $props, string $d = ''): array => ['type' => 'object', 'properties' => $props, 'required' => array_keys($props), 'additionalProperties' => false]
             + ($d !== '' ? ['description' => $d] : []);
-        $types = array_merge(['hero', 'features', 'heading', 'paragraph', 'list', 'callout', 'quote', 'faq', 'button', 'team', 'contact', 'posts', 'video', 'divider'],
-            Shop::enabled() ? ['products'] : [], Media::all() ? ['image'] : []);
+        $types = array_merge(['hero', 'features', 'heading', 'paragraph', 'list', 'callout', 'quote', 'faq', 'button', 'team', 'testimonials', 'pricing', 'steps', 'stats',
+            'contact', 'posts', 'video', 'divider'], Shop::enabled() ? ['products'] : [], Media::all() ? ['image', 'gallery'] : []);
         return $obj([
             'type' => ['type' => 'string', 'enum' => $types],
-            'title' => $str('hero, features, faq, team, posts, products, contact: section title; heading: its text; callout: its title (optional); quote: its author (optional); image: alternative text'),
+            'title' => $str('hero, features, faq, team, testimonials, pricing, gallery, steps, stats, posts, products, contact: section title (optional for the showcase sections); heading: its text; '
+                . 'callout: its title (optional); quote: its author (optional); image: alternative text'),
             'text' => $str('Markdown inline (**bold**, *italic*, [link](/path)). paragraph, callout and quote: the text; hero: the lead sentence; image and video: the caption'),
             'style' => $str('heading: "2" or "3"; list: "ul" or "ol"; callout: tip, info, warning, success or note; button: primary or secondary; else empty'),
-            'items' => ['type' => 'array', 'description' => 'features: title, text, icon (one emoji); faq: title = question, text = answer; list: text; team: title = name, role, text = short bio',
-                'items' => $obj(['title' => $str(), 'text' => $str(), 'icon' => $str(), 'role' => $str()])],
+            'items' => ['type' => 'array', 'description' => 'features: title, text, icon (one emoji); faq: title = question, text = answer; list: text; team: title = name, role, text = short bio; '
+                . 'testimonials (only real ones given by the user, never invented): text = the quote, title = name, role = job or company; '
+                . 'pricing (only prices given by the user): title = offer name, value = price ("49 €"), role = period ("/ month"), text = one sentence, points = what is included, button and url, icon = "★" on the one offer to highlight; '
+                . 'steps: title, text; stats (only true figures): value = the figure ("1 200"), title = its label; gallery: value = media id received from the site, title = alternative text, text = caption',
+                'items' => $obj(['title' => $str(), 'text' => $str(), 'icon' => $str(), 'role' => $str(), 'value' => $str(), 'points' => ['type' => 'array', 'items' => $str()],
+                    'button' => $str(), 'url' => $str()])],
             'button' => $str('hero, button, contact: button label'),
             'url' => $str('hero, button: link, the path of an existing page (e.g. /contact); video: address of a YouTube or Vimeo video given by the user'),
             'button2' => $str('hero: second button label'),
@@ -463,6 +471,16 @@ final class AiTools
                 'faq' => ['type' => 'faq', 'title' => $f('title'), 'items' => $each(fn ($i) => ['q' => $plain($i['title'] ?? ''), 'a' => $md($i['text'] ?? '')])],
                 'button' => ['type' => 'button', 'text' => $f('button') ?: $f('title'), 'url' => $f('url'), 'style' => $f('style'), 'align' => 'center'],
                 'team' => ['type' => 'team', 'title' => $f('title'), 'items' => $each(fn ($i) => ['name' => $plain($i['title'] ?? ''), 'role' => $plain($i['role'] ?? ''), 'bio' => $md($i['text'] ?? '')])],
+                // Blocs de vitrine : chaque élément repasse par Blocks::normalize (texte borné, lien vérifié, média connu seulement).
+                'testimonials' => ['type' => 'testimonials', 'title' => $f('title'),
+                    'items' => $each(fn ($i) => ['text' => $md($i['text'] ?? ''), 'name' => $plain($i['title'] ?? ''), 'role' => $plain($i['role'] ?? '')])],
+                'pricing' => ['type' => 'pricing', 'title' => $f('title'), 'items' => $each(fn ($i) => ['name' => $plain($i['title'] ?? ''), 'price' => $plain($i['value'] ?? ''),
+                    'period' => $plain($i['role'] ?? ''), 'text' => $md($i['text'] ?? ''), 'features' => array_map($plain, array_slice(is_array($i['points'] ?? null) ? $i['points'] : [], 0, 12)),
+                    'button' => $plain($i['button'] ?? ''), 'url' => $plain($i['url'] ?? ''), 'featured' => str_contains($plain($i['icon'] ?? ''), '★')])],
+                'steps' => ['type' => 'steps', 'title' => $f('title'), 'items' => $each(fn ($i) => ['title' => $plain($i['title'] ?? ''), 'text' => $md($i['text'] ?? '')])],
+                'stats' => ['type' => 'stats', 'title' => $f('title'), 'items' => $each(fn ($i) => ['value' => $plain($i['value'] ?? ''), 'label' => $plain($i['title'] ?? '')])],
+                'gallery' => ['type' => 'gallery', 'title' => $f('title'), 'items' => array_values(array_filter($each(fn ($i) => ['media' => $plain($i['value'] ?? ''),
+                    'alt' => $plain($i['title'] ?? ''), 'caption' => $md($i['text'] ?? '')]), static fn (array $g): bool => Media::get($g['media']) !== null))],
                 'contact' => ['type' => 'contact', 'title' => $f('title'), 'button' => $f('button')],
                 'posts' => ['type' => 'posts', 'title' => $f('title')],
                 'products' => Shop::enabled() ? ['type' => 'products', 'title' => $f('title')] : [],
@@ -883,8 +901,8 @@ final class AiTools
                 }
                 unset($qa);
             }
-            if (in_array($b['type'], ['features', 'team'], true)) {
-                $key = $b['type'] === 'team' ? 'bio' : 'text';
+            if (in_array($b['type'], ['features', 'team', 'testimonials', 'pricing', 'steps', 'gallery'], true)) {
+                $key = ['team' => 'bio', 'gallery' => 'caption'][$b['type']] ?? 'text';
                 foreach ($b['items'] as &$it) {
                     if ($swap($it[$key])) {
                         return true;

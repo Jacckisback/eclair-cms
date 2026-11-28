@@ -270,6 +270,7 @@ final class Site
         $path = Content::path($entry);
         $isPost = $item['type'] === 'post';
         $blocks = $item['blocks'];
+        Theme::withBlocks($blocks);
         $author = Users::profile(Users::find($item['author']));
         $category = $isPost ? Categories::get($item['category']) : null;
         $featured = $isPost ? Media::get($item['image']) : null;
@@ -389,6 +390,7 @@ final class Site
         $category = Categories::get($item['category']);
         $images = Shop::images($item);
         $blocks = $item['blocks'];
+        Theme::withBlocks($blocks);
         $html = Affiliate::mark(Blocks::html($blocks, ['lang' => $lang, 'h1' => false, 'eager' => !$images, 'page' => $item['id'], 'edit' => self::$edit]), $blocks, $lang);
         $crumbs = [['name' => (string) Settings::get('name'), 'path' => '/'], ['name' => Shop::title($lang), 'path' => Shop::path()]];
         if ($category) {
