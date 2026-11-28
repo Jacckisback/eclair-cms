@@ -2292,4 +2292,12 @@ return [
     'Activité' => '业务类型',
     'Autre commerce ou service local' => '其他本地商家或服务',
     'Décrit ton commerce par son activité précise dans les données structurées (schema.org). Pris en compte quand le type est « Commerce local ».' => '在结构化数据（schema.org）中用精确的业务类型描述你的商家。当类型为“本地商家”时生效。',
+    'Les administrateurs gèrent tout ; les rédacteurs écrivent et publient des contenus ; les contributeurs préparent des brouillons, qu’une autre personne publie.' => '管理员管理一切；编辑撰写并发布内容；投稿者准备草稿，由其他人发布。',
+    'Contributeur' => '投稿者',
+    'Contributeur : écrit des brouillons et envoie des images, sans rien mettre en ligne ni rien retirer.' => '投稿者：撰写草稿并上传图片，不能发布或下线任何内容。',
+    'Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.' => '你的投稿者角色可以撰写并保存此草稿，将由有权限的人发布。',
+    'Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.' => '此内容已上线或已定时：你的角色只能查看，不能修改。',
+    'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => '你的角色不能发布：请保存草稿，将由有权限的人发布。',
+    'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => '你的角色不能修改或删除媒体库中的图片。',
+    'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => '此内容已上线或已定时：你的角色不能删除它。',
 ];

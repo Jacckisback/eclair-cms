@@ -15,6 +15,11 @@ final class Auth
     private const DEVICE = 'eclair_dev';
     private const EDITOR_CAN = ['content', 'media', 'categories', 'menus', 'messages', 'redirects'];
     /**
+     * Contributeur : ses brouillons et ses images seulement. « publish » (mettre en ligne, modifier ou retirer ce qui l'est,
+     * changer ou supprimer une image) reste aux rédacteurs et aux administrateurs : voir Content::save.
+     */
+    private const CONTRIBUTOR_CAN = ['content', 'media'];
+    /**
      * Compteur « par compte » : l'e-mail est rangé dans un groupe signé par la clé du site (3 chiffres hexadécimaux,
      * 4 096 groupes). Des e-mails inventés ne créent donc jamais plus de 4 096 fichiers, et un compte existant ou non
      * se comporte pareil (aucune énumération possible).
@@ -74,7 +79,21 @@ final class Auth
     /** Ce compte a-t-il ce droit ? Pour un compte qui n'est pas celui de la session (connecteur MCP : jeton, pas de cookie). */
     public static function allows(array $user, string $area): bool
     {
-        return ($user['role'] ?? '') === 'admin' || in_array($area, self::EDITOR_CAN, true);
+        return match ($user['role'] ?? '') {
+            'admin' => true,
+            'contributor' => in_array($area, self::CONTRIBUTOR_CAN, true),
+            default => in_array($area, self::EDITOR_CAN, true) || $area === 'publish',
+        };
+    }
+
+    /** Nom d'un rôle, dans la langue de l'administration. */
+    public static function roleName(string $role): string
+    {
+        return match ($role) {
+            'admin' => t('Administrateur'),
+            'contributor' => t('Contributeur'),
+            default => t('Rédacteur'),
+        };
     }
 
     /**

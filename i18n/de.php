@@ -2292,4 +2292,12 @@ return [
     'Activité' => 'Tätigkeit',
     'Autre commerce ou service local' => 'Anderes lokales Geschäft oder Dienstleistung',
     'Décrit ton commerce par son activité précise dans les données structurées (schema.org). Pris en compte quand le type est « Commerce local ».' => 'Beschreibt dein Geschäft in den strukturierten Daten (schema.org) mit seiner genauen Tätigkeit. Wird berücksichtigt, wenn der Typ „Lokales Geschäft“ ist.',
+    'Les administrateurs gèrent tout ; les rédacteurs écrivent et publient des contenus ; les contributeurs préparent des brouillons, qu’une autre personne publie.' => 'Administratoren verwalten alles; Redakteure schreiben und veröffentlichen Inhalte; Mitwirkende bereiten Entwürfe vor, die jemand anderes veröffentlicht.',
+    'Contributeur' => 'Mitwirkender',
+    'Contributeur : écrit des brouillons et envoie des images, sans rien mettre en ligne ni rien retirer.' => 'Mitwirkender: schreibt Entwürfe und lädt Bilder hoch, ohne etwas online zu stellen oder zu entfernen.',
+    'Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.' => 'Mit deiner Rolle als Mitwirkender kannst du diesen Entwurf schreiben und speichern. Eine berechtigte Person veröffentlicht ihn.',
+    'Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.' => 'Dieser Inhalt ist online oder geplant: Mit deiner Rolle kannst du ihn lesen, aber nicht ändern.',
+    'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Mit deiner Rolle kannst du nicht veröffentlichen: Speichere den Entwurf, eine berechtigte Person veröffentlicht ihn.',
+    'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Mit deiner Rolle kannst du kein Bild der Mediathek ändern oder löschen.',
+    'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'Dieser Inhalt ist online oder geplant: Mit deiner Rolle kannst du ihn nicht löschen.',
 ];

@@ -95,13 +95,15 @@ final class App
 
     public static function onException(\Throwable $e): void
     {
-        $id = Log::error($e);
+        // Action que le rôle du compte ne permet pas : ce n'est pas une erreur technique, elle n'est pas journalisée comme telle.
+        $refused = $e instanceof Refused;
+        $id = $refused ? '' : Log::error($e);
         if (headers_sent()) {
             return;
         }
         // Panne du serveur que la personne peut régler (verrou des données) : son message dit quoi faire, partout.
-        $storage = $e instanceof StorageException;
-        http_response_code($storage ? 503 : 500);
+        $storage = $e instanceof StorageException || $refused;
+        http_response_code($refused ? 403 : ($storage ? 503 : 500));
         header('Cache-Control: no-store');
         if (Req::wantsJson()) {
             header('Content-Type: application/json; charset=utf-8');
@@ -115,6 +117,6 @@ final class App
             . '<body style="font:17px/1.6 system-ui,sans-serif;max-width:42rem;margin:12vh auto;padding:0 1.25rem;color:#1e1b4b">'
             . '<p style="font-size:3rem;margin:0">⚡</p><h1 style="margin:.2em 0">Oups, un court-circuit.</h1>'
             . '<p>' . ($storage ? e($e->getMessage()) : 'Une erreur inattendue est survenue. Réessaie dans un instant.') . '</p>'
-            . '<p style="color:#64748b;font-size:.9rem">Référence : ' . e($id) . '</p>' . $detail . '</body></html>';
+            . ($id !== '' ? '<p style="color:#64748b;font-size:.9rem">Référence : ' . e($id) . '</p>' : '') . ($refused ? '' : $detail) . '</body></html>';
     }
 }

@@ -2292,4 +2292,12 @@ return [
     'Activité' => 'Actividad',
     'Autre commerce ou service local' => 'Otro comercio o servicio local',
     'Décrit ton commerce par son activité précise dans les données structurées (schema.org). Pris en compte quand le type est « Commerce local ».' => 'Describe tu comercio por su actividad concreta en los datos estructurados (schema.org). Se tiene en cuenta cuando el tipo es «Comercio local».',
+    'Les administrateurs gèrent tout ; les rédacteurs écrivent et publient des contenus ; les contributeurs préparent des brouillons, qu’une autre personne publie.' => 'Los administradores lo gestionan todo; los redactores escriben y publican contenidos; los colaboradores preparan borradores, que otra persona publica.',
+    'Contributeur' => 'Colaborador',
+    'Contributeur : écrit des brouillons et envoie des images, sans rien mettre en ligne ni rien retirer.' => 'Colaborador: escribe borradores y sube imágenes, sin publicar ni retirar nada.',
+    'Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.' => 'Tu rol de colaborador te permite escribir y guardar este borrador. Una persona autorizada lo publicará.',
+    'Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.' => 'Este contenido está en línea o programado: tu rol te permite leerlo, no modificarlo.',
+    'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Tu rol no permite publicar: guarda el borrador y una persona autorizada lo publicará.',
+    'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Tu rol no permite modificar ni eliminar una imagen de la biblioteca de medios.',
+    'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'Este contenido está en línea o programado: tu rol no permite eliminarlo.',
 ];

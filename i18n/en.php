@@ -2292,4 +2292,12 @@ return [
     'Activité' => 'Business type',
     'Autre commerce ou service local' => 'Other local business or service',
     'Décrit ton commerce par son activité précise dans les données structurées (schema.org). Pris en compte quand le type est « Commerce local ».' => 'Describes your business by its precise type in the structured data (schema.org). Used when the type is “Local business”.',
+    'Les administrateurs gèrent tout ; les rédacteurs écrivent et publient des contenus ; les contributeurs préparent des brouillons, qu’une autre personne publie.' => 'Administrators manage everything; editors write and publish content; contributors prepare drafts, which someone else publishes.',
+    'Contributeur' => 'Contributor',
+    'Contributeur : écrit des brouillons et envoie des images, sans rien mettre en ligne ni rien retirer.' => 'Contributor: writes drafts and uploads images, without putting anything online or taking anything down.',
+    'Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.' => 'Your contributor role lets you write and save this draft. An authorised person will publish it.',
+    'Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.' => 'This content is online or scheduled: your role lets you read it, not change it.',
+    'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Your role cannot publish: save the draft, an authorised person will publish it.',
+    'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Your role cannot change or delete an image of the media library.',
+    'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'This content is online or scheduled: your role cannot delete it.',
 ];

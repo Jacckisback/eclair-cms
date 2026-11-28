@@ -404,7 +404,7 @@ PROMPT;
         $lines = [
             '# Context',
             'Today: ' . date('l j F Y, H:i') . ' (time zone ' . date_default_timezone_get() . ').',
-            'Person: ' . $user['name'] . ' (' . ($user['role'] === 'admin' ? 'administrator' : 'editor') . '), interface language: ' . (I18n::LANGS[I18n::lang()] ?? 'Français') . '.',
+            'Person: ' . $user['name'] . ' (' . ($user['role'] === 'admin' ? 'administrator' : ($user['role'] === 'contributor' ? 'contributor: can only write drafts, cannot publish or change published content' : 'editor')) . '), interface language: ' . (I18n::LANGS[I18n::lang()] ?? 'Français') . '.',
             'Site: "' . Settings::get('name') . '"' . (Settings::get('tagline') !== '' ? ' — ' . Settings::get('tagline') : '') . ' — ' . Settings::get('url')
                 . '. Content language: ' . (Content::LANGS[$lang] ?? $lang) . ' (' . $lang . ').',
             Settings::get('blog.enabled') ? 'Blog: enabled, articles live under ' . Content::blogPath() . '/.' : 'Blog: disabled (create pages only).',

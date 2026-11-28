@@ -18,7 +18,9 @@ $self = $u['id'] === $v['user']['id'];
     <label class="field"><span class="label"><?= e(t('E-mail')) ?></span><input type="email" name="email" value="<?= e($u['email']) ?>" required></label>
     <label class="field"><span class="label"><?= e(t('Rôle')) ?></span><select name="role"<?= $self ? ' disabled' : '' ?>>
       <option value="editor"<?= $u['role'] === 'editor' ? ' selected' : '' ?>><?= e(t('Rédacteur')) ?></option>
-      <option value="admin"<?= $u['role'] === 'admin' ? ' selected' : '' ?>><?= e(t('Administrateur')) ?></option></select></label>
+      <option value="contributor"<?= $u['role'] === 'contributor' ? ' selected' : '' ?>><?= e(t('Contributeur')) ?></option>
+      <option value="admin"<?= $u['role'] === 'admin' ? ' selected' : '' ?>><?= e(t('Administrateur')) ?></option></select>
+      <span class="hint"><?= e(t('Contributeur : écrit des brouillons et envoie des images, sans rien mettre en ligne ni rien retirer.')) ?></span></label>
     <?= Admin::partial('partials/confirm', []) ?>
     <button class="btn btn-primary" type="submit"><?= e(t('Enregistrer')) ?></button>
   </form>

@@ -59,6 +59,10 @@ final class AdminMedia
 
     public static function update(array $user): never
     {
+        // Une image peut servir à un contenu en ligne : la changer ou la supprimer revient à modifier le site.
+        if (!Auth::can('publish')) {
+            throw new Refused(t('Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.'));
+        }
         $data = Req::json();
         $m = Media::update((string) ($data['id'] ?? ''), ['alt' => (string) ($data['alt'] ?? '')]);
         Http::json($m ? ['ok' => true, 'media' => self::export($m)] : ['ok' => false], $m ? 200 : 404);
@@ -66,6 +70,9 @@ final class AdminMedia
 
     public static function delete(array $user): never
     {
+        if (!Auth::can('publish')) {
+            throw new Refused(t('Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.'));
+        }
         $data = Req::json();
         $id = (string) ($data['id'] ?? '');
         $usage = Media::usage($id);

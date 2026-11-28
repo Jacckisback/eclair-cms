@@ -2292,4 +2292,12 @@ return [
     'Activité' => 'Attività',
     'Autre commerce ou service local' => 'Altra attività o servizio locale',
     'Décrit ton commerce par son activité précise dans les données structurées (schema.org). Pris en compte quand le type est « Commerce local ».' => 'Descrive la tua attività con il suo tipo preciso nei dati strutturati (schema.org). Usato quando il tipo è «Attività locale».',
+    'Les administrateurs gèrent tout ; les rédacteurs écrivent et publient des contenus ; les contributeurs préparent des brouillons, qu’une autre personne publie.' => 'Gli amministratori gestiscono tutto; i redattori scrivono e pubblicano i contenuti; i collaboratori preparano bozze, che un’altra persona pubblica.',
+    'Contributeur' => 'Collaboratore',
+    'Contributeur : écrit des brouillons et envoie des images, sans rien mettre en ligne ni rien retirer.' => 'Collaboratore: scrive bozze e carica immagini, senza mettere online né rimuovere nulla.',
+    'Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.' => 'Il tuo ruolo di collaboratore ti permette di scrivere e salvare questa bozza. Una persona autorizzata la pubblicherà.',
+    'Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.' => 'Questo contenuto è online o programmato: il tuo ruolo ti permette di leggerlo, non di modificarlo.',
+    'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Il tuo ruolo non permette di pubblicare: salva la bozza, una persona autorizzata la pubblicherà.',
+    'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Il tuo ruolo non permette di modificare né eliminare un’immagine della libreria multimediale.',
+    'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'Questo contenuto è online o programmato: il tuo ruolo non permette di eliminarlo.',
 ];

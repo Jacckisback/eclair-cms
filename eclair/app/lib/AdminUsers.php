@@ -39,7 +39,7 @@ final class AdminUsers
             'name' => $name,
             'email' => $email,
             'pass' => Security::hashPassword($password),
-            'role' => Req::input('role') === 'admin' ? 'admin' : 'editor',
+            'role' => in_array(Req::input('role'), Users::ROLES, true) ? Req::input('role') : 'editor',
             'lang' => I18n::lang(),
             'must_change' => true,
         ]);
@@ -109,7 +109,7 @@ final class AdminUsers
                     Admin::back('users/' . $id, t('Adresse e-mail invalide ou déjà utilisée.'), 'bad');
                 }
                 $name = Sanitize::text(Req::input('name'), 80);
-                $role = Req::input('role') === 'admin' ? 'admin' : 'editor';
+                $role = in_array(Req::input('role'), Users::ROLES, true) ? Req::input('role') : 'editor';
                 $taken = false;
                 Users::update($id, function (array $u) use ($id, $name, $email, $role, $isSelf, &$taken): ?array {
                     // Revérifié sous verrou : e-mail toujours libre, et le site garde un administrateur

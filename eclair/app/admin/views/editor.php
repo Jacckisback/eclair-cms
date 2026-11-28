@@ -39,12 +39,17 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
     <?php endif ?>
     <button class="btn btn-sm" type="button" id="btn-preview"><?= Icons::svg('eye') ?><span><?= e(t('Aperçu')) ?></span></button>
     <button class="btn btn-sm" type="button" id="btn-save"><?= e(t('Enregistrer')) ?></button>
-    <button class="btn btn-primary btn-sm" type="button" id="btn-publish"><?= e(t('Publier')) ?></button>
+    <button class="btn btn-primary btn-sm" type="button" id="btn-publish"<?= empty($v['canPublish']) ? ' hidden' : '' ?>><?= e(t('Publier')) ?></button>
     <button class="btn btn-sm side-toggle btn-icon" type="button" id="btn-side" aria-label="<?= e(t('Réglages')) ?>"><?= Icons::svg('panel') ?></button>
   </header>
 
   <div class="canvas">
     <div class="doc">
+      <?php if (empty($v['canPublish'])): ?>
+        <div class="notice" role="status"><span><?= Icons::svg('info') ?></span><p><?= e(($v['item']['status'] ?? 'draft') === 'draft'
+          ? t('Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.')
+          : t('Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.')) ?></p></div>
+      <?php endif ?>
       <?php if ($v['compose']): ?>
       <details class="card compose" open>
         <summary><?= Icons::svg('spark') ?><?= e(t('Créer avec l’IA')) ?></summary>
@@ -144,9 +149,9 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
       <div class="side-section">
         <h3><?= e(t('Publication')) ?></h3>
         <label class="field"><span class="label"><?= e(t('Statut')) ?></span>
-          <select id="f-status"><option value="draft"><?= e(t('Brouillon')) ?></option><option value="published"><?= e(t('Publié')) ?></option></select></label>
+          <select id="f-status"<?= empty($v['canPublish']) ? ' disabled' : '' ?>><option value="draft"><?= e(t('Brouillon')) ?></option><option value="published"><?= e(t('Publié')) ?></option></select></label>
         <label class="field"><span class="label"><?= e(t('Date de publication')) ?></span>
-          <input type="datetime-local" id="f-date">
+          <input type="datetime-local" id="f-date"<?= empty($v['canPublish']) ? ' disabled' : '' ?>>
           <span class="hint"><?= e(t('Laisse vide pour « maintenant ». Une date future programme la publication.')) ?> <?= e(t('Heure du site : {tz}.', ['tz' => date_default_timezone_get()])) ?></span></label>
       </div>
       <div class="side-section">

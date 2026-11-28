@@ -151,7 +151,7 @@ $meter = static fn (int $s): string => '<meter min="0" max="100" low="50" high="
           <li><a href="<?= e(admin_url('content?type=post')) ?>"><span><?= e(t('Articles publiés')) ?></span><b><?= $v['stats']['posts'] ?></b></a></li>
           <li><a href="<?= e(admin_url('content?type=page')) ?>"><span><?= e(t('Pages publiées')) ?></span><b><?= $v['stats']['pages'] ?></b></a></li>
           <li><a href="<?= e(admin_url('content?status=draft')) ?>"><span><?= e(t('Brouillons')) ?></span><b><?= $v['stats']['drafts'] ?></b></a></li>
-          <li><a href="<?= e(admin_url('messages')) ?>"><span><?= e(t('Messages non lus')) ?></span><b><?= $v['stats']['messages'] ?></b></a></li>
+          <?php if (\Eclair\Auth::can('messages')): ?><li><a href="<?= e(admin_url('messages')) ?>"><span><?= e(t('Messages non lus')) ?></span><b><?= $v['stats']['messages'] ?></b></a></li><?php endif ?>
         </ul>
         <div class="gauges">
           <div class="gauge"><span><?= e(t('Score SEO moyen')) ?></span><b><?= $v['stats']['seo'] ?><small>/100</small></b><?= $meter($v['stats']['seo']) ?></div>

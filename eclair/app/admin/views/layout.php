@@ -83,7 +83,7 @@ $initials = mb_strtoupper(mb_substr((string) $user['name'], 0, 1) . mb_substr((s
     <div class="sidebar-foot">
       <a class="me" href="<?= e(admin_url('profile')) ?>"<?= $section === 'profile' ? ' aria-current="page"' : '' ?>>
         <span class="avatar"><?php if ($avatar): ?><img src="<?= e(path_to(Media::thumb($avatar))) ?>" alt=""><?php else: ?><?= e($initials) ?><?php endif ?></span>
-        <span><b><?= e($user['name']) ?></b><small><?= e($user['role'] === 'admin' ? t('Administrateur') : t('Rédacteur')) ?></small></span>
+        <span><b><?= e($user['name']) ?></b><small><?= e(\Eclair\Auth::roleName((string) $user['role'])) ?></small></span>
       </a>
       <form method="post" action="<?= e(admin_url('logout')) ?>" data-logout>
         <?= Security::csrfField() ?>

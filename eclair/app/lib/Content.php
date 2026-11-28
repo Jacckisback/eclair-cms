@@ -794,6 +794,16 @@ final class Content
                     throw new \OverflowException(t('Le site compte déjà {n} contenus, le maximum : supprime ceux qui ne servent plus avant d’en créer d’autres.', ['n' => self::MAX_ITEMS]));
                 }
                 $item = self::build($data, $user, $old, $index);
+                // Contributeur : des brouillons seulement. Décidé ici, sous verrou, pour tous les chemins d'écriture (éditeur,
+                // assistant IA, connecteur MCP, fonctions) : il ne met rien en ligne et ne touche à rien de ce qui l'est.
+                if (($user['role'] ?? '') === 'contributor') {
+                    if ($old !== null && $old['status'] !== 'draft') {
+                        throw new Refused(t('Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.'));
+                    }
+                    if ($item['status'] !== 'draft') {
+                        throw new Refused(t('Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.'));
+                    }
+                }
                 $id = $item['id'];
                 $entry = self::entry($item);
                 $oldEntry = $index[$id] ?? null;
