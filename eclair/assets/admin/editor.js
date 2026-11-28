@@ -72,6 +72,11 @@
     languages: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
     check: '<path d="M20 6 9 17l-5-5"/>',
     alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+    tag: '<path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><path d="M7.5 7.5h.01"/>',
+    images: '<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>',
+    steps: '<path d="M10 6h11"/><path d="M10 12h11"/><path d="M10 18h11"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
   });
   const ico = (name) => {
     const el = svg(ICON[name] || '');
@@ -96,6 +101,11 @@
     hero: ['hero', t('Bannière'), t('Grand titre d’accueil avec boutons'), () => ({ type: 'hero', title: '', text: '', button: '', url: '', button2: '', url2: '', media: '' })],
     features: ['grid', t('Atouts'), t('Grille de services ou d’avantages'), () => ({ type: 'features', title: '', items: [{ icon: '🚀', title: '', text: '' }, { icon: '🤝', title: '', text: '' }, { icon: '✅', title: '', text: '' }] })],
     team: ['users', t('Équipe'), t('Portraits, fonctions et présentations'), () => ({ type: 'team', title: '', items: [{ name: '', role: '', bio: '', media: '', link: '' }] })],
+    testimonials: ['chat', t('Témoignages'), t('Avis de clients, avec leur nom'), () => ({ type: 'testimonials', title: '', items: [0, 1].map(() => ({ text: '', name: '', role: '' })) })],
+    pricing: ['tag', t('Tarifs'), t('Offres, prix et points inclus'), () => ({ type: 'pricing', title: '', items: [0, 1].map(() => ({ name: '', price: '', period: '', text: '', features: [], button: '', url: '', featured: false })) })],
+    steps: ['steps', t('Étapes'), t('Déroulé numéroté, pas à pas'), () => ({ type: 'steps', title: '', items: [0, 1, 2].map(() => ({ title: '', text: '' })) })],
+    stats: ['chart', t('Chiffres clés'), t('Quelques nombres qui comptent'), () => ({ type: 'stats', title: '', items: [0, 1, 2].map(() => ({ value: '', label: '' })) })],
+    gallery: ['images', t('Galerie'), t('Grille d’images de la médiathèque'), () => ({ type: 'gallery', title: '', items: [] })],
     posts: ['news', t('Derniers articles'), t('Liste automatique des articles'), () => ({ type: 'posts', title: '', count: 3, category: '' })],
     products: ['bag', t('Produits'), t('Vitrine automatique de la boutique'), () => ({ type: 'products', title: '', count: 4, category: '' })],
     contact: ['mail', t('Formulaire de contact'), t('Formulaire anti-spam intégré'), () => ({ type: 'contact', title: '', button: '' })],
@@ -160,6 +170,35 @@
     (RENDER[type] || extRender(RENDER_EXT[type]))(el, body, data, extra);
     bindDrag(el);
     return el;
+  };
+
+  // Blocs de vitrine (témoignages, tarifs, galerie, étapes, chiffres clés) : un titre de section, puis des éléments ajoutés
+  // ou retirés un à un, « max » au plus. row(i) renvoie les champs d'un élément, sa lecture et la classe de sa ligne ;
+  // fresh() prépare un nouvel élément (la galerie ouvre la médiathèque), ou ne renvoie rien pour ne rien ajouter.
+  const itemsBlock = (type, max, addLabel, row, fresh = () => ({})) => (el, body, d) => {
+    const title = input(d.title, t('Titre de la section (facultatif)'));
+    const grid = h('div', { class: 'item-grid' });
+    const add = (i) => {
+      const [fields, read, cls = ''] = row(i);
+      const line = h('div', { class: 'item-row ' + cls }, fields, h('span', { class: 'item-del' }, iconBtn('x', t('Supprimer'), () => dropRow(line))));
+      line._read = read;
+      grid.append(line);
+      return line;
+    };
+    const more = h('button', { class: 'btn btn-sm', type: 'button', text: '+ ' + addLabel, onclick: async () => {
+      const i = await fresh();
+      if (!i) return;
+      $('input, [contenteditable]', add(i))?.focus();
+      changed();
+    } });
+    (d.items || []).forEach(add);
+    // Bloc plein : le bouton d'ajout disparaît (et revient après une suppression ou une annulation).
+    const full = () => { more.hidden = grid.children.length >= max; };
+    new MutationObserver(full).observe(grid, { childList: true });
+    full();
+    body.append(title, grid, more);
+    el._read = () => ({ type, title: title.value.trim(), items: $$('.item-row', grid).map((line) => line._read()) });
+    el._focus = () => title.focus();
   };
 
   const RENDER = {
@@ -407,6 +446,52 @@
       el._read = () => ({ type: 'team', title: title.value.trim(), items: $$('.item-row', grid).map((r) => r._read()) });
       el._focus = () => title.focus();
     },
+    testimonials: itemsBlock('testimonials', 12, t('Ajouter un témoignage'), (i) => {
+      const tx = rich(i.text, t('Témoignage…'));
+      const name = input(i.name, t('Prénom et nom'));
+      const role = input(i.role, t('Fonction ou entreprise (facultatif)'));
+      return [[tx, h('div', { class: 'sub-fields' }, name, role)], () => ({ text: cleanHtml(tx), name: name.value.trim(), role: role.value.trim() })];
+    }),
+    pricing: itemsBlock('pricing', 6, t('Ajouter une offre'), (i) => {
+      const name = input(i.name, t('Nom de l’offre'));
+      const price = input(i.price, t('Prix (ex. : 49 €)'));
+      const period = input(i.period, t('Période (ex. : / mois)'));
+      const tx = rich(i.text, t('Description courte'));
+      const points = h('textarea', { rows: '4', placeholder: t('Points inclus, un par ligne'), 'aria-label': t('Points inclus, un par ligne') });
+      points.value = (i.features || []).join('\n');
+      const button = input(i.button, t('Texte du bouton'));
+      const url = input(i.url, t('Lien du bouton'));
+      linkAssist(url);
+      const star = h('input', { type: 'checkbox', checked: !!i.featured });
+      return [[h('div', { class: 'sub-fields' }, name, price, period), tx, points, h('div', { class: 'sub-fields' }, button, url),
+        h('label', { class: 'check' }, star, h('span', { text: t('Mettre cette offre en avant') }))],
+      () => ({ name: name.value.trim(), price: price.value.trim(), period: period.value.trim(), text: cleanHtml(tx),
+        features: points.value.split('\n').map((x) => x.trim()).filter(Boolean), button: button.value.trim(), url: url.value.trim(), featured: star.checked })];
+    }),
+    gallery: itemsBlock('gallery', 24, t('Ajouter une image'), (i) => {
+      const state = { media: i.media || '' };
+      const alt = input(i.alt, t('Texte alternatif (décris l’image)'));
+      const cap = rich(i.caption, t('Légende (facultatif)'));
+      const pic = h('button', { type: 'button', class: 'member-pic', title: t('Changer l’image'), 'aria-label': t('Changer l’image') });
+      const draw = () => {
+        const m = media[state.media];
+        pic.replaceChildren(m ? h('img', { src: m.thumb, alt: '' }) : ico('image'));
+        alt.placeholder = m && m.alt ? m.alt : t('Texte alternatif (décris l’image)');
+      };
+      pic.addEventListener('click', async () => { const x = await pickMedia(); if (x) { media[x.id] = x; state.media = x.id; draw(); changed(); } });
+      draw();
+      return [[h('div', { class: 'member-side' }, pic), h('div', { class: 'member-fields' }, alt, cap)], () => ({ media: state.media, alt: alt.value.trim(), caption: cleanHtml(cap) }), 'member-row'];
+    }, async () => { const x = await pickMedia(); if (x) media[x.id] = x; return x && { media: x.id, alt: '', caption: '' }; }),
+    steps: itemsBlock('steps', 12, t('Ajouter une étape'), (i) => {
+      const title = input(i.title, t('Titre de l’étape'));
+      const tx = rich(i.text, t('Écris ici…'));
+      return [[title, tx], () => ({ title: title.value.trim(), text: cleanHtml(tx) })];
+    }),
+    stats: itemsBlock('stats', 8, t('Ajouter un chiffre'), (i) => {
+      const value = input(i.value, t('Valeur (ex. : 1 200)'), { maxlength: '24' });
+      const label = input(i.label, t('Libellé'), { maxlength: '80' });
+      return [[value, label], () => ({ value: value.value.trim(), label: label.value.trim() })];
+    }),
     posts(el, body, d) {
       const title = input(d.title, t('Titre de la section (facultatif)'));
       const count = h('input', { type: 'number', min: '1', max: '12', value: d.count || 3, 'aria-label': t('Nombre d’articles') });
@@ -1401,7 +1486,8 @@
         toast(t('FAQ ajoutée : relis les réponses.'), 'ok');
       }),
       mini(t('Textes alternatifs'), async (b) => {
-        const missing = [...new Set([...blocks().filter((x) => x.dataset.type === 'image').map((x) => x._read()).filter((d) => d.media && !d.alt).map((d) => d.media), ...photos])]
+        const missing = [...new Set([...blocks().flatMap((x) => (x.dataset.type === 'image' ? [x._read()] : x.dataset.type === 'gallery' ? x._read().items : []))
+          .filter((d) => d.media && !d.alt).map((d) => d.media), ...photos])]
           .filter((id) => !(media[id] || {}).alt);
         if (!missing.length) { toast(t('Toutes les images ont un texte alternatif.'), 'ok'); return; }
         for (const id of missing) {
@@ -1468,7 +1554,7 @@
     return { getBoundingClientRect: () => ({ left: box.left + x, top: box.top + y, right: box.left + x + w, bottom: box.top + y + hh, width: w, height: hh }) };
   };
   // Champs enrichis (gras, italique, liens) ; tous les autres sont du texte brut.
-  const isRichF = (type, path) => /^(text|caption|items\.\d+(\.(a|text|bio))?|rows\.\d+\.\d+)$/.test(path) && !(type === 'button' && path === 'text') && !(path === 'caption' && type !== 'image');
+  const isRichF = (type, path) => /^(text|caption|items\.\d+(\.(a|text|bio|caption))?|rows\.\d+\.\d+)$/.test(path) && !(type === 'button' && path === 'text') && !(path === 'caption' && type !== 'image');
   const get = (o, path) => path.split('.').reduce((a, k) => (a !== null && typeof a === 'object' && Object.hasOwn(a, k) ? a[k] : undefined), o);
   const put = (o, path, v) => {
     const keys = path.split('.');

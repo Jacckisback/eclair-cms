@@ -157,8 +157,9 @@ function shipped(string $root, string $rel): string
         str_ends_with($rel, '.php') => php_strip_whitespace($path),
         $admin && str_ends_with($rel, '.js') => eclair_minify_js((string) file_get_contents($path)),
         $admin && str_ends_with($rel, '.css') => eclair_minify_css((string) file_get_contents($path)),
-        // Morceaux des directions artistiques : chacun allégé, leurs repères gardés (Design::css les découpe).
-        $rel === 'app/theme/directions.css' => implode('', array_map(static fn (string $part): string => str_starts_with($part, '/*@') ? $part : eclair_minify_css($part),
+        // Morceaux des directions artistiques et des blocs de vitrine : chacun allégé, leurs repères gardés (Design::css et
+        // Theme::withBlocks les découpent).
+        $rel === 'app/theme/directions.css' || $rel === 'app/theme/blocks.css' => implode('', array_map(static fn (string $part): string => str_starts_with($part, '/*@') ? $part : eclair_minify_css($part),
             preg_split('~(/\*@(?:[a-z]+(?::[a-z]+)?)?\*/)~', (string) file_get_contents($path), -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY))),
         default => (string) file_get_contents($path),
     };

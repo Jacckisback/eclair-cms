@@ -16,7 +16,13 @@ final class Blocks
     public const TYPES = [
         'paragraph', 'heading', 'list', 'quote', 'image', 'callout', 'faq', 'table',
         'button', 'video', 'code', 'divider', 'hero', 'features', 'team', 'posts', 'products', 'contact',
+        'testimonials', 'pricing', 'gallery', 'steps', 'stats',
     ];
+    /**
+     * Blocs de vitrine (témoignages, tarifs, galerie, étapes, chiffres clés) et leur nombre d'éléments au plus. Leurs styles
+     * (app/theme/blocks.css) ne sont insérés que dans les pages qui contiennent le bloc (Theme::withBlocks).
+     */
+    public const SHOWCASE = ['testimonials' => 12, 'pricing' => 6, 'gallery' => 24, 'steps' => 12, 'stats' => 8];
     public const CALLOUTS = ['info' => 'ℹ️', 'tip' => '💡', 'warning' => '⚠️', 'success' => '✅', 'note' => '📝'];
     private const RESERVED_IDS = ['main', 'top', 'toc', 'menu', 'contenu', 'content', 'search', 'site-nav'];
     /** Rendu du mode Visuel en cours (aperçu d'édition de l'administration). */
@@ -228,9 +234,56 @@ final class Blocks
 
             case 'contact':
                 return ['type' => 'contact', 'title' => $s('title', 150), 'button' => $s('button', 40)];
+
+            case 'testimonials':
+            case 'pricing':
+            case 'gallery':
+            case 'steps':
+            case 'stats':
+                // Des étapes se suivent : il en faut deux au moins. Les autres blocs vivent avec un seul élément.
+                $items = self::items($type, (array) ($b['items'] ?? []));
+                return count($items) < ($type === 'steps' ? 2 : 1) ? null : ['type' => $type, 'title' => $s('title', 200), 'items' => $items];
         }
         // Bloc d'une capacité active : champs déclarés, validés par le noyau. Sinon null (conservé par preserve()).
         return in_array($type, self::TYPES, true) ? null : Extensions::normalizeBlock($b);
+    }
+
+    /**
+     * Éléments d'un bloc de vitrine, nettoyés un par un comme le reste (texte brut borné, texte enrichi en liste blanche,
+     * adresse vérifiée, média réduit à son identifiant) ; un élément incomplet est écarté.
+     */
+    private static function items(string $type, array $raw): array
+    {
+        $out = [];
+        foreach (array_slice($raw, 0, self::SHOWCASE[$type]) as $i) {
+            if (!is_array($i)) {
+                continue;
+            }
+            $s = static fn (string $k, int $max): string => Sanitize::text($i[$k] ?? '', $max);
+            $rich = static fn (string $k): string => Sanitize::inline(is_string($i[$k] ?? null) ? $i[$k] : '');
+            $str = static fn (string $k): string => is_string($i[$k] ?? null) ? $i[$k] : '';
+            $item = match ($type) {
+                'testimonials' => ['text' => $rich('text'), 'name' => $s('name', 120), 'role' => $s('role', 120)],
+                'pricing' => ['name' => $s('name', 80), 'price' => $s('price', 40), 'period' => $s('period', 40), 'text' => $rich('text'),
+                    'features' => array_values(array_filter(array_map(static fn (mixed $f): string => Sanitize::text($f, 200), array_slice((array) ($i['features'] ?? []), 0, 12)),
+                        static fn (string $f): bool => $f !== '')),
+                    'button' => $s('button', 60), 'url' => Sanitize::url($str('url')), 'featured' => !empty($i['featured'])],
+                'gallery' => ['media' => preg_replace('/[^a-z0-9]/', '', $str('media')) ?? '', 'alt' => $s('alt', 250), 'caption' => $rich('caption')],
+                'steps' => ['title' => $s('title', 120), 'text' => $rich('text')],
+                'stats' => ['value' => $s('value', 24), 'label' => $s('label', 80)],
+            };
+            $ok = match ($type) {
+                'testimonials' => $item['text'] !== '' && $item['name'] !== '',
+                'pricing' => $item['name'] !== '' && $item['price'] !== '',
+                'gallery' => $item['media'] !== '',
+                'steps' => $item['title'] !== '' || $item['text'] !== '',
+                'stats' => $item['value'] !== '' && $item['label'] !== '',
+            };
+            if ($ok) {
+                $out[] = $item;
+            }
+        }
+        return $out;
     }
 
     /**
@@ -289,6 +342,7 @@ final class Blocks
                 'posts' => self::postsHtml($b, $anchors[$i] ?? '', $lang),
                 'products' => self::productsHtml($b, $anchors[$i] ?? '', $lang),
                 'contact' => self::contactHtml($b, (string) ($ctx['page'] ?? ''), $lang),
+                'testimonials', 'pricing', 'gallery', 'steps', 'stats' => self::showcase($b, $anchors[$i] ?? ''),
                 // Bloc d'une capacité : rendu par elle si elle est active ; bloc conservé (capacité absente) : rien.
                 default => Extensions::renderBlock($b, ['lang' => $lang, 'page' => (string) ($ctx['page'] ?? '')]),
             };
@@ -525,6 +579,44 @@ final class Blocks
             . '<p class="form-notice">' . $notice . '</p></form></section>' . "\n";
     }
 
+    /**
+     * Blocs de vitrine : une section, son titre facultatif (H2), puis ses éléments. Témoignages en figure/blockquote/figcaption,
+     * offres titrées en H3 avec leur liste de points, images de la médiathèque (<picture> WebP, dimensions, chargement différé),
+     * étapes en liste ordonnée, chiffres en liste. Aucune donnée structurée : des avis publiés par le site lui-même ne sont
+     * pas des avis vérifiables (Review), et des étapes ne font pas toujours un mode d'emploi (HowTo).
+     */
+    private static function showcase(array $b, string $anchor): string
+    {
+        $type = $b['type'];
+        $inner = '';
+        foreach ($b['items'] as $n => $i) {
+            $f = static fn (string $k, bool $rich = false): string => self::ef('items.' . $n . '.' . $k, $rich);
+            $m = $type === 'gallery' ? Media::get($i['media']) : null;
+            $inner .= match ($type) {
+                'testimonials' => '<figure class="feature testimonial"><blockquote><p' . $f('text', true) . '>' . self::rich($i['text']) . '</p></blockquote><figcaption><strong' . $f('name') . '>'
+                    . e($i['name']) . '</strong>' . ($i['role'] !== '' ? '<br><span' . $f('role') . '>' . e($i['role']) . '</span>' : '') . '</figcaption></figure>',
+                'pricing' => '<div class="feature plan' . ($i['featured'] ? ' plan-featured' : '') . '"><h3' . $f('name') . '>' . e($i['name']) . '</h3><p class="plan-price"><strong' . $f('price') . '>'
+                    . e($i['price']) . '</strong>' . ($i['period'] !== '' ? ' <span' . $f('period') . '>' . e($i['period']) . '</span>' : '') . '</p>'
+                    . ($i['text'] !== '' ? '<p' . $f('text', true) . '>' . self::rich($i['text']) . '</p>' : '')
+                    . ($i['features'] ? '<ul>' . implode('', array_map(static fn (string $p, int $k): string => '<li' . $f('features.' . $k) . '>' . e($p) . '</li>', $i['features'], array_keys($i['features']))) . '</ul>' : '')
+                    . ($i['button'] !== '' && $i['url'] !== '' ? '<p class="btns"><a class="btn btn-' . ($i['featured'] ? 'primary' : 'secondary') . '" href="' . e(self::href($i['url'])) . '"' . $f('button') . '>'
+                        . e($i['button']) . '</a></p>' : '') . '</div>',
+                'gallery' => !$m ? '' : '<figure>' . self::tag(Media::picture($m, $i['alt'] !== '' ? $i['alt'] : (string) ($m['alt'] ?? ''), '(min-width: 72rem) 18rem, (min-width: 40rem) 25vw, 50vw'), 'ef', 'items.' . $n . '.media')
+                    . ($i['caption'] !== '' ? '<figcaption' . $f('caption', true) . '>' . self::rich($i['caption']) . '</figcaption>' : '') . '</figure>',
+                'steps' => '<li class="step">' . ($i['title'] !== '' ? '<h3' . $f('title') . '>' . e($i['title']) . '</h3>' : '')
+                    . ($i['text'] !== '' ? '<p' . $f('text', true) . '>' . self::rich($i['text']) . '</p>' : '') . '</li>',
+                'stats' => '<li><strong' . $f('value') . '>' . e($i['value']) . '</strong> <span' . $f('label') . '>' . e($i['label']) . '</span></li>',
+            };
+        }
+        if ($inner === '') {
+            return ''; // galerie dont plus aucune image n'existe
+        }
+        // Liste sans puces : role="list" lui garde son rôle de liste dans les lecteurs d'écran (Safari le retire sinon).
+        $tag = ['steps' => 'ol', 'stats' => 'ul'][$type] ?? 'div';
+        return '<section class="showcase ' . $type . '">' . ($b['title'] !== '' ? '<h2 id="' . e($anchor) . '"' . self::ef('title') . '>' . e($b['title']) . '</h2>' : '')
+            . '<' . $tag . ' class="showcase-items"' . ($tag !== 'div' ? ' role="list"' : '') . '>' . $inner . '</' . $tag . "></section>\n";
+    }
+
     /* ───────────────────────────── Extraction ───────────────────────────── */
 
     /** Identifiants uniques et stables des titres (ancres du sommaire). */
@@ -536,7 +628,7 @@ final class Blocks
             $text = match ($b['type']) {
                 'heading' => $b['anchor'] !== '' ? $b['anchor'] : plain($b['text']),
                 'faq' => $b['title'] !== '' ? $b['title'] : 'faq',
-                'features', 'posts', 'products' => $b['title'] ?? '',
+                'features', 'posts', 'products', 'testimonials', 'pricing', 'gallery', 'steps', 'stats' => $b['title'] ?? '',
                 'team' => $b['title'] !== '' ? $b['title'] : 'team',
                 default => null,
             };
@@ -598,10 +690,21 @@ final class Blocks
                 'features' => $b['title'] . ' ' . implode(' ', array_map(fn ($i) => $i['title'] . ' ' . plain($i['text']), $b['items'])),
                 'team' => $b['title'] . ' ' . implode(' ', array_map(fn ($p) => $p['name'] . ' ' . $p['role'] . ' ' . plain($p['bio']), $b['items'])),
                 'image' => plain($b['caption']),
+                'testimonials', 'pricing', 'gallery', 'steps', 'stats' => $b['title'] . ' ' . implode(' ', array_map([self::class, 'itemText'], $b['items'])),
                 default => '',
             };
         }
         return trim((string) preg_replace('/\s+/u', ' ', implode(' ', $parts)));
+    }
+
+    /** Texte d'un élément de bloc de vitrine : ses champs lisibles, dans l'ordre (ni média, ni adresse, ni libellé de bouton). */
+    private static function itemText(array $i): string
+    {
+        $out = [];
+        foreach (array_diff_key($i, ['media' => 1, 'alt' => 1, 'button' => 1, 'url' => 1, 'featured' => 1]) as $k => $v) {
+            $out[] = is_array($v) ? implode(' ', $v) : (in_array($k, ['text', 'caption'], true) ? plain($v) : $v);
+        }
+        return implode(' ', $out);
     }
 
     /** Premier paragraphe (introduction). */
@@ -626,7 +729,7 @@ final class Blocks
             if (in_array($b['type'], ['image', 'hero'], true) && ($b['media'] ?? '') !== '') {
                 $ids[] = $b['media'];
             }
-            if ($b['type'] === 'team') {
+            if ($b['type'] === 'team' || $b['type'] === 'gallery') {
                 $ids = array_merge($ids, array_filter(array_column($b['items'], 'media')));
             }
         }
@@ -708,6 +811,7 @@ final class Blocks
                         . ($p['bio'] !== '' ? "\n\n" . self::md($p['bio']) : '') . ($p['link'] !== '' ? "\n\n" . self::mdLink($p['link'], $p['link']) : ''), $b['items'])),
                 'posts' => self::mdPosts($b, $lang),
                 'products' => self::mdProducts($b, $lang),
+                'testimonials', 'pricing', 'gallery', 'steps', 'stats' => self::mdShowcase($b),
                 default => '',
             };
         }
@@ -866,6 +970,24 @@ final class Blocks
             $out[] = $line($row);
         }
         return ($b['caption'] !== '' ? '**' . self::mdText($b['caption']) . "**\n\n" : '') . implode("\n", $out);
+    }
+
+    /** Bloc de vitrine en Markdown : citations signées, offres titrées avec leurs points, images, étapes numérotées, chiffres en liste. */
+    private static function mdShowcase(array $b): string
+    {
+        $lines = array_filter(array_map(static fn (array $i, int $n): string => match ($b['type']) {
+            'testimonials' => '> ' . str_replace("\n", "\n> ", self::md($i['text'])) . "\n>\n> — " . self::mdText($i['name'] . ($i['role'] !== '' ? ', ' . $i['role'] : '')),
+            'pricing' => '### ' . self::mdText($i['name'] . ' — ' . trim($i['price'] . ' ' . $i['period'])) . ($i['text'] !== '' ? "\n\n" . self::md($i['text']) : '')
+                . ($i['features'] ? "\n\n" . implode("\n", array_map(static fn (string $p): string => '- ' . self::mdText($p), $i['features'])) : '')
+                . ($i['button'] !== '' && $i['url'] !== '' ? "\n\n" . self::mdLink($i['button'], $i['url']) : ''),
+            'gallery' => self::mdImage($i),
+            'steps' => ($n + 1) . '. ' . ($i['title'] !== '' ? '**' . self::mdText($i['title']) . '**' . ($i['text'] !== '' ? ' — ' : '') : '') . str_replace("\n", "\n   ", self::md($i['text'])),
+            'stats' => '- **' . self::mdText($i['value']) . '** ' . self::mdText($i['label']),
+        }, $b['items'], array_keys($b['items'])), static fn (string $l): bool => $l !== '');
+        if (!$lines) {
+            return '';
+        }
+        return ($b['title'] !== '' ? '## ' . self::mdText($b['title']) . "\n\n" : '') . implode(in_array($b['type'], ['steps', 'stats'], true) ? "\n" : "\n\n", $lines);
     }
 
     private static function mdPosts(array $b, string $lang): string

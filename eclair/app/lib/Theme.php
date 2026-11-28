@@ -148,6 +148,8 @@ final class Theme
     /** Apparence essayée dans l'aperçu des réglages (jamais enregistrée ni mise en cache). */
     private static ?array $preview = null;
     private static bool $shop = false;
+    /** Blocs de vitrine présents dans la page en cours (voir withBlocks). */
+    private static array $blocks = [];
     /** Direction artistique en vigueur (false : pas encore calculée). */
     private static array|false|null $direction = false;
 
@@ -361,6 +363,30 @@ final class Theme
         }
     }
 
+    /**
+     * Styles des blocs de vitrine (témoignages, tarifs, galerie, étapes, chiffres clés) pour cette page : seuls ceux des
+     * blocs qu'elle contient y sont insérés. Une page sans ces blocs garde son CSS à l'octet près.
+     */
+    public static function withBlocks(array $blocks): void
+    {
+        $types = array_values(array_intersect(array_keys(Blocks::SHOWCASE), array_column($blocks, 'type')));
+        if ($types !== self::$blocks) {
+            self::$blocks = $types;
+            self::$css = null;
+        }
+    }
+
+    /** Morceaux de blocks.css utiles à la page : « base », puis un par type de bloc présent (rien sans bloc de vitrine). */
+    private static function blocks(): string
+    {
+        if (!self::$blocks) {
+            return '';
+        }
+        preg_match_all('~/\*@([a-z]+)\*/(.*?)/\*@\*/~s', (string) @file_get_contents(ECLAIR_ROOT . '/app/theme/blocks.css'), $m);
+        $chunks = array_combine($m[1], $m[2]);
+        return "\n" . implode('', array_map(static fn (string $k): string => $chunks[$k] ?? '', array_merge(['base'], self::$blocks)));
+    }
+
     /** Classes du <body> qui portent les variantes de mise en page. */
     public static function bodyClass(): string
     {
@@ -389,7 +415,7 @@ final class Theme
         $a = self::look();
         if ($d = self::direction()) {
             // Direction artistique : thème de base sans son mode sombre automatique (la direction choisit clair ou sombre).
-            $css = (string) preg_replace('~/\*dark\*/.*?/\*/dark\*/~s', '', self::coreCss('theme.css')) . Design::css($d) . self::motion($a) . self::ads() . (self::site() ? Themes::css() : '');
+            $css = (string) preg_replace('~/\*dark\*/.*?/\*/dark\*/~s', '', self::coreCss('theme.css')) . self::blocks() . Design::css($d) . self::motion($a) . self::ads() . (self::site() ? Themes::css() : '');
             $custom = self::custom();
             $css .= $custom !== '' ? "\n" . $custom : '';
             if (!self::$shop && !Shop::enabled()) {
@@ -404,7 +430,9 @@ final class Theme
             . ';--link-dark:' . self::readable($accent, '#121218')
             . ';--font:' . (self::FONTS[$a['font_body'] ?? 'system'][1] ?? self::FONTS['system'][1])
             . ';--font-head:' . (self::FONTS[$a['font_head'] ?? 'system'][1] ?? self::FONTS['system'][1]) . '}';
-        $css = self::coreCss('theme.css');
+        // Blocs de vitrine de la page : juste après le thème de base, pour que le thème choisi, celui du site et le CSS
+        // personnalisé puissent les habiller comme le reste.
+        $css = self::coreCss('theme.css') . self::blocks();
         if ($a['theme'] !== 'eclair') {
             $css .= self::coreCss('themes/' . $a['theme'] . '.css');
         }

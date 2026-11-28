@@ -1,0 +1,63 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (c) 2026 Thierry Gustin */
+/* ⚡ Éclair — blocs de vitrine : témoignages, tarifs, galerie, étapes, chiffres clés. Ajouté au thème de base morceau par
+   morceau : « base » et les morceaux des blocs présents dans la page, rien pour une page sans ces blocs (Theme::withBlocks).
+   Couleurs, rayons et ombres viennent des variables du thème : mode sombre, thèmes et directions artistiques suivent
+   sans cas particulier. Les cartes reprennent « .feature » (atouts), que chaque thème habille déjà. Les touches de couleur
+   prennent --link-c, la couleur d'accent lisible sur le fond en clair comme en sombre (--accent seul peut s'y confondre).
+   Aucune animation. */
+
+/*@base*/
+.content>.showcase{grid-column:wide}
+.showcase{padding:1rem 0 1.5rem;overflow-wrap:anywhere}
+.showcase>h2{text-align:center;margin-top:1.5rem}
+.showcase-items{display:flex;flex-wrap:wrap;justify-content:center;gap:1.1rem;list-style:none;margin:0;padding:0}
+/*@*/
+
+/*@testimonials*/
+.testimonial{display:flex;flex-direction:column;gap:1rem;flex:1 1 19rem;max-width:26rem;margin:0}
+.testimonial blockquote{flex:1;margin:0;padding:0;border:0;font-size:1.02rem;font-style:normal;line-height:inherit;text-align:inherit}
+.testimonial blockquote::before{content:"“";content:"“" / "";display:block;height:2rem;margin:0;font:700 3.4rem/1 Georgia,"Times New Roman",serif;color:var(--link-c)}
+.testimonial blockquote p{color:var(--text);font-size:inherit}
+.testimonial figcaption{margin:0;text-align:inherit;font-size:.92rem;line-height:1.45}
+.testimonial figcaption strong{font-size:1rem;color:var(--text)}
+/*@*/
+
+/*@pricing*/
+.plan{display:flex;flex-direction:column;flex:1 1 15rem;max-width:22rem}
+.plan.plan-featured{margin-top:-3px;border-top:4px solid var(--link-c)}
+.plan h3{margin-top:0}
+.plan .plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .4rem;margin-bottom:.6rem;color:var(--text);font-size:.95rem}
+.plan-price strong{font:var(--hw,750) clamp(1.7rem, 1.45rem + 1vw, 2.2rem)/1.2 var(--font-head);letter-spacing:-.02em}
+.plan-price span{color:var(--muted)}
+.plan ul{margin:1rem 0 0;padding-left:1.35em;font-size:.98rem;list-style:"✓ "}
+.plan li::marker{color:var(--link-c)}
+.plan .btns{margin-top:auto;padding-top:1.3rem}
+.plan .btn{flex:1}
+/*@*/
+
+/*@gallery*/
+.gallery .showcase-items{gap:.75rem}
+.gallery figure{flex:0 0 calc(25% - .57rem);min-width:0;margin:0}
+@media (max-width:48rem){.gallery figure{flex-basis:calc(33.33% - .51rem)}}
+@media (max-width:30rem){.gallery figure{flex-basis:calc(50% - .38rem)}}
+.gallery img{aspect-ratio:1;object-fit:cover;border-radius:var(--radius)}
+.gallery figcaption{margin-top:.4rem}
+/*@*/
+
+/*@steps*/
+.steps .showcase-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 15rem),1fr));gap:1.6rem 2rem;counter-reset:step}
+.step{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-content:start;margin:0;counter-increment:step}
+.step::before{content:counter(step);grid-row:span 2;display:flex;align-items:center;justify-content:center;width:2.6rem;height:2.6rem;border-radius:var(--btn-r,999px);background:var(--link-c);color:var(--bg);font:var(--hw,700) 1.15rem/1 var(--font-head)}
+.step>*{grid-column:2;min-width:0}
+.step h3{margin:.45rem 0 .3rem;font-size:1.15rem}
+.step p{margin:0;color:var(--muted);font-size:.98rem}
+.step p:first-child{margin-top:.45rem}
+/*@*/
+
+/*@stats*/
+.stats .showcase-items{gap:1.6rem 1.5rem;text-align:center}
+.stats li{flex:1 1 max(9rem, 22%);max-width:16rem;margin:0}
+.stats li strong{display:block;font:var(--hw,800) clamp(2rem, 1.5rem + 2.2vw, 3rem)/1.1 var(--font-head);letter-spacing:-.02em;color:var(--link-c)}
+.stats li span{color:var(--muted);font-size:.98rem}
+/*@*/
