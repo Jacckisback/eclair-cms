@@ -6,10 +6,12 @@ defined('ECLAIR') || exit;
 use Eclair\Admin;
 use Eclair\I18n;
 use Eclair\Icons;
+use Eclair\Passkeys;
 use Eclair\Security;
 
 $me = $v['me'];
 $on = !empty($me['totp']['on']);
+$keys = Passkeys::keys($me);
 ?>
 <div class="page-narrow">
   <div class="topbar"><div><h1><?= e(t('Mon profil')) ?></h1><p><?= e(t('Ces informations apparaissent sous tes articles : elles renforcent ta crédibilité (E-E-A-T) auprès de Google et des IA.')) ?></p></div></div>
@@ -49,6 +51,34 @@ $on = !empty($me['totp']['on']);
       <span class="hint"><?= e(t('10 caractères minimum. Astuce : une phrase de 4 mots est solide et facile à retenir.')) ?></span></label>
     <button class="btn" type="submit"><?= e(t('Changer le mot de passe')) ?></button>
   </form>
+
+  <section class="card" id="cles">
+    <div class="card-head"><h2><?= e(t('Clés d’accès')) ?></h2><span class="badge<?= $keys ? ' ok' : '' ?>"><?= count($keys) ?> / <?= Passkeys::MAX ?></span></div>
+    <p><?= e(t('Connecte-toi sans mot de passe ni code : ton appareil te reconnaît (empreinte, visage ou code de l’appareil), ou tu branches une clé de sécurité. Une clé d’accès ne fonctionne que sur l’adresse de ton site : elle résiste à l’hameçonnage. Ton mot de passe reste utilisable.')) ?></p>
+    <?php if ($keys): ?>
+      <ul class="health">
+      <?php foreach ($keys as $k): ?>
+        <li><?= Icons::svg('key') ?><span class="grow"><b><?= e($k['name'] ?? '') ?></b><br><span class="small muted"><?= e(t('Ajoutée le {date}', ['date' => fmt_date((int) ($k['created'] ?? 0), I18n::lang())])) ?>
+          · <?= e(!empty($k['used']) ? t('Dernière utilisation : {when}', ['when' => ago((int) $k['used'])]) : t('Jamais utilisée')) ?></span></span>
+          <form method="post" action="<?= e(admin_url('profile')) ?>"><?= Security::csrfField() ?><input type="hidden" name="action" value="passkey-delete"><input type="hidden" name="key" value="<?= e($k['id']) ?>">
+            <button class="btn btn-sm btn-danger" type="submit" data-confirm="<?= e(t('Supprimer la clé d’accès « {name} » ?', ['name' => (string) ($k['name'] ?? '')])) ?>"><?= e(t('Supprimer')) ?></button></form></li>
+      <?php endforeach ?>
+      </ul>
+    <?php endif ?>
+    <?php if ($v['passkeys'] !== ''): ?>
+      <div class="notice warn"><span><?= Icons::svg('alert') ?></span><p><?= e(Passkeys::unavailable($v['passkeys'])) ?></p></div>
+    <?php elseif (count($keys) >= Passkeys::MAX): ?>
+      <p class="hint"><?= e(t('Tu as déjà {n} clés d’accès : supprimes-en une pour en ajouter une autre.', ['n' => Passkeys::MAX])) ?></p>
+    <?php elseif (empty($me['must_change'])): ?>
+      <form method="post" action="<?= e(admin_url('profile')) ?>" data-passkey="<?= e(admin_url('api/passkey')) ?>" data-unsupported="<?= e(t('Ce navigateur ne gère pas les clés d’accès.')) ?>" data-failed="<?= e(t('La clé d’accès n’a pas pu être utilisée : opération annulée, ou refusée par l’appareil.')) ?>" data-exists="<?= e(t('Cet appareil a déjà une clé d’accès pour ton compte.')) ?>">
+        <?= Security::csrfField() ?>
+        <label class="field"><span class="label"><?= e(t('Nom de la nouvelle clé')) ?></span><input type="text" name="label" maxlength="40" placeholder="<?= e(t('ex. : mon téléphone, la clé USB du bureau')) ?>"></label>
+        <?= Admin::partial('partials/confirm', []) ?>
+        <button class="btn btn-primary" type="submit"><?= Icons::svg('key') ?><?= e(t('Ajouter une clé d’accès')) ?></button>
+      </form>
+      <script src="<?= e(asset('admin/passkey.js')) ?>" defer></script>
+    <?php endif ?>
+  </section>
 
   <section class="card" id="securite">
     <div class="card-head"><h2><?= e(t('Double authentification (2FA)')) ?></h2><?= $on ? '<span class="badge ok">' . e(t('Activée')) . '</span>' : '<span class="badge warn">' . e(t('Désactivée')) . '</span>' ?></div>

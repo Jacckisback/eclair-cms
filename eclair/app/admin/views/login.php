@@ -20,5 +20,9 @@ use Eclair\Settings;
   <label class="field"><span class="label"><?= e(t('Mot de passe')) ?></span>
     <span class="password"><input type="password" name="password" autocomplete="current-password" required><button type="button" data-reveal><?= e(t('Afficher')) ?></button></span></label>
   <button class="btn btn-primary btn-lg btn-block" type="submit"><?= e(t('Se connecter')) ?></button>
+  <?php if (!empty($v['passkey'])): // au moins un compte a une clé d'accès, et elles peuvent servir à cette adresse ?>
+    <button class="btn btn-lg btn-block" type="button" data-passkey="<?= e(admin_url('login/passkey')) ?>" data-unsupported="<?= e(t('Ce navigateur ne gère pas les clés d’accès.')) ?>" data-failed="<?= e(t('La clé d’accès n’a pas pu être utilisée : opération annulée, ou refusée par l’appareil.')) ?>"><?= Icons::svg('key') ?><?= e(t('Se connecter avec une clé d’accès')) ?></button>
+    <script src="<?= e(asset('admin/passkey.js')) ?>" defer></script>
+  <?php endif ?>
   <p class="small muted center"><?= e(t('Mot de passe oublié ? Un administrateur peut le réinitialiser depuis « Utilisateurs ».')) ?></p>
 </form>

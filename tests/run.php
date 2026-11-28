@@ -789,6 +789,7 @@ require __DIR__ . '/sec-A.php';
 require __DIR__ . '/sec-review.php';
 require __DIR__ . '/sec-r2-a.php';
 require __DIR__ . '/sec-r2-b.php';
+require __DIR__ . '/passkeys.php';
 require __DIR__ . '/index-lite.php';
 require __DIR__ . '/share.php';
 require __DIR__ . '/audit.php';

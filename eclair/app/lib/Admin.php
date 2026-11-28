@@ -32,6 +32,9 @@ final class Admin
         if ($route === '/login/2fa') {
             self::loginTotp();
         }
+        if ($route === '/login/passkey') {
+            Passkeys::login();
+        }
         $user = Auth::user();
         if (!$user) {
             if (str_starts_with($route, '/api/') || Req::wantsJson()) {
@@ -104,6 +107,7 @@ final class Admin
             'POST /users/([a-z0-9]+)' => [AdminUsers::class, 'update', 'users'],
             'GET /profile' => [AdminUsers::class, 'profile', ''],
             'POST /profile' => [AdminUsers::class, 'saveProfile', ''],
+            'POST /api/passkey' => [Passkeys::class, 'register', ''],
             'GET /security' => [AdminSecurity::class, 'page', 'security'],
             'POST /security' => [AdminSecurity::class, 'action', 'security'],
             'POST /backup' => [AdminSecurity::class, 'backup', 'security'],
@@ -290,7 +294,22 @@ final class Admin
             'email' => $email,
             'next' => Req::query('next') ?: Req::input('next'),
             'bye' => Req::query('bye') === '1' && !Req::isPost(),
+            'passkey' => self::passkeys(),
         ], t('Connexion'), $error !== '' ? 401 : 200);
+    }
+
+    /**
+     * Bouton « Se connecter avec une clé d'accès » : seulement si un compte en a une et si elles peuvent servir à cette
+     * adresse. Tant que personne n'en a, la page de connexion ne charge rien de plus (ni Users, ni Passkeys, ni script).
+     */
+    private static function passkeys(): bool
+    {
+        foreach ((array) Store::read('users', []) as $u) {
+            if (!empty($u['passkeys']['keys'])) {
+                return Passkeys::available();
+            }
+        }
+        return false;
     }
 
     private static function loginTotp(): never

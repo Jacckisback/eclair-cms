@@ -240,8 +240,10 @@ final class Auth
      * installation) : c'est elle qui date la session (born) et la confirmation du mot de passe (sudo).
      * Refuse si le compte a changé depuis la vérification (mot de passe, déconnexion générale, rôle, suppression,
      * double authentification activée) : une connexion lente ne peut rien annuler.
+     * $password à false : connexion par clé d'accès (Passkeys). Même session, mais aucun mot de passe n'a été saisi :
+     * la confirmation (sudo) n'est pas donnée, les actions sensibles le demanderont.
      */
-    public static function login(array $user): bool
+    public static function login(array $user, bool $password = true): bool
     {
         $now = time();
         $ip = Req::ip();
@@ -268,12 +270,12 @@ final class Auth
         $_SESSION['ver'] = (int) ($saved['ver'] ?? 1);
         $_SESSION['born'] = $now;
         $_SESSION['last'] = $now;
-        $_SESSION['sudo'] = $now;
+        $_SESSION['sudo'] = $password ? $now : 0;
         $_SESSION['ua'] = self::fingerprint();
         unset($_SESSION['csrf']);
         self::$user = $saved;
         self::$checked = true;
-        Log::security('login', ['email' => $saved['email']]);
+        Log::security($password ? 'login' : 'passkey_login', ['email' => $saved['email']]);
         self::trustDevice($saved, $device);
         // Simple indicateur (ni secret, ni adresse de l'administration) pour le bouton « Modifier » du site.
         setcookie('eclair_edit', '1', [
@@ -359,6 +361,8 @@ final class Auth
      * administrateur ou par FTP, compte supprimé) : ses connexions MCP et ses autres sessions sont effacées, pas seulement
      * refusées par la version du compte. Une sauvegarde restaurée remet data/users.php avec l'ancienne version, mais jamais
      * data/ai/ ni data/sessions/ : elle ne peut donc plus les réveiller.
+     * Les clés d'accès (Passkeys) ne sont pas touchées ici : elles restent après un nouveau mot de passe ou une déconnexion
+     * générale, et ne sont effacées que par une réinitialisation (administrateur, FTP) ou avec le compte.
      */
     public static function revokeAccess(string $id): void
     {
@@ -431,8 +435,9 @@ final class Auth
      * Limites de tentatives. Un appareil où le compte s'est déjà connecté (cookie signé) a son propre
      * compteur : un attaquant ne peut pas bloquer le vrai propriétaire en ratant exprès. Ailleurs, la
      * limite porte sur le réseau (IPv4, ou /64 en IPv6) ET sur le compte visé.
+     * Publique pour la connexion par clé d'accès (Passkeys), qui réserve les mêmes compteurs.
      */
-    private static function limits(string $email, ?array $user): array
+    public static function limits(string $email, ?array $user): array
     {
         $device = self::device($user);
         if ($device !== '') {
@@ -518,8 +523,8 @@ final class Auth
      * Secours par FTP : un fichier data/reset.php (ligne de protection, e-mail, nouveau mot de passe)
      * déposé il y a moins de 24 h (et pas daté dans le futur). Il ne s'applique qu'à la connexion faite avec
      * CET e-mail et CE mot de passe : personne d'autre ne peut le déclencher ni savoir qu'il existe. La double
-     * authentification du compte est désactivée et les autres sessions sont fermées. Un mot de passe faible
-     * ou recopié de l'exemple des guides est refusé.
+     * authentification du compte est désactivée, ses clés d'accès sont effacées et les autres sessions sont fermées.
+     * Un mot de passe faible ou recopié de l'exemple des guides est refusé.
      */
     private static function resetFromFile(string $email, string $password): void
     {
@@ -552,7 +557,7 @@ final class Auth
             'ver' => (int) ($u['ver'] ?? 1) + 1,
             'must_change' => false,
             'totp' => ['on' => false, 'secret' => '', 'last' => 0, 'recovery' => []],
-        ] + $u);
+        ] + array_diff_key($u, ['passkeys' => true]));
         if ($saved !== null) {
             self::revokeAccess((string) $user['id']);
         }
