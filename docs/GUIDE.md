@@ -928,7 +928,7 @@ i18n/                    sources lisibles des traductions (compilées par tools/
 tests/run.php            tests unitaires + intégration HTTP (dont les attaques de la revue de sécurité)
 tests/fake-ai.php        faux fournisseurs d'IA (Claude, ChatGPT, images) : l'assistant est testé sans clé ni dépense
 tests/shop.php           thèmes et boutique (fiches, Stripe, PayPal, Revolut, JSON-LD, flux Merchant Center)
-tests/mcp.php            connecteur MCP (OAuth, PKCE, protocole, révocation) et choix de l'IA
+tests/mcp.php            connecteur MCP (OAuth, PKCE, protocole, révocation, droits par connexion, apparence, sections, structure, journal) et choix de l'IA
 tests/design.php         directions artistiques (contrastes, CSS, polices, réglages piégés, IA) et Score Design
 tests/ux.php             ergonomie de la 1.11 (annuler/rétablir, fenêtres de confirmation, barre du mode Visuel, micro-animations)
 tests/ai-visits.php      robots IA de la 1.12 (reconnaissance, journal noté par index.php sans IP, plafond, page et carte)
@@ -939,6 +939,13 @@ tests/discover.php       Google Discover de la 1.14 (prêt pour Discover ; publi
 tests/usage.php          usages de la 1.14 (types de site, tableau de bord adapté, réglage)
 tests/update.php         mise à jour en un clic (faux canal signé : signature, archive piégée, syntaxe, retour automatique et manuel)
 tests/drive.php          sauvegardes Google Drive (tests/fake-google.php : faux OAuth et faux Drive, envoi par morceaux, reprise)
+tests/webhooks.php       événements des fonctions et webhooks de la 2.6 (tests/fake-hook.php : envoi signé, adresses internes refusées, contenus programmés)
+tests/roles.php          rôle contributeur de la 2.6 (brouillons seulement, par l'éditeur, l'API et les médias)
+tests/share.php          lien d'aperçu partageable de la 2.6 (jeton haché, 404 du site, limites, en-têtes, révocation)
+tests/blocks.php         blocs de vitrine de la 2.6 (nettoyage, rendu, CSS inséré seulement dans les pages qui les utilisent)
+tests/audit.php          audit des liens internes de la 2.6 (liens cassés, orphelines, expressions en double, cache, plafonds)
+tests/visits.php         fonction Visites de la 2.6 (arrivées notées par index.php sans IP ni cookie, sources, plafond)
+tests/local.php          activité du commerce local dans les données structurées
 tests/sec-*.php          tests de non-régression de la sécurité de la 1.10.3
 tests/fixtures/          sites de référence et empreinte de leur rendu public (une version ne change pas un octet du site)
 tools/router.php         routeur pour le serveur PHP intégré (développement)
