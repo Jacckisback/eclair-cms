@@ -173,6 +173,30 @@ $meter = static fn (int $s): string => '<meter min="0" max="100" low="50" high="
         <?php endif ?>
       </section>
 
+      <?php
+      // Liens internes : le dernier audit gardé (jamais recalculé ici). Une carte seulement s'il y a quelque chose à corriger,
+      // ou pour proposer une première analyse.
+      $audit = $v['audit'];
+      $auditRows = $audit ? array_filter(['broken' => [t('Liens cassés'), (int) $audit['counts']['broken_links']], 'orphans' => [t('Pages orphelines'), (int) $audit['counts']['orphans']],
+          'cannibalization' => [t('Expressions-clés en double'), (int) $audit['counts']['cannibalized']]], fn (array $r): bool => $r[1] > 0) : [];
+      ?>
+      <?php if (!$audit || $auditRows): ?>
+      <section class="card" aria-labelledby="audit-title" data-audit-card>
+        <div class="card-head"><h2 id="audit-title"><?= e(t('Liens internes')) ?></h2>
+          <a class="btn btn-sm" href="<?= e(admin_url('audit')) ?>"><?= e($audit ? t('Détail') : t('Analyser')) ?></a></div>
+        <?php if (!$audit): ?>
+          <p class="muted small"><?= e(t('Pages orphelines, liens cassés, expressions-clés en double : vérifie tout ton site en un clic.')) ?></p>
+        <?php else: ?>
+          <ul class="kv">
+            <?php foreach ($auditRows as $anchor => [$label, $n]): ?>
+              <li><a href="<?= e(admin_url('audit#' . $anchor)) ?>"><span><?= e($label) ?></span><b><?= $n ?></b></a></li>
+            <?php endforeach ?>
+          </ul>
+          <p class="small muted"><?= e(t('Dernière analyse : {when}.', ['when' => ago((int) $audit['generated'])])) ?><?= $audit['stale'] ? ' ' . e(t('Ton site a changé depuis : elle sera refaite quand tu ouvriras le détail.')) : '' ?></p>
+        <?php endif ?>
+      </section>
+      <?php endif ?>
+
       <?php if ($v['ai']): ?>
       <section class="card" aria-labelledby="ai-visits-title">
         <div class="card-head"><h2 id="ai-visits-title"><?= e(t('Robots IA')) ?> <small class="muted"><?= e(t('{n} jours', ['n' => 30])) ?></small></h2>

@@ -785,6 +785,7 @@ require __DIR__ . '/sec-review.php';
 require __DIR__ . '/sec-r2-a.php';
 require __DIR__ . '/sec-r2-b.php';
 require __DIR__ . '/index-lite.php';
+require __DIR__ . '/audit.php';
 
 exec('rm -rf ' . escapeshellarg(ECLAIR_DATA));
 echo "\n" . ($failed ? '❌ ' . count($failed) . ' échec(s), ' : '✅ ') . $passed . " vérifications réussies\n";
