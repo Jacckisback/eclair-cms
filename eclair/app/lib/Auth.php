@@ -70,6 +70,13 @@ final class Auth
         return self::$user = $user;
     }
 
+    /** Requête traitée sans compte, quoi qu'envoie le navigateur : la session n'est ni lue, ni ouverte (aperçu partagé, voir Share). */
+    public static function anonymous(): void
+    {
+        self::$checked = true;
+        self::$user = null;
+    }
+
     public static function can(string $area): bool
     {
         $user = self::user();

@@ -2300,4 +2300,9 @@ return [
     'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => '你的角色不能发布：请保存草稿，将由有权限的人发布。',
     'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => '你的角色不能修改或删除媒体库中的图片。',
     'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => '此内容已上线或已定时：你的角色不能删除它。',
+    'Partager l’aperçu' => '分享预览',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => '私密链接，7 天内有效：无需账号即可查看此内容已保存的版本。新链接会取代旧链接。',
+    'Révoquer' => '撤销',
+    'Lien actif jusqu’au {date}.' => '链接有效期至 {date}。',
+    'Ton rôle ne permet pas de partager l’aperçu d’un contenu : demande à une personne habilitée.' => '你的角色不能分享内容预览：请联系有权限的人。',
 ];

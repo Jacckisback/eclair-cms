@@ -1048,6 +1048,10 @@ final class Content
                 if (Settings::get('home') === $id) {
                     Settings::save(['home' => '']);
                 }
+                // Lien d'aperçu partagé de ce contenu : révoqué avec lui (le fichier n'existe que si un lien a été créé).
+                if (Store::exists('shares')) {
+                    Share::revoke($id);
+                }
             });
         } finally {
             if ($written) {

@@ -29,8 +29,9 @@ define('ECLAIR_ROOT', __DIR__);
         && preg_match($rt['ai_re'], (string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), $bot)) {
         $log = $rt['ai'] . '/' . gmdate('Y-m') . '.php';
         $size = @filesize($log);
-        if ($size === false || $size < 4194304) {
-            $uri = substr((string) preg_replace('~[\x00-\x20\x7f]+~', '', explode('?', (string) ($_SERVER['REQUEST_URI'] ?? '/'), 2)[0]), 0, 300);
+        $uri = substr((string) preg_replace('~[\x00-\x20\x7f]+~', '', explode('?', (string) ($_SERVER['REQUEST_URI'] ?? '/'), 2)[0]), 0, 300);
+        // Adresses techniques (/_eclair/…) : jamais notées. Celle d'un aperçu partagé porte un jeton, qui ne doit être écrit nulle part.
+        if (($size === false || $size < 4194304) && stripos(rawurldecode($uri), '_eclair') === false) {
             @file_put_contents($log, ($size === false ? "<?php exit; ?>\n" : '') . time() . "\t" . $bot[0] . "\t" . $uri . "\n", FILE_APPEND | LOCK_EX);
         }
     }

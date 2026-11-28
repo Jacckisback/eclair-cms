@@ -2300,4 +2300,9 @@ return [
     'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Mit deiner Rolle kannst du nicht veröffentlichen: Speichere den Entwurf, eine berechtigte Person veröffentlicht ihn.',
     'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Mit deiner Rolle kannst du kein Bild der Mediathek ändern oder löschen.',
     'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'Dieser Inhalt ist online oder geplant: Mit deiner Rolle kannst du ihn nicht löschen.',
+    'Partager l’aperçu' => 'Vorschau teilen',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => 'Geheimer Link, 7 Tage gültig: Er zeigt die gespeicherte Version dieses Inhalts, ohne Konto. Ein neuer Link ersetzt den vorherigen.',
+    'Révoquer' => 'Widerrufen',
+    'Lien actif jusqu’au {date}.' => 'Link aktiv bis {date}.',
+    'Ton rôle ne permet pas de partager l’aperçu d’un contenu : demande à une personne habilitée.' => 'Mit deiner Rolle kannst du die Vorschau eines Inhalts nicht teilen: Bitte eine berechtigte Person darum.',
 ];

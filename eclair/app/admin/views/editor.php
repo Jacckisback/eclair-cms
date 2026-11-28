@@ -191,6 +191,16 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
         <label class="field"><span class="label"><?= e(t('Sommaire')) ?></span>
           <select id="f-toc"><option value="auto"><?= e(t('Automatique (articles de 3 intertitres et plus)')) ?></option><option value="on"><?= e(t('Toujours')) ?></option><option value="off"><?= e(t('Jamais')) ?></option></select></label>
       </div>
+      <div class="side-section" id="share" hidden>
+        <h3><?= e(t('Aperçu')) ?></h3>
+        <p class="hint"><?= e(t('Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.')) ?></p>
+        <p class="input-group" hidden><input type="text" id="share-url" readonly aria-label="<?= e(t('Adresse (URL)')) ?>"><button class="btn" type="button" id="share-copy" data-copy><?= e(t('Copier')) ?></button></p>
+        <p class="small" id="share-until" role="status"></p>
+        <div class="row">
+          <button class="btn btn-sm" type="button" id="share-new"><?= Icons::svg('link') ?><?= e(t('Partager l’aperçu')) ?></button>
+          <button class="btn btn-sm btn-danger" type="button" id="share-off" hidden><?= e(t('Révoquer')) ?></button>
+        </div>
+      </div>
       <div class="side-section side-actions">
         <button class="btn btn-sm" type="button" id="btn-revisions"><?= Icons::svg('clock') ?><?= e(t('Historique des versions')) ?></button>
         <button class="btn btn-sm" type="button" id="btn-duplicate"><?= Icons::svg('copy') ?><?= e(t('Dupliquer')) ?></button>

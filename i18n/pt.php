@@ -2300,4 +2300,9 @@ return [
     'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Seu papel não permite publicar: salve o rascunho e uma pessoa autorizada irá publicá-lo.',
     'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Seu papel não permite alterar nem excluir uma imagem da biblioteca de mídia.',
     'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'Este conteúdo está no ar ou agendado: seu papel não permite excluí-lo.',
+    'Partager l’aperçu' => 'Partilhar a pré-visualização',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => 'Link secreto válido durante 7 dias: mostra a versão guardada deste conteúdo, sem conta. Um novo link substitui o anterior.',
+    'Révoquer' => 'Revogar',
+    'Lien actif jusqu’au {date}.' => 'Link ativo até {date}.',
+    'Ton rôle ne permet pas de partager l’aperçu d’un contenu : demande à une personne habilitée.' => 'Seu papel não permite compartilhar a prévia de um conteúdo: peça a uma pessoa autorizada.',
 ];

@@ -15,6 +15,9 @@ final class Site
     /** Mode Visuel de l'éditeur : aperçu d'un contenu modifiable sur place, servi seulement par la route d'aperçu de l'administration. */
     private static bool $edit = false;
 
+    /** Aperçu partagé par un lien à jeton : jamais en cache, page et en-têtes refermés par Share::seal(). */
+    private static bool $shared = false;
+
     /**
      * Aperçu de l'apparence : la page demandée du site, rendue avec l'apparence essayée (Theme::preview),
      * jamais mise en cache, avec un petit script qui garde la navigation dans l'aperçu.
@@ -24,6 +27,14 @@ final class Site
         self::$preview = true;
         self::route($path);
     }
+
+    /** Aperçu d'un contenu non publié, pour la personne qui présente un lien de partage valide (Share::handle, seul appelant). */
+    public static function shared(array $entry, array $item): never
+    {
+        self::$shared = true;
+        self::single($entry, true, $item);
+    }
+
     public static function handle(string $path): never
     {
         if (!in_array(Req::method(), ['GET', 'HEAD'], true)) {
@@ -740,11 +751,18 @@ final class Site
             $html = str_replace(['</head>', '</body>'], ['<link rel="stylesheet" href="' . e(asset('admin/visual.css')) . '"></head>',
                 '<script src="' . e(asset('admin/visual.js')) . '" defer></script></body>'], $html);
         }
+        if (self::$shared) {
+            $cachePath = null;
+        }
         $headers = array_merge(
             ['Content-Type: text/html; charset=utf-8', 'Cache-Control: ' . ($cachePath !== null ? 'public, max-age=0, must-revalidate' : 'no-store')],
             Security::headers('site', Theme::hash(Theme::css()), $nonce, ($rules = Theme::speculationRules()) !== '' ? Theme::hash($rules) : ''),
             self::$edit ? ['X-Robots-Tag: noindex, nofollow'] : []
         );
+        if (self::$shared) {
+            // Aperçu partagé : bandeau, robots écartés, aucune adresse d'origine transmise (le jeton reste dans l'adresse).
+            [$html, $headers] = Share::seal($html, $headers);
+        }
         if ($status === 200 && $cachePath !== null) {
             Cache::put($cachePath, $html, $headers);
         }

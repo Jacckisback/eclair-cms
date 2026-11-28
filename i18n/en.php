@@ -2300,4 +2300,9 @@ return [
     'Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.' => 'Your role cannot publish: save the draft, an authorised person will publish it.',
     'Ton rôle ne permet pas de modifier ni de supprimer une image de la médiathèque.' => 'Your role cannot change or delete an image of the media library.',
     'Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.' => 'This content is online or scheduled: your role cannot delete it.',
+    'Partager l’aperçu' => 'Share preview',
+    'Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.' => 'Secret link valid for 7 days: it shows the saved version of this content, no account needed. A new link replaces the previous one.',
+    'Révoquer' => 'Revoke',
+    'Lien actif jusqu’au {date}.' => 'Link active until {date}.',
+    'Ton rôle ne permet pas de partager l’aperçu d’un contenu : demande à une personne habilitée.' => 'Your role cannot share the preview of a content: ask an authorised person.',
 ];

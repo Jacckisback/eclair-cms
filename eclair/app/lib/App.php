@@ -52,6 +52,10 @@ final class App
         if (preg_match('~^/_eclair/edit/([a-z0-9]{1,40})$~', $path, $m) && Auth::can('content')) {
             Http::redirect(admin_url('edit/' . $m[1]));
         }
+        // Aperçu partagé d'un contenu non publié (lien créé dans l'éditeur) : sans lien valide, l'adresse n'existe pas (404 du site).
+        if (preg_match('~^/_eclair/preview/([a-f0-9]{64})$~D', $path, $m)) {
+            Share::handle($m[1]);
+        }
         // Tâche planifiée des sauvegardes Google Drive (adresse secrète).
         // Adresse historique (1.x), toujours valable : servie par la fonction « drive » si le site l'a ajoutée.
         if (preg_match('~^/_eclair/backup/([a-f0-9]{32})$~', $path, $m)) {

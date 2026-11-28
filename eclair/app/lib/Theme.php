@@ -100,6 +100,9 @@ final class Theme
         'full_content' => ['Tout le contenu en Markdown', 'Todo el contenido en Markdown', 'Full content in Markdown', 'Gesamter Inhalt in Markdown', 'Tutto il contenuto in Markdown', 'Todo o conteúdo em Markdown'],
         'read_in' => ['Lire en', 'Leer en', 'Read in', 'Lesen auf', 'Leggi in', 'Ler em'],
         'edit' => ['Modifier', 'Editar', 'Edit', 'Bearbeiten', 'Modifica', 'Editar'],
+        // Bandeau de l'aperçu partagé (Share), dans la langue du contenu montré.
+        'preview_note' => ['Aperçu : ce contenu n’est pas publié', 'Vista previa: este contenido no está publicado', 'Preview: this content is not published',
+            'Vorschau: Dieser Inhalt ist nicht veröffentlicht', 'Anteprima: questo contenuto non è pubblicato', 'Pré-visualização: este conteúdo não está publicado'],
         'social' => ['Réseaux sociaux', 'Redes sociales', 'Social media', 'Soziale Medien', 'Social', 'Redes sociais'],
         'shop' => ['Boutique', 'Tienda', 'Shop', 'Shop', 'Negozio', 'Loja'],
         'products' => ['Produits', 'Productos', 'Products', 'Produkte', 'Prodotti', 'Produtos'],
@@ -148,6 +151,8 @@ final class Theme
     /** Apparence essayée dans l'aperçu des réglages (jamais enregistrée ni mise en cache). */
     private static ?array $preview = null;
     private static bool $shop = false;
+    /** Aperçu partagé (Share) : bandeau stylé sur cette seule page, et aucun chargement anticipé depuis une adresse à jeton. */
+    private static bool $shared = false;
     /** Direction artistique en vigueur (false : pas encore calculée). */
     private static array|false|null $direction = false;
 
@@ -319,7 +324,7 @@ final class Theme
      */
     public static function speculationRules(): string
     {
-        if (defined('ECLAIR_NO_SPECULATION') && ECLAIR_NO_SPECULATION) {
+        if (self::$shared || (defined('ECLAIR_NO_SPECULATION') && ECLAIR_NO_SPECULATION)) {
             return '';
         }
         $b = rtrim(Req::base(), '/');
@@ -361,6 +366,13 @@ final class Theme
         }
     }
 
+    /** Page d'aperçu partagé : style de son bandeau, et pas de règles de chargement anticipé (voir speculationRules). */
+    public static function shared(): void
+    {
+        self::$shared = true;
+        self::$css = null;
+    }
+
     /** Classes du <body> qui portent les variantes de mise en page. */
     public static function bodyClass(): string
     {
@@ -372,6 +384,12 @@ final class Theme
     private static function ads(): string
     {
         return Ads::active() ? "\n" . self::coreCss('ads.css') : '';
+    }
+
+    /** Bandeau de l'aperçu partagé, avant le CSS personnalisé ; sur les autres pages, rien n'est ajouté (page à l'octet près). */
+    private static function note(): string
+    {
+        return self::$shared ? "\n.preview-note{margin:0;padding:.4rem 1rem;background:var(--bg-soft);border-bottom:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}" : '';
     }
 
     /** Micro-animations (Réglages › Apparence), avant le CSS personnalisé ; coupées, rien n'est ajouté (page à l'octet près). */
@@ -389,7 +407,7 @@ final class Theme
         $a = self::look();
         if ($d = self::direction()) {
             // Direction artistique : thème de base sans son mode sombre automatique (la direction choisit clair ou sombre).
-            $css = (string) preg_replace('~/\*dark\*/.*?/\*/dark\*/~s', '', self::coreCss('theme.css')) . Design::css($d) . self::motion($a) . self::ads() . (self::site() ? Themes::css() : '');
+            $css = (string) preg_replace('~/\*dark\*/.*?/\*/dark\*/~s', '', self::coreCss('theme.css')) . Design::css($d) . self::motion($a) . self::ads() . self::note() . (self::site() ? Themes::css() : '');
             $custom = self::custom();
             $css .= $custom !== '' ? "\n" . $custom : '';
             if (!self::$shop && !Shop::enabled()) {
@@ -409,7 +427,7 @@ final class Theme
             $css .= self::coreCss('themes/' . $a['theme'] . '.css');
         }
         // Thème du site (site/themes/<id>/) : après le thème de base, avant le CSS personnalisé, qui garde le dernier mot.
-        $css .= self::motion($a) . self::ads() . (self::site() ? Themes::css() : '');
+        $css .= self::motion($a) . self::ads() . self::note() . (self::site() ? Themes::css() : '');
         // CSS personnalisé du site, après le thème : il l'emporte et suit les mêmes repères (mode sombre, boutique).
         $custom = self::custom();
         if ($custom !== '') {

@@ -111,6 +111,9 @@ try {
     $copyId = (string) ($dup['json']['id'] ?? '');
     $stored = $copyId !== '' ? json_decode(substr((string) file_get_contents($copy . '/data/content/' . $copyId . '.php'), strlen(Store::GUARD)), true) : [];
     check('dupliquer un contenu en ligne : une copie en brouillon', $dup['status'] === 200 && ($stored['status'] ?? '') === 'draft');
+    $shareNo = $api($l, $csrf, 'api/share', ['id' => $copyId]);
+    check('lien d’aperçu partageable : pas avec le rôle de contributeur', $shareNo['status'] === 403 && !is_file($copy . '/data/shares.php')
+        && !str_contains((string) $l->req('GET', '/gestion/edit/' . $copyId)['body'], '"canShare":true'));
     // Médias : envoyer oui ; changer ou supprimer (une image peut servir en ligne) non.
     $mediaFile = $copy . '/data/media.php';
     $library = is_file($mediaFile) ? (array) json_decode(substr((string) file_get_contents($mediaFile), strlen(Store::GUARD)), true) : [];
