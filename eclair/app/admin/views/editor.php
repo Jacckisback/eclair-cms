@@ -164,7 +164,7 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
       <div class="side-section">
         <h3><?= e(t('Classement')) ?></h3>
         <label class="field"><span class="label"><?= e(t('Catégorie')) ?></span><select id="f-category"></select>
-          <span class="hint"><a href="<?= e(admin_url('categories')) ?>"><?= e(t('Gérer les catégories')) ?></a></span></label>
+          <span class="hint"><?php if (\Eclair\Auth::can('categories')): ?><a href="<?= e(admin_url('categories')) ?>"><?= e(t('Gérer les catégories')) ?></a><?php endif ?></span></label>
         <?php if ($isPost): ?>
         <div class="field"><span class="label"><?= e(t('Image à la une')) ?></span>
           <div class="picker-preview" id="f-image-preview"></div>

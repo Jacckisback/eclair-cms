@@ -2328,4 +2328,5 @@ return [
     'Titre de l’étape' => 'Step title',
     'Ajouter un chiffre' => 'Add a figure',
     'Valeur (ex. : 1 200)' => 'Value (e.g. 1,200)',
+    'Les envois partent vers {host}.' => 'Deliveries go to {host}.',
 ];

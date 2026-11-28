@@ -2328,4 +2328,5 @@ return [
     'Titre de l’étape' => 'Título del paso',
     'Ajouter un chiffre' => 'Añadir una cifra',
     'Valeur (ex. : 1 200)' => 'Valor (ej.: 1200)',
+    'Les envois partent vers {host}.' => 'Los envíos salen hacia {host}.',
 ];

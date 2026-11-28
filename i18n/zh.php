@@ -2328,4 +2328,5 @@ return [
     'Titre de l’étape' => '步骤标题',
     'Ajouter un chiffre' => '添加数字',
     'Valeur (ex. : 1 200)' => '数值（例如：1,200）',
+    'Les envois partent vers {host}.' => '请求将发送到 {host}。',
 ];

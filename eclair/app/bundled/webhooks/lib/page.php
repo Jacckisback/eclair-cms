@@ -16,6 +16,8 @@ $events = ['content.published' => t('Contenu publié'), 'content.updated' => t('
 
   <?php if ($v['usable'] !== ''): ?>
     <div class="notice <?= $v['url'] === '' ? '' : 'bad' ?>"><span><?= Icons::svg($v['url'] === '' ? 'info' : 'alert') ?></span><p><?= e($v['usable']) ?></p></div>
+  <?php else: // l'adresse complète vaut un secret chez Make ou Zapier : seul son hôte est rappelé ici ?>
+    <div class="notice"><span><?= Icons::svg('check') ?></span><p><?= e(t('Les envois partent vers {host}.', ['host' => (string) parse_url($v['url'], PHP_URL_HOST)])) ?></p></div>
   <?php endif ?>
 
   <section class="card">

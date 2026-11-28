@@ -2328,4 +2328,5 @@ return [
     'Titre de l’étape' => 'Titolo del passaggio',
     'Ajouter un chiffre' => 'Aggiungi un numero',
     'Valeur (ex. : 1 200)' => 'Valore (es.: 1.200)',
+    'Les envois partent vers {host}.' => 'Gli invii partono verso {host}.',
 ];
