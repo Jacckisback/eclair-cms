@@ -214,6 +214,7 @@ final class AdminSettings
                         'google' => self::verification(Req::input('google')),
                         'bing' => self::verification(Req::input('bing')),
                         'entity' => in_array(Req::input('entity'), ['Organization', 'Person', 'LocalBusiness'], true) ? Req::input('entity') : 'Organization',
+                        'business' => in_array(Req::input('business'), Seo::BUSINESSES, true) ? Req::input('business') : '',
                         'entity_name' => $text('entity_name', 120),
                         'email' => Sanitize::email(Req::input('email')),
                         'phone' => $text('phone', 40),

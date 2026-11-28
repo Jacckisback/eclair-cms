@@ -273,6 +273,17 @@ $media = static fn (string $name, string $value, string $label, string $hint = '
       <label class="field"><span class="label"><?= e(t('Téléphone')) ?></span><input type="tel" name="phone" value="<?= e($s['seo']['phone']) ?>"></label>
     </div>
     <details<?= $s['seo']['entity'] === 'LocalBusiness' ? ' open' : '' ?>><summary class="small"><?= e(t('Adresse et horaires (commerce local)')) ?></summary>
+      <?php $businesses = ['Restaurant' => t('Restaurant'), 'Bakery' => t('Boulangerie, pâtisserie'), 'CafeOrCoffeeShop' => t('Café, salon de thé'), 'BarOrPub' => t('Bar'),
+          'LodgingBusiness' => t('Hébergement (hôtel, gîte, chambre d’hôtes)'), 'Store' => t('Boutique, magasin'), 'Florist' => t('Fleuriste'), 'HairSalon' => t('Salon de coiffure'),
+          'BeautySalon' => t('Institut de beauté'), 'HealthClub' => t('Salle de sport, studio'), 'Dentist' => t('Dentiste'), 'Physician' => t('Médecin'),
+          'MedicalBusiness' => t('Santé (kinésithérapeute, ostéopathe…)'), 'VeterinaryCare' => t('Vétérinaire'), 'Plumber' => t('Plombier'), 'Electrician' => t('Électricien'),
+          'GeneralContractor' => t('Bâtiment, rénovation'), 'HousePainter' => t('Peintre en bâtiment'), 'AutoRepair' => t('Garage automobile'), 'LegalService' => t('Avocat, notaire'),
+          'AccountingService' => t('Expert-comptable'), 'RealEstateAgent' => t('Agence immobilière'), 'TravelAgency' => t('Agence de voyages'), 'ProfessionalService' => t('Conseil, services aux entreprises')]; ?>
+      <label class="field"><span class="label"><?= e(t('Activité')) ?></span><select name="business">
+        <option value=""><?= e(t('Autre commerce ou service local')) ?></option>
+        <?php foreach (array_intersect_key($businesses, array_flip(Seo::BUSINESSES)) as $k => $l): ?>
+          <option value="<?= e($k) ?>"<?= ($s['seo']['business'] ?? '') === $k ? ' selected' : '' ?>><?= e($l) ?></option><?php endforeach ?></select>
+        <span class="hint"><?= e(t('Décrit ton commerce par son activité précise dans les données structurées (schema.org). Pris en compte quand le type est « Commerce local ».')) ?></span></label>
       <div class="grid-2">
         <label class="field"><span class="label"><?= e(t('Rue')) ?></span><input type="text" name="street" value="<?= e($s['seo']['street']) ?>"></label>
         <label class="field"><span class="label"><?= e(t('Ville')) ?></span><input type="text" name="city" value="<?= e($s['seo']['city']) ?>"></label>

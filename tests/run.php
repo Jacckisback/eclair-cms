@@ -772,6 +772,7 @@ require __DIR__ . '/themes.php';
 require __DIR__ . '/skills.php';
 require __DIR__ . '/hardening.php';
 require __DIR__ . '/webhooks.php';
+require __DIR__ . '/local.php';
 require __DIR__ . '/extensions.php';
 require __DIR__ . '/routing.php';
 require __DIR__ . '/wordpress.php';
