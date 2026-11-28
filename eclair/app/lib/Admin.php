@@ -412,8 +412,9 @@ final class Admin
             'health' => $user['role'] === 'admin' ? self::health($user) : [],
             // Robots IA des 30 derniers jours (rien si la mesure est coupée).
             'ai' => $ai,
-            // Liens internes : le dernier audit gardé, jamais recalculé ici (null : site jamais analysé).
-            'audit' => SiteAudit::summary(),
+            // Liens internes : le dernier audit gardé, jamais recalculé ici (null : site jamais analysé, et SiteAudit n'est
+            // alors même pas chargé : data/audit.php n'existe pas).
+            'audit' => Store::exists('audit') ? SiteAudit::summary() : null,
         ], t('Tableau de bord'));
     }
 
