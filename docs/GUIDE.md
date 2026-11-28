@@ -17,11 +17,12 @@ Tout ce qu'il faut savoir pour installer, utiliser, sécuriser et maintenir Écl
 7. [Boutique](#boutique)
 8. [Assistant IA](#assistant-ia) (dont [Créer une page avec l'IA](#créer-une-page-avec-lia), le [Planning éditorial](#planning-éditorial), l'[Ancien site](#ancien-site-wayback-machine), l'[Affiliation](#affiliation) et [Google Discover](#google-discover))
 9. [Connecteur MCP (Claude et ChatGPT)](#connecteur-mcp-claude-et-chatgpt) (dont [Apparence, menus, catégories et redirections](#apparence-menus-catégories-et-redirections))
-10. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
-11. [Sécurité](#sécurité)
-12. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
-13. [Dépannage](#dépannage) (dont [Nginx](#nginx))
-14. [Pour les développeurs](#pour-les-développeurs)
+10. [Visites : d'où viennent tes visiteurs](#visites--doù-viennent-tes-visiteurs)
+11. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+12. [Sécurité](#sécurité)
+13. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
+14. [Dépannage](#dépannage) (dont [Nginx](#nginx))
+15. [Pour les développeurs](#pour-les-développeurs)
 
 ---
 
@@ -137,6 +138,7 @@ Médiathèque (glisser-déposer, textes alternatifs, détection des images utili
 | Ajouter mon propre CSS | Réglages › Apparence › CSS personnalisé |
 | Activer ou couper les micro-animations | Réglages › Apparence › Micro-animations (site) · Mon profil › Interface (administration) |
 | Voir quelles IA lisent mon site | **Robots IA** |
+| Savoir d'où viennent mes visiteurs, et combien m'envoient les IA | Fonctions › **Visites** |
 | Planifier mes articles, en faire proposer et rédiger par l'IA | **Planning** |
 | Redonner une page aux anciennes adresses de mon domaine | **Ancien site** |
 | Gérer mes liens d'affiliation, en tirer un article avec l'IA | **Affiliation** |
@@ -611,6 +613,7 @@ Les fonctions que tu actives ajoutent leurs propres outils au connecteur (l'écr
 |---|---|
 | **Robots IA** | `get_ai_visits` : quelles IA lisent ton site, quelles pages, pour quel usage, et quelles pages publiées aucune n'a lues |
 | **Planning éditorial** | `get_plan` : les idées et ce qu'elles sont devenues · `add_plan_idea` : ajouter une idée (jamais un article) |
+| **Visites** | `get_visits` : arrivées par famille de sources, par assistant IA, et pages d'arrivée les plus fréquentes |
 
 Une fonction que tu installes peut en déclarer aussi : voir le [contrat des fonctions](EXTENSION-CONTRACT.md).
 
@@ -642,6 +645,21 @@ Dans **Réglages › Assistant IA › Dernières actions du connecteur**, tu ret
 - **Une proposition ne s'applique plus** : le contenu a changé depuis ; redemande la modification à l'IA.
 - **« Cette proposition n'existe plus »** (apparence, menu, catégorie, redirection) : elle a déjà été enregistrée, ou elle a plus de 14 jours.
 - **L'IA dit qu'elle ne peut pas proposer d'apparence ou de menu** : la case n'était pas cochée à la connexion, ou l'application a été connectée avant la 2.6. Coupe son accès dans Réglages › Assistant IA, puis reconnecte-la.
+
+---
+
+## Visites : d'où viennent tes visiteurs
+
+**Robots IA** te dit quelles IA *lisent* ton site ; **Visites** te dit combien de personnes en *arrivent*. Ajoute la fonction dans **Fonctions › Visites** : rien n'est noté tant que tu ne l'as pas fait.
+
+- **Ce qui est compté : les arrivées**, pas les pages vues. Une arrivée, c'est une personne qui ouvre une page de ton site en venant d'ailleurs (un moteur, un assistant IA, un réseau social, un autre site) ou sans provenance (favori, adresse tapée, lien d'un e-mail). La navigation d'une page à l'autre de ton site n'est pas comptée : comme Éclair précharge les pages au survol, un compteur de pages vues côté serveur serait faux.
+- **Cinq familles de sources** : assistants IA (ChatGPT, Perplexity, Claude, Gemini, Copilot, Le Chat…), moteurs de recherche, réseaux sociaux, autres sites, et accès direct ou source inconnue. Cette dernière famille contient aussi des robots qui ne se déclarent pas : lis-la comme un ordre de grandeur.
+- **L'écran** (7, 30 ou 90 jours) : total des arrivées, part de chaque famille, détail par assistant IA, pages d'arrivée les plus fréquentes depuis les IA et toutes sources confondues.
+- **Ce qui est noté pour chaque arrivée** : l'heure (pas la minute), l'adresse de la page, et la source, c'est-à-dire le nom de domaine d'où vient la personne ou la valeur de `utm_source` du lien (ChatGPT ajoute `utm_source=chatgpt.com` aux siens). **Ce qui ne l'est jamais** : l'adresse IP, le navigateur, un cookie, un identifiant, l'adresse complète de la page d'origine. Rien ne relie deux arrivées d'une même personne, et le site ne pose toujours aucun cookie.
+- Ne sont pas comptés : les robots déclarés, les préchargements du navigateur, les personnes connectées à l'administration, les erreurs, les fichiers (flux, sitemap, versions `.md`).
+- Le journal est borné (256 Ko par jour, 13 mois) et reste sur ton serveur, hors des sauvegardes. Ton IA peut le lire par le [connecteur MCP](#outils-des-fonctions-actives) (`get_visits`).
+
+Ces chiffres sont des ordres de grandeur, pas une mesure d'audience certifiée : certains navigateurs et applications masquent la provenance, et l'arrivée est alors rangée en « accès direct ».
 
 ---
 
