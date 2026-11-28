@@ -59,7 +59,7 @@ O WordPress faz de tudo, mas precisa de um banco de dados, de plugins para SEO, 
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Seguro por padrão</h3>
-      Autenticação em dois fatores, proteção contra força bruta, cabeçalhos rígidos, conteúdo higienizado. <b>Uma auditoria de segurança ofensiva</b>, todas as falhas corrigidas.
+      Autenticação em dois fatores, <b>chaves de acesso</b> (passkeys), proteção contra força bruta, cabeçalhos rígidos, conteúdo higienizado. <b>Uma auditoria de segurança ofensiva</b>, todas as falhas corrigidas.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultraleve</h3>
@@ -67,7 +67,7 @@ O WordPress faz de tudo, mas precisa de um banco de dados, de plugins para SEO, 
     </td>
     <td width="33%" valign="top">
       <h3>😊 Facílimo</h3>
-      Instalação guiada em 4 perguntas, editor de blocos com <code>/</code> ou <b>modo Visual</b> (a página do jeito que ela aparece), checklist para começar. Painel em <b>7 idiomas</b>, site em 6 idiomas (português incluído nos dois).
+      Instalação guiada em 4 perguntas, editor de blocos com <code>/</code> ou <b>modo Visual</b> (a página do jeito que ela aparece), blocos de vitrine (depoimentos, preços, galeria), checklist para começar. Painel em <b>7 idiomas</b>, site em 6 idiomas (português incluído nos dois).
     </td>
   </tr>
 </table>
@@ -282,7 +282,7 @@ Como usar: [guia, seção Atualizar, fazer backup, mudar de hospedagem](docs/GUI
 | **GEO: llms.txt, Markdown, robôs de IA** | Plugins, raramente completos | ✅ Integrado |
 | **Páginas públicas** | Geradas a cada visita, a menos que você use um plugin de cache | ✅ Servidas a partir de um cache estático |
 | **Cookies no site público** | Muitas vezes, vários | ✅ Nenhum |
-| **Autenticação em dois fatores, proteção contra força bruta** | Plugins | ✅ Integradas |
+| **Autenticação em dois fatores, chaves de acesso, proteção contra força bruta** | Plugins | ✅ Integradas |
 | **Atualizações de plugins** | Constantes, a principal fonte de falhas | ✅ Nenhum plugin para atualizar |
 | **Backups automáticos** | Um plugin para instalar (UpdraftPlus…) | ✅ Integrados: Google Drive todos os dias ou todas as semanas, ou download |
 | **Assistente de IA (textos, imagens)** | Plugins, muitas vezes com assinatura | ✅ Integrado: Claude ou ChatGPT, com a sua chave |
@@ -326,6 +326,8 @@ Em uma hospedagem compartilhada de verdade, some a latência de rede e a inicial
         <li><b>Google Discover</b>: verificação «pronto para o Discover» dos seus artigos (imagens grandes, títulos, autores), tendências do dia do Google Trends para encontrar ideias e publicidade do AdSense dentro das regras só nos artigos (consentimento, <code>ads.txt</code>, etiqueta «Publicidade»).</li>
         <li><b>Uso do site</b>: mídia, afiliação, site antigo para relançar, site institucional ou blog… o painel mostra primeiro as ferramentas do seu uso.</li>
         <li><b>IndexNow</b>: o Bing e os outros buscadores compatíveis são avisados a cada publicação.</li>
+        <li><b>Google Search Console</b>: suas consultas, seus cliques e suas posições no seu painel, com as consultas “ao alcance da mão” (5ª à 20ª posição), também legíveis pela sua IA.</li>
+        <li><b>Ligações internas</b>: uma auditoria de todo o site, com os links quebrados, as páginas órfãs e as frases-chave duplicadas.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -335,6 +337,7 @@ Em uma hospedagem compartilhada de verdade, some a latência de rede e a inicial
         <li><b>Versão Markdown de cada página</b>: adicione <code>.md</code> a qualquer endereço.</li>
         <li><b>Regras para robôs de IA em um clique</b>: aberto, só citações ou fechado, para 30 robôs (GPTBot, ClaudeBot, PerplexityBot…).</li>
         <li><b>Robôs IA</b>: quais IA leem suas páginas, quais páginas e para quê (responder a uma pergunta, indexar, treinar), sem IP nem cookies.</li>
+        <li><b>Visitas</b>: de onde vêm seus visitantes e quantos chegam do ChatGPT, do Perplexity ou do Claude, sem IP nem cookies.</li>
         <li>Bloco <b>“O essencial”</b> no início de cada artigo: o resumo que as IAs gostam de citar.</li>
         <li><b>Pontuação GEO</b>: FAQ, subtítulos em forma de pergunta, números concretos, fontes, autor identificado (E-E-A-T)…</li>
       </ul>
@@ -374,7 +377,7 @@ Em uma hospedagem compartilhada de verdade, some a latência de rede e a inicial
 O Éclair foi feito para um ambiente hostil: hospedagem compartilhada e robôs testando senhas o tempo todo.
 
 - **Sem banco de dados**, portanto sem injeção de SQL. Os arquivos de dados têm proteção dupla (`.htaccess` e uma linha `<?php exit; ?>`), são privados e gravados de forma atômica.
-- **Login blindado**: senhas com Argon2id, limites por rede e por conta (seu dispositivo de costume nunca é bloqueado por um atacante), **autenticação em dois fatores** com códigos de recuperação.
+- **Login blindado**: senhas com Argon2id, limites por rede e por conta (seu dispositivo de costume nunca é bloqueado por um atacante), **autenticação em dois fatores** com códigos de recuperação e **chaves de acesso** (passkeys) para entrar sem senha, com a impressão digital ou com uma chave de segurança.
 - **Senha solicitada de novo** nas ações sensíveis, senhas provisórias que precisam ser trocadas, sessões curtas e revogáveis.
 - **Site público blindado**: Content-Security-Policy rígida, conteúdo higienizado por lista de permissões, nenhum redirecionamento aberto, imagens recodificadas.
 - **Instalação protegida**: uma janela de 2 horas, e o endereço do site verificado pelo próprio servidor antes de qualquer redirecionamento.

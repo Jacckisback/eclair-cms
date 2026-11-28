@@ -59,7 +59,7 @@ WordPress fa tutto, ma ha bisogno di un database, di plugin per la SEO, la sicur
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Sicuro di default</h3>
-      Autenticazione a due fattori, protezione anti brute force, header rigorosi, contenuti sanificati. <b>Un audit di sicurezza offensivo</b>, tutte le vulnerabilità corrette.
+      Autenticazione a due fattori, <b>passkey</b>, protezione anti brute force, header rigorosi, contenuti sanificati. <b>Un audit di sicurezza offensivo</b>, tutte le vulnerabilità corrette.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultraleggero</h3>
@@ -67,7 +67,7 @@ WordPress fa tutto, ma ha bisogno di un database, di plugin per la SEO, la sicur
     </td>
     <td width="33%" valign="top">
       <h3>😊 Semplicissimo</h3>
-      Installazione guidata in 4 domande, editor a blocchi con <code>/</code> o <b>modalità Visuale</b> (la pagina così come appare), checklist per iniziare. Pannello in <b>7 lingue</b>, sito in 6 lingue (italiano compreso in entrambi).
+      Installazione guidata in 4 domande, editor a blocchi con <code>/</code> o <b>modalità Visuale</b> (la pagina così come appare), blocchi vetrina (testimonianze, prezzi, galleria), checklist per iniziare. Pannello in <b>7 lingue</b>, sito in 6 lingue (italiano compreso in entrambi).
     </td>
   </tr>
 </table>
@@ -282,7 +282,7 @@ Istruzioni: [guida, sezione Aggiornare, fare backup, traslocare](docs/GUIDE.it.m
 | **GEO: llms.txt, Markdown, bot IA** | Plugin, raramente completi | ✅ Integrato |
 | **Pagine pubbliche** | Generate a ogni visita, salvo con un plugin di cache | ✅ Servite da una cache statica |
 | **Cookie sul sito pubblico** | Spesso tanti | ✅ Nessuno |
-| **Autenticazione a due fattori, anti brute force** | Plugin | ✅ Integrate |
+| **Autenticazione a due fattori, passkey, anti brute force** | Plugin | ✅ Integrate |
 | **Aggiornamenti dei plugin** | Continui, la prima fonte di vulnerabilità | ✅ Nessun plugin da aggiornare |
 | **Backup automatici** | Un plugin da installare (UpdraftPlus…) | ✅ Integrati: su Google Drive ogni giorno o ogni settimana, oppure da scaricare |
 | **Assistente IA (scrittura, immagini)** | Plugin, spesso in abbonamento | ✅ Integrato: Claude o ChatGPT, con la tua chiave |
@@ -326,6 +326,8 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
         <li><b>Google Discover</b>: controllo «pronto per Discover» dei tuoi articoli (immagini grandi, titoli, autori), tendenze del giorno di Google Trends per trovare idee e pubblicità AdSense in regola solo sugli articoli (consenso, <code>ads.txt</code>, etichetta «Pubblicità»).</li>
         <li><b>Uso del sito</b>: magazine, affiliazione, vecchio sito da rilanciare, sito vetrina o blog… la bacheca mette per primi gli strumenti del tuo uso.</li>
         <li><b>IndexNow</b>: Bing e gli altri motori compatibili vengono avvisati a ogni pubblicazione.</li>
+        <li><b>Google Search Console</b>: le tue query, i tuoi clic e le tue posizioni nel tuo pannello, con le query «a portata di mano» (dal 5° al 20° posto), leggibili anche dalla tua IA.</li>
+        <li><b>Link interni</b>: un audit di tutto il sito, con i link interrotti, le pagine orfane e le frasi chiave duplicate.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -335,6 +337,7 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
         <li><b>Versione Markdown di ogni pagina</b>: aggiungi <code>.md</code> a qualsiasi indirizzo.</li>
         <li><b>Regole per i bot IA in un clic</b>: aperto, solo citazioni o chiuso, per 30 bot (GPTBot, ClaudeBot, PerplexityBot…).</li>
         <li><b>Bot IA</b>: quali IA leggono le tue pagine, quali pagine e perché (risposta a una domanda, indicizzazione, addestramento), senza IP né cookie.</li>
+        <li><b>Visite</b>: da dove arrivano i tuoi visitatori, e quanti arrivano da ChatGPT, Perplexity o Claude, senza IP né cookie.</li>
         <li>Blocco <b>«In breve»</b> in apertura di ogni articolo: il riassunto che le IA citano volentieri.</li>
         <li><b>Punteggio GEO</b>: FAQ, sottotitoli in forma di domanda, dati concreti, fonti, autore identificato (E-E-A-T)…</li>
       </ul>
@@ -374,7 +377,7 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
 Éclair è pensato per un ambiente ostile: hosting condiviso e bot che provano password giorno e notte.
 
 - **Nessun database**, quindi nessuna SQL injection. I file di dati hanno una doppia protezione (`.htaccess` e una riga `<?php exit; ?>`), sono privati e scritti in modo atomico.
-- **Accesso blindato**: password con Argon2id, limiti per rete e per account (il tuo dispositivo abituale non viene mai bloccato da un attaccante), **autenticazione a due fattori** con codici di recupero.
+- **Accesso blindato**: password con Argon2id, limiti per rete e per account (il tuo dispositivo abituale non viene mai bloccato da un attaccante), **autenticazione a due fattori** con codici di recupero, e **passkey** per accedere senza password, con un’impronta o con una chiave di sicurezza.
 - **Password richiesta di nuovo** per le azioni sensibili, password provvisorie da cambiare, sessioni brevi e revocabili.
 - **Sito pubblico blindato**: Content-Security-Policy rigorosa, contenuti sanificati tramite lista bianca, nessun reindirizzamento aperto, immagini ricodificate.
 - **Installazione protetta**: una finestra di 2 ore, e l’indirizzo del sito verificato dal server stesso prima di qualsiasi reindirizzamento.

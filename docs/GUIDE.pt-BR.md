@@ -10,7 +10,7 @@ Tudo o que você precisa saber para instalar, usar, proteger e manter o Éclair.
 
 1. [Instalação](#instalação)
 2. [Recursos em detalhe](#recursos-em-detalhe)
-3. [Uso no dia a dia](#uso-no-dia-a-dia) (incluindo o [link de pré-visualização de um rascunho](#pedir-a-revisão-de-um-rascunho-sem-criar-conta) e [Os três papéis](#os-três-papéis))
+3. [Uso no dia a dia](#uso-no-dia-a-dia) (incluindo o [link de pré-visualização de um rascunho](#pedir-a-revisão-de-um-rascunho-sem-criar-conta), [Os três papéis](#os-três-papéis) e as [chaves de acesso](#entrar-sem-senha-chave-de-acesso))
 4. [Modo Visual](#modo-visual)
 5. [Direções de arte](#direções-de-arte) (incluindo os [Ajustes em um clique](#ajustes-em-um-clique), [Imagine minha direção com a IA](#imagine-minha-direção-com-a-ia) e a [Pontuação de design](#pontuação-de-design))
 6. [Temas](#temas)
@@ -19,11 +19,12 @@ Tudo o que você precisa saber para instalar, usar, proteger e manter o Éclair.
 9. [Conector MCP (Claude e ChatGPT)](#conector-mcp-claude-e-chatgpt) (incluindo [Aparência, menus, categorias e redirecionamentos](#aparência-menus-categorias-e-redirecionamentos))
 10. [Ligações internas: a auditoria de todo o seu site](#ligações-internas-a-auditoria-de-todo-o-seu-site)
 11. [Visitas: de onde vêm os seus visitantes](#visitas-de-onde-vêm-os-seus-visitantes)
-12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
-13. [Segurança](#segurança)
-14. [Atualizar, fazer backup, mudar de hospedagem](#atualizar-fazer-backup-mudar-de-hospedagem) (incluindo a [Atualização em um clique](#atualização-em-um-clique) e os [Backups no Google Drive](#backups-no-google-drive))
-15. [Solução de problemas](#solução-de-problemas) (incluindo [Nginx](#nginx))
-16. [Para desenvolvedores](#para-desenvolvedores)
+12. [Google Search Console: suas consultas e suas posições](#google-search-console-suas-consultas-e-suas-posições)
+13. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+14. [Segurança](#segurança)
+15. [Atualizar, fazer backup, mudar de hospedagem](#atualizar-fazer-backup-mudar-de-hospedagem) (incluindo a [Atualização em um clique](#atualização-em-um-clique) e os [Backups no Google Drive](#backups-no-google-drive))
+16. [Solução de problemas](#solução-de-problemas) (incluindo [Nginx](#nginx))
+17. [Para desenvolvedores](#para-desenvolvedores)
 
 ---
 
@@ -122,7 +123,7 @@ O painel mostra uma checklist “Primeiros passos”: logo e cor, página inicia
 
 ### 🧩 Todo o resto
 
-Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das imagens em uso), menus com arrastar e soltar (cabeçalho e rodapé), categorias “pilar” para um cluster de conteúdo, busca no site, formulário de contato antispam **sem captcha** (campo isca, token, limites por rede e por dia) com caixa de entrada, contas de administrador, redator e colaborador, link compartilhável de pré-visualização de um rascunho, webhooks, 6 temas e 12 direções de arte com pré-visualização ao vivo, modo escuro automático, 6 fontes do sistema, cor principal com contraste WCAG garantido, painel em 7 idiomas (português, inglês, francês, espanhol, alemão, italiano, chinês), site público em 6 idiomas (fr, es, en, de, it, pt).
+Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das imagens em uso), menus com arrastar e soltar (cabeçalho e rodapé), categorias “pilar” para um cluster de conteúdo, busca no site, formulário de contato antispam **sem captcha** (campo isca, token, limites por rede e por dia) com caixa de entrada, contas de administrador, redator e colaborador, login com chave de acesso (passkey), link compartilhável de pré-visualização de um rascunho, webhooks, números do Google Search Console, 6 temas e 12 direções de arte com pré-visualização ao vivo, modo escuro automático, 6 fontes do sistema, cor principal com contraste WCAG garantido, painel em 7 idiomas (português, inglês, francês, espanhol, alemão, italiano, chinês), site público em 6 idiomas (fr, es, en, de, it, pt).
 
 ---
 
@@ -140,6 +141,7 @@ Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das ima
 | Ativar ou desativar as microanimações | Configurações › Aparência › Microanimações (site) · Meu perfil › Interface (administração) |
 | Ver quais IA leem meu site | **Robôs IA** |
 | Saber de onde vêm meus visitantes e quantos as IAs me enviam | Funcionalidades › **Visitas** |
+| Ver as consultas, os cliques e as posições do meu site no Google | Funcionalidades › **Google Search Console** |
 | Encontrar os links quebrados, as páginas órfãs e as frases-chave duplicadas | **Ligações internas** |
 | Planejar meus artigos, pedir à IA que os proponha e redija | **Planeamento** |
 | Devolver uma página aos endereços antigos do meu domínio | **Site antigo** |
@@ -152,7 +154,7 @@ Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das ima
 | Escolher a página inicial | Configurações › Geral |
 | Permitir ou bloquear as IAs | Configurações › IA & GEO |
 | Ativar o assistente de IA | Configurações › Assistente de IA |
-| Conectar o Google Search Console | Configurações › SEO |
+| Verificar meu site no Google Search Console (tag) | Configurações › SEO |
 | Informar minha atividade (restaurante, encanador, cabeleireiro…) ao Google | Configurações › SEO › Endereço e horário de funcionamento (comércio local) › **Atividade** |
 | Pedir a alguém sem conta que revise um rascunho | Editor › aba Documento › Visualizar › **Partilhar a pré-visualização** |
 | Dar um acesso “só rascunhos” | Usuários › papel **Colaborador** |
@@ -161,6 +163,7 @@ Biblioteca de mídia (arrastar e soltar, textos alternativos, detecção das ima
 | Adicionar um link ao menu | Menus |
 | Redirecionar uma URL antiga | Redirecionamentos |
 | Ativar a autenticação em dois fatores | Meu perfil › Autenticação de dois fatores |
+| Entrar sem senha (impressão digital, rosto, chave de segurança) | Meu perfil › [Chaves de acesso](#entrar-sem-senha-chave-de-acesso) |
 | Baixar um backup | Segurança › Backup |
 
 ### Pedir a revisão de um rascunho sem criar conta
@@ -178,6 +181,23 @@ A página de pré-visualização não é indexada nem guardada em cache, e o lin
 | **Colaborador** | Escrever e alterar **rascunhos**, enviar imagens. Ele não publica, não agenda, não altera nem exclui um conteúdo no ar, não troca nem exclui uma imagem, e não vê as mensagens nem as configurações. |
 
 O papel é escolhido em **Usuários**. Para um colaborador, o editor não mostra o botão **Publicar**, e um conteúdo no ar abre só para leitura. A regra é aplicada pelo próprio site a cada salvamento, seja qual for o caminho (editor, assistente de IA, conector MCP, funções): não é só um botão escondido.
+
+### Entrar sem senha (chave de acesso)
+
+Uma chave de acesso (“passkey”) substitui a senha e o código de 6 dígitos por um gesto: a sua impressão digital, o seu rosto ou o código do seu dispositivo.
+
+1. Abra **Meu perfil › Chaves de acesso**, dê um nome à chave (“meu celular”, “a chave USB do escritório”) e clique em **Adicionar uma chave de acesso**. O Éclair pede a senha de novo se o seu login tiver mais de 15 minutos.
+2. O navegador pergunta onde guardá-la: neste dispositivo, no seu celular, no seu gerenciador de senhas ou em uma chave de segurança USB. Confirme com a sua impressão digital, o seu rosto ou o código do dispositivo.
+3. Da próxima vez, na página de login, clique em **Entrar com uma chave de acesso**: nem e-mail, nem senha, nem código.
+
+Bom saber:
+
+- Até 5 chaves por conta: uma por dispositivo, ou uma só guardada em um gerenciador de senhas que a sincroniza. Cada chave mostra a data em que foi adicionada e o último uso; exclua a de um dispositivo perdido.
+- **A sua senha continua funcionando** (com o seu código, se a autenticação em dois fatores estiver ativa): guarde-a, é a sua saída de emergência se você perder o dispositivo.
+- Uma chave só funciona no endereço do seu site: uma página de login falsa não consegue usá-la. O seu site só guarda a parte pública dela: não há nada de útil para roubar.
+- Depois de um login com chave, o Éclair pede a senha de novo nas ações sensíveis (backup, contas, atualização…).
+- As chaves continuam valendo depois de uma troca de senha. Elas são apagadas se um administrador redefinir a sua senha, ou pela [recuperação por FTP](#solução-de-problemas).
+- Requisitos: um site em `https://` no endereço oficial dele, com um nome de domínio (não um endereço IP), e a extensão PHP `openssl` ou `sodium`. Caso contrário, **Meu perfil** explica o que falta. O botão da página de login só aparece quando alguma conta tem uma chave.
 
 Atalhos do editor: `/` inserir um bloco · `Ctrl+S` salvar · `Ctrl+K` link · `Ctrl+B` negrito · `Ctrl+I` itálico · `Enter` novo parágrafo · `Shift+Enter` quebra de linha · `Ctrl+J` assistente de IA · `Ctrl+Z` desfazer · `Ctrl+Shift+Z` ou `Ctrl+Y` refazer (`Cmd` no Mac).
 
@@ -616,6 +636,7 @@ As funções que você ativa adicionam as próprias ferramentas ao conector (a t
 | **Robôs IA** | `get_ai_visits`: quais IA leem o seu site, quais páginas, para quê, e quais páginas publicadas nenhuma leu |
 | **Calendário editorial** | `get_plan`: as ideias e o que elas se tornaram · `add_plan_idea`: adicionar uma ideia (nunca um artigo) |
 | **Visitas** | `get_visits`: chegadas por família de origens, por assistente de IA, e páginas de chegada mais frequentes |
+| **Google Search Console** | `get_search_performance`: cliques, impressões, taxa de cliques e posição em 28 dias, principais consultas e páginas, consultas “ao alcance da mão”; com `page`, as consultas de uma página específica |
 
 Uma função que você instala também pode declarar ferramentas: veja o [contrato das funções](EXTENSION-CONTRACT.md).
 
@@ -679,7 +700,49 @@ Limites: os links adicionados por um tema do site não são lidos, e a âncora d
 - Não são contados: os robôs declarados, os pré-carregamentos do navegador, as pessoas logadas no painel, os erros, os arquivos (feeds, sitemap, versões `.md`).
 - O registro é limitado (256 KB por dia, 13 meses) e fica no seu servidor, fora dos backups. A sua IA pode lê-lo pelo [conector MCP](#ferramentas-das-funções-ativas) (`get_visits`).
 
-Esses números são ordens de grandeza, não uma medição de audiência certificada: alguns navegadores e aplicativos escondem a origem, e a chegada é então classificada como “acesso direto”.
+Bom saber para ler esses números:
+
+- São **chegadas, não visitantes únicos**: uma pessoa que volta três vezes conta três vezes.
+- O número dos **assistentes de IA é um mínimo**: alguns aplicativos não informam de onde vem o clique, e a chegada é então classificada como “acesso direto”. Já as respostas de IA integradas ao Google ou ao Bing chegam como visitas de mecanismo de busca.
+- As suas próprias visitas não são contadas enquanto você estiver logado no painel.
+- Para reconhecer as suas campanhas, adicione `?utm_source=newsletter` (ou outra palavra) aos seus links: essa palavra aparece nas origens.
+
+São ordens de grandeza, não uma medição de audiência certificada.
+
+---
+
+## Google Search Console: suas consultas e suas posições
+
+**Visitas** conta as pessoas que chegam; **Google Search Console** diz o que elas pesquisaram no Google, quantas vezes o seu site apareceu e em que posição. Adicione a função em **Funcionalidades › Google Search Console**: os seus números aparecem no seu painel, e a sua IA pode lê-los pelo [conector MCP](#ferramentas-das-funções-ativas) para escolher o que escrever ou melhorar. É somente leitura: o Éclair não pode alterar nada no seu Search Console, e nada é carregado nas suas páginas públicas.
+
+**Antes de começar**: o seu site já precisa ser uma propriedade do seu [Search Console](https://search.google.com/search-console) (a tag de verificação é colada em **Configurações › SEO**).
+
+**A conexão (uns dez minutos, uma única vez)** passa por uma “conta de serviço”: um acesso técnico gratuito que você cria no Google e autoriza a ler a sua propriedade. A página da função guia você, com um link para cada etapa:
+
+1. No console do Google Cloud, crie um projeto e ative para ele a API **Google Search Console API**.
+2. Crie uma conta de serviço (nenhum papel a escolher).
+3. Crie uma chave para essa conta, no formato **JSON**: um arquivo `.json` é baixado.
+4. No Search Console, **Configurações › Usuários e permissões › Adicionar usuário**: cole o endereço de e-mail da conta de serviço (ele termina em `gserviceaccount.com`), com permissão restrita.
+5. Abra o arquivo `.json` com um editor de texto, copie todo o conteúdo dele, cole-o na página da função, informe a sua propriedade e clique em **Conectar**.
+
+A propriedade é escrita exatamente como no Search Console: `https://www.seu-site.com.br/` (prefixo do URL, com a barra final) ou `sc-domain:seu-site.com.br` (domínio). **Testar a conexão** diz com precisão o que o Google recusa: API não ativada, conta de serviço não adicionada à propriedade, propriedade mal escrita, chave excluída, relógio do servidor desajustado.
+
+**O que a tela mostra**, nos últimos 28 dias para os quais o Google tem números, comparados aos 28 anteriores:
+
+- cliques, impressões, taxa de cliques e posição média, com a evolução deles, e os cliques dia a dia;
+- **Ao alcance da mão**: as consultas para as quais o Google já mostra uma das suas páginas entre a 5ª e a 20ª posição. Ela é vista, mas ainda pouco escolhida: muitas vezes é aí que vale a pena retrabalhar um título, uma resposta ou os links a partir das suas outras páginas;
+- as principais consultas e as principais páginas, com um link para o editor de cada página.
+
+Bom saber:
+
+- O Google publica os números dele com alguns dias de atraso e só devolve as linhas principais: a soma das consultas pode ser menor que os totais.
+- Os números ficam guardados no seu site e são atualizados no máximo uma vez a cada 12 horas: automaticamente, se a tarefa agendada das funções for chamada a cada hora (página **Funcionalidades**); caso contrário, com o botão **Atualizar**. Nem o painel nem as suas páginas públicas chamam o Google.
+- **A chave é um segredo**: ela fica no seu servidor, fora dos backups, e nunca mais é exibida nem entregue à sua IA. **Desconectar** a apaga do site; para que ela não sirva mais em lugar nenhum, exclua-a também no Google Cloud (conta de serviço, aba “Chaves”).
+- Conectar e desconectar exigem a permissão Configurações e a sua senha; ver os números, a permissão Conteúdos.
+- Se o Google se recusar a criar a chave na etapa 3, é porque a sua organização do Google Workspace proíbe isso: peça ao administrador dela que retire essa regra, ou crie o projeto com uma conta Google pessoal.
+- São necessárias as extensões PHP `openssl` e `curl` (presentes em quase todas as hospedagens).
+
+São constatações para decidir no que trabalhar, nunca uma promessa de posição ou de tráfego.
 
 ---
 
@@ -740,6 +803,7 @@ O Éclair foi feito para um ambiente hostil (hospedagem compartilhada, robôs te
 - **Proteção contra força bruta**: cada tentativa é reservada antes de ser verificada, e cada limite é rígido: nunca mais tentativas por período, nem em paralelo nem depois de um bloqueio; limite por rede (endereço IPv4 ou bloco /64 em IPv6) e por conta visada. **Seu dispositivo de costume nunca é bloqueado** por um atacante que erra de propósito. No máximo duas verificações de senha ao mesmo tempo para dispositivos desconhecidos, mais uma vaga reservada aos seus dispositivos de costume e às pessoas já conectadas: uma enxurrada de requisições não esgota a memória nem consegue mais impedir você de entrar.
 - **Dispositivos de costume**: uma nova senha, “Desconectar meus outros dispositivos” ou “Desconectar todo mundo”, uma redefinição de senha feita por um administrador e a recuperação por FTP fazem a conta esquecer os dispositivos de costume dela; o navegador que faz a mudança continua reconhecido. Depois da atualização para a 1.10.3, cada dispositivo volta a ser de costume no próximo login bem-sucedido.
 - **Autenticação em dois fatores TOTP** (Google Authenticator, 1Password, Bitwarden…) com QR code e 8 códigos de recuperação exibidos uma única vez; cada código só vale uma vez, mesmo enviado em paralelo; depois de 10 códigos errados, a 2FA da conta fica bloqueada por 15 minutos e o titular é avisado por e-mail. Enquanto ela está ativa, não pode mais ser configurada de novo pelo perfil: para trocar de celular, desative-a com a sua senha atual e depois ative-a de novo. Ativá-la pede a senha de novo se o seu login tiver mais de 15 minutos, e os códigos de configuração errados são limitados a 10 a cada 15 minutos. Em **Usuários**, um administrador não pode mais desativar a **própria** 2FA: ele passa por **Meu perfil**, que pede a senha atual.
+- **Chaves de acesso (passkeys, WebAuthn)**: login sem senha a partir de um celular, um computador, um gerenciador de senhas ou uma chave de segurança, [adicionadas em Meu perfil](#entrar-sem-senha-chave-de-acesso) (no máximo 5 por conta). O Éclair exige que o dispositivo verifique a pessoa (impressão digital, rosto ou código): uma chave vale, portanto, pelos dois fatores, e nenhum código é pedido a mais. O site só guarda a chave pública; cada login assina um desafio de uso único, vinculado ao endereço exato do site (resistente a phishing); uma chave cujo contador de assinaturas recua é recusada, e o evento é anotado no registro de segurança. Mesmos limites de tentativas que a senha. Adicionar uma chave pede a senha de novo; uma sessão aberta com chave a pede de novo nas ações sensíveis. Uma redefinição de senha (por um administrador ou pela recuperação por FTP) apaga as chaves da conta. Sem biblioteca nem serviço de terceiros.
 - **Contas alteradas de forma atômica**: um login em andamento nunca consegue desfazer uma troca de senha, uma desconexão geral, a ativação da 2FA, um rebaixamento ou uma exclusão. Dois administradores que se excluem ou se rebaixam um ao outro no mesmo instante não podem mais deixar o site sem administrador, e duas contas nunca podem ter o mesmo e-mail de login.
 - **Senha solicitada de novo** nas ações sensíveis (backup, conexão do Google Drive, atualização, gestão de contas, configurações avançadas, troca de e-mail) depois de 15 minutos do login. Uma senha atual errada conta no mesmo limite em todos os lugares (troca de senha no perfil, desativação da 2FA, novos códigos de recuperação, confirmação das ações sensíveis): 10 tentativas a cada 15 minutos. As senhas provisórias precisam ser trocadas no primeiro login.
 - **Sessões reforçadas**: nenhuma sessão antes do login (os robôs não enchem o disco), cookies `HttpOnly`, `Secure`, `SameSite=Strict`, regeneradas no login, desconexão por inatividade, vinculadas ao navegador, “Desconectar meus outros dispositivos” e “Desconectar todo mundo”. Esses dois botões não renovam mais nem a confirmação da senha (15 minutos) nem a duração da sessão (48 horas), e uma requisição ainda em andamento não consegue mais desfazer uma desconexão. O painel é forçado para HTTPS assim que o site usa HTTPS.
@@ -851,7 +915,7 @@ SuaNovaSenha2026
 
 Substitua o exemplo da terceira linha pela sua própria senha nova (no mínimo 10 caracteres): copiado como está, ele é recusado.
 
-Em até 24 horas, **faça login com esse e-mail e essa nova senha**: a senha é substituída, a autenticação em dois fatores dessa conta é desativada, suas outras sessões são encerradas e o arquivo é apagado automaticamente. Ninguém mais consegue acionar isso (é preciso conhecer o conteúdo do arquivo); um arquivo sem a primeira linha, ou com data mais de uma hora no futuro, é recusado e apagado.
+Em até 24 horas, **faça login com esse e-mail e essa nova senha**: a senha é substituída, a autenticação em dois fatores dessa conta é desativada, as chaves de acesso dela são apagadas, suas outras sessões são encerradas e o arquivo é apagado automaticamente. Ninguém mais consegue acionar isso (é preciso conhecer o conteúdo do arquivo); um arquivo sem a primeira linha, ou com data mais de uma hora no futuro, é recusado e apagado.
 
 **“O servidor está muito ocupado” a cada login**: se a mensagem continuar mesmo sem ninguém atacando o seu site, talvez um dos arquivos `data/.login-N.lock` esteja inutilizável: apague-os por FTP (o Éclair os recria).
 
@@ -926,7 +990,7 @@ i18n/                    arquivos-fonte legíveis das traduções (compilados po
 tests/run.php            testes unitários + integração HTTP (incluindo os ataques da auditoria de segurança)
 tests/fake-ai.php        provedores de IA falsos (Claude, ChatGPT, imagens): o assistente é testado sem chave nem custo
 tests/shop.php           temas e loja (páginas de produto, Stripe, PayPal, Revolut, JSON-LD, feed do Merchant Center)
-tests/mcp.php            conector MCP (OAuth, PKCE, protocolo, revogação) e escolha da IA
+tests/mcp.php            conector MCP (OAuth, PKCE, protocolo, revogação, permissões por conexão, aparência, seções, estrutura, registro) e escolha da IA
 tests/design.php         direções de arte (contrastes, CSS, fontes, configurações maliciosas, IA) e pontuação de design
 tests/ux.php             usabilidade da 1.11 (desfazer/refazer, janelas de confirmação, barra do modo Visual, microanimações)
 tests/ai-visits.php      robôs IA da 1.12 (detecção, registro feito pelo index.php sem IP, limite, página e cartão)
@@ -937,6 +1001,15 @@ tests/discover.php       Google Discover da 1.14 (pronto para o Discover; public
 tests/usage.php          usos da 1.14 (tipos de site, painel adaptado, configuração)
 tests/update.php         atualização em um clique (canal assinado falso: assinatura, arquivo zip malicioso, sintaxe, volta automática e manual)
 tests/drive.php          backups no Google Drive (tests/fake-google.php: OAuth e Drive falsos, envio em partes, retomada)
+tests/webhooks.php       eventos das funções e webhooks da 2.6 (tests/fake-hook.php: envio assinado, endereços internos recusados, conteúdos agendados)
+tests/roles.php          papel de colaborador da 2.6 (só rascunhos, pelo editor, pela API e pela mídia)
+tests/share.php          link compartilhável de pré-visualização da 2.6 (token com hash, 404 do site, limites, cabeçalhos, revogação)
+tests/blocks.php         blocos de vitrine da 2.6 (limpeza, renderização, CSS inserido só nas páginas que os usam)
+tests/audit.php          auditoria das ligações internas da 2.6 (links quebrados, órfãs, frases duplicadas, cache, limites)
+tests/visits.php         função Visitas da 2.6 (chegadas registradas pelo index.php sem IP nem cookie, origens, limite)
+tests/local.php          atividade do comércio local nos dados estruturados
+tests/passkeys.php       chaves de acesso da 2.6 (autenticador simulado: adição, login, desafio de uso único, contador, limites de tentativas)
+tests/search-console.php função Google Search Console da 2.6 (tests/fake-gsc.php: Google local falso, chave nunca devolvida, cache, ferramenta MCP)
 tests/sec-*.php          testes de não regressão da segurança da 1.10.3
 tests/fixtures/          sites de referência e a impressão digital da renderização pública deles (uma nova versão não muda nem um byte do site)
 tools/router.php         roteador para o servidor embutido do PHP (desenvolvimento)

@@ -10,7 +10,7 @@ Tutto quello che c’è da sapere per installare, usare, proteggere e mantenere 
 
 1. [Installazione](#installazione)
 2. [Funzionalità in dettaglio](#funzionalità-in-dettaglio)
-3. [Uso quotidiano](#uso-quotidiano) (compresi il [link di anteprima di una bozza](#far-rileggere-una-bozza-senza-creare-un-account) e [I tre ruoli](#i-tre-ruoli))
+3. [Uso quotidiano](#uso-quotidiano) (compresi il [link di anteprima di una bozza](#far-rileggere-una-bozza-senza-creare-un-account), [I tre ruoli](#i-tre-ruoli) e le [passkey](#accedere-senza-password-passkey))
 4. [Modalità Visuale](#modalità-visuale)
 5. [Direzioni artistiche](#direzioni-artistiche) (compresi i [Ritocchi in un clic](#ritocchi-in-un-clic), [Immagina la mia direzione con l’IA](#immagina-la-mia-direzione-con-lia) e il [Punteggio Design](#punteggio-design))
 6. [Temi](#temi)
@@ -19,11 +19,12 @@ Tutto quello che c’è da sapere per installare, usare, proteggere e mantenere 
 9. [Connettore MCP (Claude e ChatGPT)](#connettore-mcp-claude-e-chatgpt) (compreso [Aspetto, menu, categorie e reindirizzamenti](#aspetto-menu-categorie-e-reindirizzamenti))
 10. [Link interni: l’audit di tutto il tuo sito](#link-interni-laudit-di-tutto-il-tuo-sito)
 11. [Visite: da dove arrivano i tuoi visitatori](#visite-da-dove-arrivano-i-tuoi-visitatori)
-12. [Webhook (Make, Zapier, n8n)](#webhook-make-zapier-n8n)
-13. [Sicurezza](#sicurezza)
-14. [Aggiornare, fare backup, traslocare](#aggiornare-fare-backup-traslocare) (compresi l’[Aggiornamento in un clic](#aggiornamento-in-un-clic) e i [Backup su Google Drive](#backup-su-google-drive))
-15. [Risoluzione dei problemi](#risoluzione-dei-problemi) (compreso [Nginx](#nginx))
-16. [Per sviluppatori](#per-sviluppatori)
+12. [Google Search Console: le tue query e le tue posizioni](#google-search-console-le-tue-query-e-le-tue-posizioni)
+13. [Webhook (Make, Zapier, n8n)](#webhook-make-zapier-n8n)
+14. [Sicurezza](#sicurezza)
+15. [Aggiornare, fare backup, traslocare](#aggiornare-fare-backup-traslocare) (compresi l’[Aggiornamento in un clic](#aggiornamento-in-un-clic) e i [Backup su Google Drive](#backup-su-google-drive))
+16. [Risoluzione dei problemi](#risoluzione-dei-problemi) (compreso [Nginx](#nginx))
+17. [Per sviluppatori](#per-sviluppatori)
 
 ---
 
@@ -122,7 +123,7 @@ La bacheca mostra una checklist «Primi passi»: logo e colore, home page, primo
 
 ### 🧩 Tutto il resto
 
-Libreria media (trascina e rilascia, testi alternativi, rilevamento delle immagini in uso), menu con trascina e rilascia (intestazione e piè di pagina), categorie «pilastro» per un cluster tematico, ricerca nel sito, modulo di contatto antispam **senza captcha** (campo trappola, token, limiti per rete e per giorno) con casella di posta, account amministratore, redattore e collaboratore, link di anteprima condivisibile di una bozza, webhook, 6 temi e 12 direzioni artistiche con anteprima in tempo reale, modalità scura automatica, 6 font di sistema, colore principale con contrasto WCAG garantito, pannello in 7 lingue (italiano, inglese, francese, spagnolo, tedesco, portoghese, cinese), sito pubblico in 6 lingue (fr, es, en, de, it, pt).
+Libreria media (trascina e rilascia, testi alternativi, rilevamento delle immagini in uso), menu con trascina e rilascia (intestazione e piè di pagina), categorie «pilastro» per un cluster tematico, ricerca nel sito, modulo di contatto antispam **senza captcha** (campo trappola, token, limiti per rete e per giorno) con casella di posta, account amministratore, redattore e collaboratore, accesso con passkey, link di anteprima condivisibile di una bozza, webhook, dati di Google Search Console, 6 temi e 12 direzioni artistiche con anteprima in tempo reale, modalità scura automatica, 6 font di sistema, colore principale con contrasto WCAG garantito, pannello in 7 lingue (italiano, inglese, francese, spagnolo, tedesco, portoghese, cinese), sito pubblico in 6 lingue (fr, es, en, de, it, pt).
 
 ---
 
@@ -140,6 +141,7 @@ Libreria media (trascina e rilascia, testi alternativi, rilevamento delle immagi
 | Attivare o disattivare le micro-animazioni | Impostazioni › Aspetto › Micro-animazioni (sito) · Il mio profilo › Interfaccia (amministrazione) |
 | Vedere quali IA leggono il mio sito | **Bot IA** |
 | Sapere da dove arrivano i miei visitatori e quanti me ne mandano le IA | Funzioni › **Visite** |
+| Vedere le query, i clic e le posizioni del mio sito su Google | Funzioni › **Google Search Console** |
 | Trovare i link interrotti, le pagine orfane e le frasi chiave duplicate | **Link interni** |
 | Pianificare i miei articoli, farli proporre e scrivere dall’IA | **Pianificazione** |
 | Ridare una pagina ai vecchi indirizzi del mio dominio | **Vecchio sito** |
@@ -152,7 +154,7 @@ Libreria media (trascina e rilascia, testi alternativi, rilevamento delle immagi
 | Scegliere la home page | Impostazioni › Generali |
 | Consentire o bloccare le IA | Impostazioni › IA & GEO |
 | Attivare l’assistente IA | Impostazioni › Assistente IA |
-| Collegare Google Search Console | Impostazioni › SEO |
+| Far verificare il mio sito da Google Search Console (tag) | Impostazioni › SEO |
 | Precisare la mia attività (ristorante, idraulico, parrucchiere…) per Google | Impostazioni › SEO › Indirizzo e orari (attività locale) › **Attività** |
 | Far rileggere una bozza a qualcuno che non ha un account | Editor › scheda Documento › Anteprima › **Condividi l’anteprima** |
 | Dare un accesso «solo bozze» | Utenti › ruolo **Collaboratore** |
@@ -161,6 +163,7 @@ Libreria media (trascina e rilascia, testi alternativi, rilevamento delle immagi
 | Aggiungere un link al menu | Menu |
 | Reindirizzare un vecchio URL | Reindirizzamenti |
 | Attivare l’autenticazione a due fattori | Il mio profilo › Autenticazione a due fattori |
+| Accedere senza password (impronta, volto, chiave di sicurezza) | Il mio profilo › [Passkey](#accedere-senza-password-passkey) |
 | Scaricare un backup | Sicurezza › Backup |
 
 ### Far rileggere una bozza senza creare un account
@@ -178,6 +181,23 @@ La pagina di anteprima non viene né indicizzata né messa in cache, e il link n
 | **Collaboratore** | Scrivere e modificare **bozze**, caricare immagini. Non pubblica, non programma, non modifica né elimina un contenuto online, non cambia né elimina un’immagine, e non vede né i messaggi né le impostazioni. |
 
 Il ruolo si sceglie in **Utenti**. Per un collaboratore, l’editor non mostra il pulsante **Pubblica**, e un contenuto online si apre in sola lettura. La regola è applicata dal sito stesso a ogni salvataggio, qualunque sia la strada (editor, assistente IA, connettore MCP, funzioni): non è solo un pulsante nascosto.
+
+### Accedere senza password (passkey)
+
+Una passkey sostituisce la password e il codice a 6 cifre con un gesto: la tua impronta, il tuo volto o il codice del tuo dispositivo.
+
+1. Apri **Il mio profilo › Passkey**, dai un nome alla passkey («il mio telefono», «la chiave USB dell’ufficio») e clicca su **Aggiungi una passkey**. Éclair richiede di nuovo la tua password se il tuo accesso risale a più di 15 minuti fa.
+2. Il tuo browser propone dove conservarla: questo dispositivo, il tuo telefono, il tuo gestore di password o una chiave di sicurezza USB. Conferma con la tua impronta, il tuo volto o il codice del dispositivo.
+3. La volta successiva, nella pagina di accesso, clicca su **Accedi con una passkey**: né e-mail, né password, né codice.
+
+Da sapere:
+
+- Fino a 5 passkey per account: una per dispositivo, oppure una sola conservata in un gestore di password che la sincronizza. Ogni passkey mostra la data di aggiunta e l’ultimo utilizzo; elimina quella di un dispositivo perso.
+- **La tua password resta utilizzabile** (con il tuo codice se l’autenticazione a due fattori è attiva): conservala, è la tua soluzione di emergenza se perdi il dispositivo.
+- Una passkey funziona solo sull’indirizzo del tuo sito: una falsa pagina di accesso non può servirsene. Il tuo sito ne conserva solo la parte pubblica: niente di utilizzabile da rubare.
+- Dopo un accesso con passkey, Éclair richiede di nuovo la tua password per le azioni sensibili (backup, account, aggiornamento…).
+- Le passkey restano dopo un cambio di password. Vengono cancellate se un amministratore reimposta la tua password, oppure con il [reset di emergenza via FTP](#risoluzione-dei-problemi).
+- Requisiti: un sito in `https://` sul suo indirizzo ufficiale, con un nome di dominio (non un indirizzo IP), e l’estensione PHP `openssl` o `sodium`. Altrimenti, **Il mio profilo** spiega cosa manca. Il pulsante della pagina di accesso compare solo quando un account ha una passkey.
 
 Scorciatoie dell’editor: `/` inserisci un blocco · `Ctrl+S` salva · `Ctrl+K` link · `Ctrl+B` grassetto · `Ctrl+I` corsivo · `Invio` nuovo paragrafo · `Maiusc+Invio` a capo · `Ctrl+J` assistente IA · `Ctrl+Z` annulla · `Ctrl+Maiusc+Z` o `Ctrl+Y` ripeti (`Cmd` su Mac).
 
@@ -616,6 +636,7 @@ Le funzioni che attivi aggiungono i loro strumenti al connettore (la schermata d
 | **Bot IA** | `get_ai_visits`: quali IA leggono il tuo sito, quali pagine, per quale scopo, e quali pagine pubblicate nessuna ha letto |
 | **Piano editoriale** | `get_plan`: le idee e che cosa sono diventate · `add_plan_idea`: aggiungere un’idea (mai un articolo) |
 | **Visite** | `get_visits`: arrivi per famiglia di origini, per assistente IA, e pagine di arrivo più frequenti |
+| **Google Search Console** | `get_search_performance`: clic, impressioni, percentuale di clic e posizione su 28 giorni, query e pagine principali, query «a portata di mano»; con `page`, le query di una pagina precisa |
 
 Anche una funzione che installi può dichiararne: vedi il [contratto delle funzioni](EXTENSION-CONTRACT.md).
 
@@ -679,7 +700,49 @@ Limiti: i link aggiunti da un tema del sito non vengono letti, e l’ancora di u
 - Non vengono contati: i bot dichiarati, i precaricamenti del browser, le persone connesse all’amministrazione, gli errori, i file (feed, sitemap, versioni `.md`).
 - Il registro è limitato (256 KB al giorno, 13 mesi) e resta sul tuo server, fuori dai backup. La tua IA può leggerlo tramite il [connettore MCP](#strumenti-delle-funzioni-attive) (`get_visits`).
 
-Queste cifre sono ordini di grandezza, non una misurazione certificata del pubblico: alcuni browser e alcune app nascondono la provenienza, e l’arrivo viene allora classificato come «accesso diretto».
+Da sapere per leggere queste cifre:
+
+- Sono **arrivi, non visitatori unici**: una persona che torna tre volte conta tre volte.
+- La cifra degli **assistenti IA è un minimo**: alcune app non indicano da dove arriva il clic, e l’arrivo viene allora classificato come «accesso diretto». Le risposte IA integrate in Google o in Bing arrivano invece come visite da motore di ricerca.
+- Le tue visite non vengono contate finché sei connesso all’amministrazione.
+- Per riconoscere le tue campagne, aggiungi `?utm_source=newsletter` (o un’altra parola) ai tuoi link: questa parola compare tra le origini.
+
+Sono ordini di grandezza, non una misurazione certificata del pubblico.
+
+---
+
+## Google Search Console: le tue query e le tue posizioni
+
+**Visite** conta le persone che arrivano; **Google Search Console** dice che cosa hanno cercato su Google, quante volte il tuo sito è comparso e in quale posizione. Aggiungi la funzione in **Funzioni › Google Search Console**: i tuoi dati compaiono nel tuo pannello, e la tua IA può leggerli tramite il [connettore MCP](#strumenti-delle-funzioni-attive) per scegliere cosa scrivere o migliorare. È in sola lettura: Éclair non può modificare nulla nella tua Search Console, e nulla viene caricato sulle tue pagine pubbliche.
+
+**Prima di cominciare**: il tuo sito deve essere già una proprietà della tua [Search Console](https://search.google.com/search-console) (il tag di verifica si incolla in **Impostazioni › SEO**).
+
+**Il collegamento (una decina di minuti, una sola volta)** passa da un «account di servizio»: un accesso tecnico gratuito che crei presso Google e che autorizzi a leggere la tua proprietà. La pagina della funzione ti guida, con un link per ogni passaggio:
+
+1. Nella console di Google Cloud, crea un progetto e attiva per questo progetto l’API **Google Search Console API**.
+2. Crea un account di servizio (nessun ruolo da scegliere).
+3. Crea una chiave per questo account, in formato **JSON**: viene scaricato un file `.json`.
+4. Nella Search Console, **Impostazioni › Utenti e autorizzazioni › Aggiungi utente**: incolla l’indirizzo e-mail dell’account di servizio (finisce con `gserviceaccount.com`), accesso con limitazioni.
+5. Apri il file `.json` con un editor di testo, copia tutto il suo contenuto, incollalo nella pagina della funzione, indica la tua proprietà e clicca su **Collega**.
+
+La proprietà si scrive esattamente come nella Search Console: `https://www.tuo-sito.it/` (prefisso URL, con la barra finale) oppure `sc-domain:tuo-sito.it` (dominio). **Prova la connessione** dice con precisione che cosa Google rifiuta: API non attivata, account di servizio non aggiunto alla proprietà, proprietà scritta male, chiave eliminata, ora del server sbagliata.
+
+**Cosa mostra la schermata**, sugli ultimi 28 giorni di cui Google ha i dati, confrontati con i 28 precedenti:
+
+- clic, impressioni, percentuale di clic e posizione media, con la loro evoluzione, e i clic giorno per giorno;
+- **A portata di mano**: le query per cui Google mostra già una delle tue pagine tra il 5° e il 20° posto. Viene vista, ma ancora poco scelta: spesso è lì che conviene rivedere un titolo, una risposta o i link dalle tue altre pagine;
+- le query principali e le pagine principali, con un link all’editor di ogni pagina.
+
+Da sapere:
+
+- Google pubblica i suoi dati con qualche giorno di ritardo, e restituisce solo le righe principali: la somma delle query può essere inferiore ai totali.
+- I dati vengono conservati sul tuo sito e aggiornati al massimo una volta ogni 12 ore: automaticamente se l’attività pianificata delle funzioni viene chiamata ogni ora (pagina **Funzioni**), altrimenti con il pulsante **Aggiorna**. Né la bacheca né le tue pagine pubbliche chiamano Google.
+- **La chiave è un segreto**: resta sul tuo server, fuori dai backup, e non viene mai più mostrata, né data alla tua IA. **Scollega** la cancella dal sito; perché non serva più da nessuna parte, eliminala anche in Google Cloud (account di servizio, scheda «Chiavi»).
+- Collegare e scollegare richiedono il permesso Impostazioni e la tua password; vedere i dati, il permesso Contenuti.
+- Se Google rifiuta di creare la chiave al passaggio 3, la tua organizzazione Google Workspace lo vieta: chiedi al suo amministratore di togliere questa regola, oppure crea il progetto con un account Google personale.
+- Servono le estensioni PHP `openssl` e `curl` (presenti presso quasi tutti i provider).
+
+Sono osservazioni per decidere su cosa lavorare, mai una promessa di posizione o di traffico.
 
 ---
 
@@ -740,6 +803,7 @@ Gli sviluppatori possono ascoltare gli stessi eventi nella propria funzione: ved
 - **Protezione anti brute force**: ogni tentativo viene prenotato prima di essere verificato, e ogni limite è rigido: mai più tentativi per periodo, nemmeno in parallelo o dopo un blocco; limiti per rete (indirizzo IPv4 o blocco /64 in IPv6) e per account preso di mira. **Il tuo dispositivo abituale non viene mai bloccato** da un attaccante che sbaglia apposta. Al massimo due verifiche di password alla volta per i dispositivi sconosciuti, più un posto riservato ai tuoi dispositivi abituali e alle persone già connesse: un’ondata di richieste non esaurisce la memoria e non può più impedirti di entrare.
 - **Dispositivi abituali**: una nuova password, «Disconnetti i miei altri dispositivi» o «Disconnetti tutti», la reimpostazione della password da parte di un amministratore e il reset di emergenza via FTP fanno dimenticare all’account i suoi dispositivi abituali; il browser che fa la modifica resta riconosciuto. Dopo l’aggiornamento alla 1.10.3, ogni dispositivo torna abituale al suo successivo accesso riuscito.
 - **Autenticazione a due fattori TOTP** (Google Authenticator, 1Password, Bitwarden…) con codice QR e 8 codici di recupero mostrati una sola volta; ogni codice vale una sola volta, anche se inviato in parallelo; dopo 10 codici sbagliati, la 2FA dell’account viene bloccata per 15 minuti e il titolare viene avvisato via e-mail. Finché è attiva, non può più essere configurata di nuovo dal profilo: per cambiare telefono, disattivala con la tua password attuale, poi riattivala. Attivarla richiede di nuovo la password se l’accesso risale a più di 15 minuti fa, e i codici di configurazione sbagliati sono limitati a 10 ogni 15 minuti. In **Utenti**, un amministratore non può più disattivare la **propria** 2FA: passa da **Il mio profilo**, che chiede la password attuale.
+- **Passkey (WebAuthn)**: accesso senza password da un telefono, un computer, un gestore di password o una chiave di sicurezza, [aggiunte da Il mio profilo](#accedere-senza-password-passkey) (al massimo 5 per account). Éclair esige che il dispositivo verifichi la persona (impronta, volto o codice): una passkey vale quindi entrambi i fattori, e non viene chiesto nessun codice in più. Il sito conserva solo la chiave pubblica; ogni accesso firma una sfida monouso, legata all’indirizzo esatto del sito (resistente al phishing); una passkey il cui contatore di firme torna indietro viene rifiutata e l’evento annotato nel registro di sicurezza. Stessi limiti di tentativi della password. Aggiungere una passkey richiede di nuovo la password; una sessione aperta con una passkey la richiede di nuovo per le azioni sensibili. Una reimpostazione della password (amministratore o reset di emergenza via FTP) cancella le passkey dell’account. Senza librerie né servizi di terzi.
 - **Account modificati in modo atomico**: un accesso in corso non può mai annullare un cambio di password, una disconnessione generale, l’attivazione della 2FA, un declassamento o un’eliminazione. Due amministratori che si eliminano o si declassano a vicenda nello stesso momento non possono più lasciare il sito senza amministratore, e due account non possono mai avere la stessa email di accesso.
 - **Password richiesta di nuovo** per le azioni sensibili (backup, collegamento di Google Drive, aggiornamento, gestione degli account, impostazioni avanzate, cambio di e-mail) oltre 15 minuti dopo l’accesso. Una password attuale sbagliata conta nello stesso limite ovunque (cambio di password nel profilo, disattivazione della 2FA, nuovi codici di recupero, conferma delle azioni sensibili): 10 tentativi ogni 15 minuti. Le password provvisorie vanno sostituite al primo accesso.
 - **Sessioni rafforzate**: nessuna sessione prima dell’accesso (i bot non riempiono il disco), cookie `HttpOnly`, `Secure`, `SameSite=Strict`, rigenerazione all’accesso, disconnessione dopo inattività, legate al browser, «Disconnetti i miei altri dispositivi» e «Disconnetti tutti». Questi due pulsanti non rinnovano più né la conferma della password (15 minuti) né la durata della sessione (48 ore), e una richiesta ancora in corso non può più annullare una disconnessione. Il pannello viene forzato su HTTPS non appena il sito lo usa.
@@ -851,7 +915,7 @@ LaTuaNuovaPassword2026
 
 Sostituisci l’esempio della terza riga con la tua nuova password (almeno 10 caratteri): copiato così com’è, viene rifiutato.
 
-Entro 24 ore, **accedi con questa e-mail e questa nuova password**: la password viene sostituita, l’autenticazione a due fattori di quell’account viene disattivata, le tue altre sessioni vengono chiuse e il file viene eliminato automaticamente. Nessun altro può attivarlo (bisogna conoscerne il contenuto); un file senza la prima riga, o datato più di un’ora nel futuro, viene rifiutato ed eliminato.
+Entro 24 ore, **accedi con questa e-mail e questa nuova password**: la password viene sostituita, l’autenticazione a due fattori di quell’account viene disattivata, le sue passkey vengono cancellate, le tue altre sessioni vengono chiuse e il file viene eliminato automaticamente. Nessun altro può attivarlo (bisogna conoscerne il contenuto); un file senza la prima riga, o datato più di un’ora nel futuro, viene rifiutato ed eliminato.
 
 **«Il server è molto carico» a ogni accesso**: se il messaggio persiste mentre nessuno attacca il tuo sito, forse uno dei file `data/.login-N.lock` è inutilizzabile: eliminali via FTP (Éclair li ricrea).
 
@@ -926,7 +990,7 @@ i18n/                    sorgenti leggibili delle traduzioni (compilate da tools
 tests/run.php            test unitari + integrazione HTTP (compresi gli attacchi dell’audit di sicurezza)
 tests/fake-ai.php        finti fornitori di IA (Claude, ChatGPT, immagini): l’assistente viene testato senza chiavi né spese
 tests/shop.php           temi e negozio (schede, Stripe, PayPal, Revolut, JSON-LD, feed Merchant Center)
-tests/mcp.php            connettore MCP (OAuth, PKCE, protocollo, revoca) e scelta dell’IA
+tests/mcp.php            connettore MCP (OAuth, PKCE, protocollo, revoca, permessi per connessione, aspetto, sezioni, struttura, registro) e scelta dell’IA
 tests/design.php         direzioni artistiche (contrasti, CSS, caratteri, impostazioni trappola, IA) e punteggio Design
 tests/ux.php             usabilità della 1.11 (annulla/ripeti, finestre di conferma, barra della modalità Visuale, micro-animazioni)
 tests/ai-visits.php      bot IA della 1.12 (riconoscimento, registro scritto da index.php senza IP, limite, pagina e scheda)
@@ -937,6 +1001,15 @@ tests/discover.php       Google Discover della 1.14 (pronto per Discover; pubbli
 tests/usage.php          usi della 1.14 (tipi di sito, bacheca adattata, impostazione)
 tests/update.php         aggiornamento in un clic (finto canale firmato: firma, archivio trappola, sintassi, ritorno automatico e manuale)
 tests/drive.php          backup su Google Drive (tests/fake-google.php: finto OAuth e finto Drive, invio a blocchi, ripresa)
+tests/webhooks.php       eventi delle funzioni e webhook della 2.6 (tests/fake-hook.php: invio firmato, indirizzi interni rifiutati, contenuti programmati)
+tests/roles.php          ruolo collaboratore della 2.6 (solo bozze, tramite l’editor, l’API e i media)
+tests/share.php          link di anteprima condivisibile della 2.6 (token salvato come hash, 404 del sito, limiti, header, revoca)
+tests/blocks.php         blocchi vetrina della 2.6 (pulizia, rendering, CSS inserito solo nelle pagine che li usano)
+tests/audit.php          audit dei link interni della 2.6 (link interrotti, pagine orfane, frasi chiave duplicate, cache, limiti)
+tests/visits.php         funzione Visite della 2.6 (arrivi annotati da index.php senza IP né cookie, origini, limite)
+tests/local.php          tipo di attività locale nei dati strutturati
+tests/passkeys.php       passkey della 2.6 (autenticatore simulato: aggiunta, accesso, sfida monouso, contatore, limiti di tentativi)
+tests/search-console.php funzione Google Search Console della 2.6 (tests/fake-gsc.php: finto Google locale, chiave mai restituita, cache, strumento MCP)
 tests/sec-*.php          test di non regressione della sicurezza della 1.10.3
 tests/fixtures/          siti di riferimento e impronta del loro rendering pubblico (una nuova versione non cambia un solo byte del sito)
 tools/router.php         router per il server integrato di PHP (sviluppo)

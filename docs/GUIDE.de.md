@@ -10,7 +10,7 @@ Alles, was du wissen musst, um Éclair zu installieren, zu nutzen, abzusichern u
 
 1. [Installation](#installation)
 2. [Funktionen im Detail](#funktionen-im-detail)
-3. [Éclair im Alltag](#éclair-im-alltag) (inklusive dem [Vorschau-Link eines Entwurfs](#einen-entwurf-gegenlesen-lassen-ohne-ein-konto-anzulegen) und [Die drei Rollen](#die-drei-rollen))
+3. [Éclair im Alltag](#éclair-im-alltag) (inklusive dem [Vorschau-Link eines Entwurfs](#einen-entwurf-gegenlesen-lassen-ohne-ein-konto-anzulegen), [Die drei Rollen](#die-drei-rollen) und den [Passkeys](#ohne-passwort-anmelden-passkey))
 4. [Visueller Modus](#visueller-modus)
 5. [Art Directions](#art-directions) (inklusive [Feinschliff mit einem Klick](#feinschliff-mit-einem-klick), [Meine Richtung mit KI entwerfen](#meine-richtung-mit-ki-entwerfen) und dem [Design-Score](#design-score))
 6. [Themes](#themes)
@@ -19,11 +19,12 @@ Alles, was du wissen musst, um Éclair zu installieren, zu nutzen, abzusichern u
 9. [MCP-Connector (Claude und ChatGPT)](#mcp-connector-claude-und-chatgpt) (inklusive [Design, Menüs, Kategorien und Weiterleitungen](#design-menüs-kategorien-und-weiterleitungen))
 10. [Interne Links: das Audit deiner ganzen Website](#interne-links-das-audit-deiner-ganzen-website)
 11. [Besuche: woher deine Besucher kommen](#besuche-woher-deine-besucher-kommen)
-12. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
-13. [Sicherheit](#sicherheit)
-14. [Aktualisieren, sichern, umziehen](#aktualisieren-sichern-umziehen) (inklusive [Update mit einem Klick](#update-mit-einem-klick) und [Backups auf Google Drive](#backups-auf-google-drive))
-15. [Fehlerbehebung](#fehlerbehebung) (inklusive [Nginx](#nginx))
-16. [Für Entwickler](#für-entwickler)
+12. [Google Search Console: deine Suchanfragen und deine Positionen](#google-search-console-deine-suchanfragen-und-deine-positionen)
+13. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+14. [Sicherheit](#sicherheit)
+15. [Aktualisieren, sichern, umziehen](#aktualisieren-sichern-umziehen) (inklusive [Update mit einem Klick](#update-mit-einem-klick) und [Backups auf Google Drive](#backups-auf-google-drive))
+16. [Fehlerbehebung](#fehlerbehebung) (inklusive [Nginx](#nginx))
+17. [Für Entwickler](#für-entwickler)
 
 ---
 
@@ -122,7 +123,7 @@ Das Dashboard zeigt eine Checkliste „Erste Schritte“: Logo und Farbe, Starts
 
 ### 🧩 Alles Weitere
 
-Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs per Drag-and-drop (Kopf- und Fußzeile), „Säulen“-Kategorien für ein Themencluster, Suche auf der Website, Kontaktformular gegen Spam **ohne Captcha** (Honeypot-Feld, Token, Limits pro Netzwerk und pro Tag) mit Posteingang, Konten für Administratoren, Redakteure und Mitwirkende, teilbarer Vorschau-Link eines Entwurfs, Webhooks, 6 Themes und 12 Art Directions mit Live-Vorschau, automatischer Dark Mode, 6 Systemschriften, Hauptfarbe mit garantiertem WCAG-Kontrast, Verwaltung in 7 Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Chinesisch), öffentliche Website in 6 Sprachen (fr, es, en, de, it, pt).
+Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs per Drag-and-drop (Kopf- und Fußzeile), „Säulen“-Kategorien für ein Themencluster, Suche auf der Website, Kontaktformular gegen Spam **ohne Captcha** (Honeypot-Feld, Token, Limits pro Netzwerk und pro Tag) mit Posteingang, Konten für Administratoren, Redakteure und Mitwirkende, Anmeldung mit Passkey, teilbarer Vorschau-Link eines Entwurfs, Webhooks, Zahlen aus der Google Search Console, 6 Themes und 12 Art Directions mit Live-Vorschau, automatischer Dark Mode, 6 Systemschriften, Hauptfarbe mit garantiertem WCAG-Kontrast, Verwaltung in 7 Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Chinesisch), öffentliche Website in 6 Sprachen (fr, es, en, de, it, pt).
 
 ---
 
@@ -140,6 +141,7 @@ Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs
 | Mikroanimationen ein- oder ausschalten | Einstellungen › Design › Mikroanimationen (Website) · Mein Profil › Oberfläche (Verwaltung) |
 | Sehen, welche KIs meine Website lesen | **KI-Bots** |
 | Wissen, woher meine Besucher kommen und wie viele mir die KIs schicken | Funktionen › **Besuche** |
+| Die Suchanfragen, Klicks und Positionen meiner Website bei Google sehen | Funktionen › **Google Search Console** |
 | Defekte Links, verwaiste Seiten und doppelte Keyphrasen finden | **Interne Links** |
 | Meine Artikel planen, von der KI vorschlagen und schreiben lassen | **Planung** |
 | Den alten Adressen meiner Domain wieder eine Seite geben | **Alte Website** |
@@ -152,7 +154,7 @@ Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs
 | Die Startseite festlegen | Einstellungen › Allgemein |
 | KI zulassen oder sperren | Einstellungen › KI & GEO |
 | Den KI-Assistenten aktivieren | Einstellungen › KI-Assistent |
-| Google Search Console verbinden | Einstellungen › SEO |
+| Meine Website von der Google Search Console verifizieren lassen (Tag) | Einstellungen › SEO |
 | Meine Tätigkeit (Restaurant, Klempner, Friseur …) für Google angeben | Einstellungen › SEO › Adresse und Öffnungszeiten (lokales Geschäft) › **Tätigkeit** |
 | Einen Entwurf von jemandem gegenlesen lassen, der kein Konto hat | Editor › Tab Dokument › Vorschau › **Vorschau teilen** |
 | Einen Zugang „nur Entwürfe“ vergeben | Benutzer › Rolle **Mitwirkender** |
@@ -161,6 +163,7 @@ Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs
 | Einen Link zum Menü hinzufügen | Menüs |
 | Eine alte URL weiterleiten | Weiterleitungen |
 | Zwei-Faktor-Authentifizierung aktivieren | Mein Profil › Zwei-Faktor-Authentifizierung |
+| Mich ohne Passwort anmelden (Fingerabdruck, Gesicht, Sicherheitsschlüssel) | Mein Profil › [Passkeys](#ohne-passwort-anmelden-passkey) |
 | Ein Backup herunterladen | Sicherheit › Backup |
 
 ### Einen Entwurf gegenlesen lassen, ohne ein Konto anzulegen
@@ -178,6 +181,23 @@ Die Vorschauseite wird weder indexiert noch gecacht, und der Link gibt auf nicht
 | **Mitwirkender** | **Entwürfe** schreiben und ändern, Bilder hochladen. Er veröffentlicht nicht, plant nichts ein, ändert und löscht keinen Inhalt, der online ist, ändert und löscht kein Bild und sieht weder die Nachrichten noch die Einstellungen. |
 
 Die Rolle wählst du unter **Benutzer**. Für einen Mitwirkenden zeigt der Editor die Schaltfläche **Veröffentlichen** nicht an, und ein Inhalt, der online ist, öffnet sich nur zum Lesen. Die Regel setzt die Website selbst bei jedem Speichern durch, egal auf welchem Weg (Editor, KI-Assistent, MCP-Connector, Funktionen): Es ist nicht bloß eine ausgeblendete Schaltfläche.
+
+### Ohne Passwort anmelden (Passkey)
+
+Ein Passkey ersetzt das Passwort und den 6-stelligen Code durch eine Geste: deinen Fingerabdruck, dein Gesicht oder die PIN deines Geräts.
+
+1. Öffne **Mein Profil › Passkeys**, gib dem Passkey einen Namen („mein Smartphone“, „der USB-Schlüssel im Büro“) und klicke auf **Passkey hinzufügen**. Éclair fragt dein Passwort erneut ab, wenn deine Anmeldung mehr als 15 Minuten zurückliegt.
+2. Dein Browser schlägt vor, wo der Passkey abgelegt wird: auf diesem Gerät, auf deinem Smartphone, in deinem Passwortmanager oder auf einem USB-Sicherheitsschlüssel. Bestätige mit deinem Fingerabdruck, deinem Gesicht oder der PIN des Geräts.
+3. Beim nächsten Mal klickst du auf der Anmeldeseite auf **Mit einem Passkey anmelden**: keine E-Mail-Adresse, kein Passwort, kein Code.
+
+Gut zu wissen:
+
+- Bis zu 5 Passkeys pro Konto: einer pro Gerät oder ein einziger in einem Passwortmanager, der ihn synchronisiert. Jeder Passkey zeigt das Datum, an dem er hinzugefügt wurde, und seine letzte Verwendung; lösche den eines verlorenen Geräts.
+- **Dein Passwort bleibt weiterhin gültig** (mit deinem Code, wenn die Zwei-Faktor-Authentifizierung aktiv ist): Behalte es, es ist deine Absicherung, falls du das Gerät verlierst.
+- Ein Passkey funktioniert nur unter der Adresse deiner Website: Eine gefälschte Anmeldeseite kann nichts damit anfangen. Deine Website speichert nur seinen öffentlichen Teil: nichts Brauchbares, das man stehlen könnte.
+- Nach einer Anmeldung mit Passkey fragt Éclair dein Passwort bei sensiblen Aktionen erneut ab (Backup, Konten, Update …).
+- Die Passkeys bleiben nach einer Passwortänderung erhalten. Sie werden gelöscht, wenn ein Administrator dein Passwort zurücksetzt, oder durch die [Notfall-Zurücksetzung per FTP](#fehlerbehebung).
+- Voraussetzungen: eine Website mit `https://` unter ihrer offiziellen Adresse, mit einem Domainnamen (keine IP-Adresse), und die PHP-Erweiterung `openssl` oder `sodium`. Andernfalls erklärt **Mein Profil**, was fehlt. Die Schaltfläche auf der Anmeldeseite erscheint erst, wenn ein Konto einen Passkey hat.
 
 Tastenkürzel im Editor: `/` Block einfügen · `Strg+S` speichern · `Strg+K` Link · `Strg+B` fett · `Strg+I` kursiv · `Enter` neuer Absatz · `Umschalt+Enter` Zeilenumbruch · `Strg+J` KI-Assistent · `Strg+Z` rückgängig · `Strg+Umschalt+Z` oder `Strg+Y` wiederholen (`Cmd` auf dem Mac).
 
@@ -616,6 +636,7 @@ Die Funktionen, die du aktivierst, fügen dem Connector ihre eigenen Werkzeuge h
 | **KI-Bots** | `get_ai_visits`: welche KIs deine Website lesen, welche Seiten, wozu, und welche veröffentlichten Seiten keine von ihnen gelesen hat |
 | **Redaktionsplan** | `get_plan`: die Ideen und was aus ihnen geworden ist · `add_plan_idea`: eine Idee hinzufügen (nie einen Artikel) |
 | **Besuche** | `get_visits`: Einstiege nach Quellenfamilie, nach KI-Assistent, und die häufigsten Einstiegsseiten |
+| **Google Search Console** | `get_search_performance`: Klicks, Impressionen, Klickrate und Position über 28 Tage, wichtigste Suchanfragen und Seiten, Suchanfragen „in Reichweite“; mit `page` die Suchanfragen einer bestimmten Seite |
 
 Auch eine Funktion, die du installierst, kann welche anmelden: siehe [Funktionsvertrag](EXTENSION-CONTRACT.md).
 
@@ -679,7 +700,49 @@ Grenzen: Links, die ein Theme der Website hinzufügt, werden nicht gelesen, und 
 - Nicht gezählt werden: Bots, die sich zu erkennen geben, Vorabladungen des Browsers, in der Verwaltung angemeldete Personen, Fehler, Dateien (Feeds, Sitemap, `.md`-Versionen).
 - Das Protokoll ist begrenzt (256 KB pro Tag, 13 Monate) und bleibt auf deinem Server, von Backups ausgeschlossen. Deine KI kann es über den [MCP-Connector](#werkzeuge-der-aktiven-funktionen) lesen (`get_visits`).
 
-Diese Zahlen sind Größenordnungen, keine zertifizierte Reichweitenmessung: Manche Browser und Apps verbergen die Herkunft, und der Einstieg wird dann unter „Direktzugriff“ eingeordnet.
+Gut zu wissen, um diese Zahlen zu lesen:
+
+- Es sind **Einstiege, keine eindeutigen Besucher**: Eine Person, die dreimal wiederkommt, zählt dreimal.
+- Die Zahl für die **KI-Assistenten ist ein Mindestwert**: Manche Apps geben nicht an, woher der Klick kommt, und der Einstieg wird dann unter „Direktzugriff“ eingeordnet. KI-Antworten, die in Google oder Bing eingebaut sind, kommen dagegen als Besuche über eine Suchmaschine an.
+- Deine eigenen Besuche werden nicht gezählt, solange du in der Verwaltung angemeldet bist.
+- Um deine Kampagnen zu erkennen, hänge `?utm_source=newsletter` (oder ein anderes Wort) an deine Links an: Dieses Wort erscheint in den Quellen.
+
+Es sind Größenordnungen, keine zertifizierte Reichweitenmessung.
+
+---
+
+## Google Search Console: deine Suchanfragen und deine Positionen
+
+**Besuche** zählt die Menschen, die ankommen; **Google Search Console** sagt, wonach sie bei Google gesucht haben, wie oft deine Website angezeigt wurde und auf welchem Platz. Füge die Funktion unter **Funktionen › Google Search Console** hinzu: Deine Zahlen erscheinen in deiner Verwaltung, und deine KI kann sie über den [MCP-Connector](#werkzeuge-der-aktiven-funktionen) lesen, um auszuwählen, was zu schreiben oder zu verbessern ist. Es ist ein reiner Lesezugriff: Éclair kann in deiner Search Console nichts ändern, und auf deinen öffentlichen Seiten wird nichts geladen.
+
+**Bevor du anfängst**: Deine Website muss bereits eine Property in deiner [Search Console](https://search.google.com/search-console) sein (das Verifizierungs-Tag fügst du unter **Einstellungen › SEO** ein).
+
+**Die Verbindung (etwa zehn Minuten, einmalig)** läuft über ein „Dienstkonto“: einen kostenlosen technischen Zugang, den du bei Google anlegst und dem du erlaubst, deine Property zu lesen. Die Seite der Funktion führt dich hindurch, mit einem Link für jeden Schritt:
+
+1. Lege in der Google-Cloud-Konsole ein Projekt an und aktiviere dafür die API **Google Search Console API**.
+2. Lege ein Dienstkonto an (eine Rolle musst du nicht auswählen).
+3. Erstelle für dieses Konto einen Schlüssel im Format **JSON**: Eine `.json`-Datei wird heruntergeladen.
+4. In der Search Console unter **Einstellungen › Nutzer und Berechtigungen › Nutzer hinzufügen**: Füge die E-Mail-Adresse des Dienstkontos ein (sie endet auf `gserviceaccount.com`), mit eingeschränkter Berechtigung.
+5. Öffne die `.json`-Datei mit einem Texteditor, kopiere ihren gesamten Inhalt, füge ihn auf der Seite der Funktion ein, gib deine Property an und klicke auf **Verbinden**.
+
+Die Property schreibst du genau so wie in der Search Console: `https://www.beispiel.de/` (URL-Präfix, mit dem abschließenden Schrägstrich) oder `sc-domain:beispiel.de` (Domain). **Verbindung testen** sagt genau, was Google ablehnt: API nicht aktiviert, Dienstkonto nicht zur Property hinzugefügt, Property falsch geschrieben, Schlüssel gelöscht, Serveruhr verstellt.
+
+**Was der Bildschirm zeigt**, für die letzten 28 Tage, zu denen Google Zahlen hat, im Vergleich zu den 28 Tagen davor:
+
+- Klicks, Impressionen, Klickrate und durchschnittliche Position, mit ihrer Entwicklung, und die Klicks Tag für Tag;
+- **In Reichweite**: die Suchanfragen, bei denen Google bereits eine deiner Seiten zwischen Platz 5 und Platz 20 zeigt. Sie wird gesehen, aber noch selten gewählt: Oft lohnt es sich gerade dort, einen Titel, eine Antwort oder die Links von deinen anderen Seiten zu überarbeiten;
+- die wichtigsten Suchanfragen und die wichtigsten Seiten, mit einem Link zum Editor jeder Seite.
+
+Gut zu wissen:
+
+- Google veröffentlicht seine Zahlen mit einigen Tagen Verzögerung und liefert nur die wichtigsten Zeilen: Die Summe der Suchanfragen kann unter den Gesamtwerten liegen.
+- Die Zahlen werden auf deiner Website gespeichert und höchstens einmal alle 12 Stunden aktualisiert: automatisch, wenn die geplante Aufgabe der Funktionen stündlich aufgerufen wird (Seite **Funktionen**), sonst mit der Schaltfläche **Aktualisieren**. Weder das Dashboard noch deine öffentlichen Seiten rufen Google auf.
+- **Der Schlüssel ist ein Geheimnis**: Er bleibt auf deinem Server, von Backups ausgeschlossen, und wird nie wieder angezeigt oder an deine KI weitergegeben. **Trennen** löscht ihn von der Website; damit er nirgendwo mehr funktioniert, lösche ihn auch in Google Cloud (Dienstkonto, Tab „Schlüssel“).
+- Verbinden und Trennen erfordern das Recht „Einstellungen“ und dein Passwort; die Zahlen zu sehen, das Recht „Inhalte“.
+- Wenn Google in Schritt 3 das Erstellen des Schlüssels verweigert, verbietet es deine Google-Workspace-Organisation: Bitte ihren Administrator, diese Regel aufzuheben, oder lege das Projekt mit einem persönlichen Google-Konto an.
+- Nötig sind die PHP-Erweiterungen `openssl` und `curl` (bei fast allen Hostern vorhanden).
+
+Es sind Feststellungen, mit denen du entscheidest, woran du arbeitest, nie ein Versprechen für eine Position oder für Traffic.
 
 ---
 
@@ -740,6 +803,7 @@ Entwickler können in ihrer eigenen Funktion auf dieselben Ereignisse reagieren:
 - **Brute-Force-Schutz**: Jeder Versuch wird reserviert, bevor er geprüft wird, und jedes Limit ist streng: nie mehr Versuche pro Zeitraum, auch nicht parallel oder nach einer Sperre; Limits pro Netzwerk (IPv4-Adresse bzw. /64-Block bei IPv6) und pro angegriffenem Konto. **Dein gewohntes Gerät wird nie ausgesperrt**, auch nicht von einem Angreifer, der absichtlich falsche Passwörter eingibt. Höchstens zwei Passwortprüfungen gleichzeitig für unbekannte Geräte, dazu ein Platz, der deinen gewohnten Geräten und angemeldeten Personen vorbehalten ist: Eine Flut von Anfragen kann den Speicher nicht erschöpfen und dich nicht mehr aussperren.
 - **Gewohnte Geräte**: Ein neues Passwort, „Meine anderen Geräte abmelden“ oder „Alle abmelden“, eine Passwort-Zurücksetzung durch einen Administrator und die Notfall-Zurücksetzung per FTP lassen das Konto seine gewohnten Geräte vergessen; der Browser, der die Änderung vornimmt, wird weiterhin erkannt. Nach dem Update auf 1.10.3 wird jedes Gerät bei seiner nächsten erfolgreichen Anmeldung wieder zum gewohnten Gerät.
 - **Zwei-Faktor-Authentifizierung per TOTP** (Google Authenticator, 1Password, Bitwarden …) mit QR-Code und 8 Wiederherstellungscodes, die nur einmal angezeigt werden; jeder Code funktioniert nur einmal, auch bei parallelen Anfragen; nach 10 falschen Codes wird die 2FA des Kontos 15 Minuten lang gesperrt und der Inhaber per E-Mail benachrichtigt. Solange sie aktiv ist, lässt sie sich im Profil nicht mehr neu einrichten: Um das Smartphone zu wechseln, deaktiviere sie mit deinem aktuellen Passwort und aktiviere sie dann wieder. Beim Aktivieren wird das Passwort erneut abgefragt, wenn deine Anmeldung mehr als 15 Minuten zurückliegt, und falsche Einrichtungscodes sind auf 10 pro 15 Minuten begrenzt. Unter **Benutzer** kann ein Administrator seine **eigene** 2FA nicht mehr deaktivieren: Er nutzt dafür **Mein Profil**, das das aktuelle Passwort verlangt.
+- **Passkeys (WebAuthn)**: Anmeldung ohne Passwort von einem Smartphone, einem Computer, einem Passwortmanager oder einem Sicherheitsschlüssel aus, [in Mein Profil hinzugefügt](#ohne-passwort-anmelden-passkey) (höchstens 5 pro Konto). Éclair verlangt, dass das Gerät die Person prüft (Fingerabdruck, Gesicht oder PIN): Ein Passkey deckt also beide Faktoren ab, und es wird kein zusätzlicher Code verlangt. Die Website speichert nur den öffentlichen Schlüssel; jede Anmeldung signiert eine einmalige Challenge, die an die exakte Adresse der Website gebunden ist (phishing-resistent); ein Passkey, dessen Signaturzähler zurückgeht, wird abgelehnt und das Ereignis im Sicherheitsprotokoll vermerkt. Dieselben Versuchslimits wie beim Passwort. Beim Hinzufügen eines Passkeys wird das Passwort erneut abgefragt; eine per Passkey geöffnete Sitzung fragt es bei sensiblen Aktionen erneut ab. Eine Passwort-Zurücksetzung (Administrator oder Notfall-Zurücksetzung per FTP) löscht die Passkeys des Kontos. Ohne Bibliothek und ohne Drittdienst.
 - **Konten werden atomar geändert**: Eine laufende Anmeldung kann niemals eine Passwortänderung, eine allgemeine Abmeldung, die Aktivierung der 2FA, eine Herabstufung oder eine Löschung rückgängig machen. Zwei Administratoren, die sich im selben Moment gegenseitig löschen oder herabstufen, können die Website nicht mehr ohne Administrator zurücklassen, und zwei Konten können nie dieselbe Anmelde-E-Mail haben.
 - **Erneute Passwortabfrage** bei sensiblen Aktionen (Backup, Verbindung mit Google Drive, Update, Kontoverwaltung, erweiterte Einstellungen, Änderung der E-Mail-Adresse), wenn die Anmeldung mehr als 15 Minuten zurückliegt. Ein falsches aktuelles Passwort zählt überall zum selben Limit (Passwortänderung im Profil, Deaktivieren der 2FA, neue Backup-Codes, Bestätigung sensibler Aktionen): 10 Versuche pro 15 Minuten. Vorläufige Passwörter müssen bei der ersten Anmeldung ersetzt werden.
 - **Gehärtete Sitzungen**: keine Sitzung vor der Anmeldung (Bots können die Festplatte nicht füllen), Cookies mit `HttpOnly`, `Secure`, `SameSite=Strict`, Neuerzeugung bei der Anmeldung, Abmeldung bei Inaktivität, an den Browser gebunden, „Meine anderen Geräte abmelden“ und „Alle abmelden“. Diese beiden Schaltflächen starten weder die Passwortbestätigung (15 Minuten) noch die Lebensdauer der Sitzung (48 Stunden) neu, und eine noch laufende Anfrage kann eine Abmeldung nicht mehr rückgängig machen. Die Verwaltung wird auf HTTPS gezwungen, sobald die Website es nutzt.
@@ -851,7 +915,7 @@ DeinNeuesPasswort2026
 
 Ersetze das Beispiel in der dritten Zeile durch dein eigenes neues Passwort (mindestens 10 Zeichen): Das Beispiel selbst wird abgelehnt.
 
-Melde dich innerhalb von 24 Stunden **mit dieser E-Mail-Adresse und diesem neuen Passwort an**: Das Passwort wird ersetzt, die Zwei-Faktor-Authentifizierung dieses Kontos deaktiviert, deine anderen Sitzungen werden beendet und die Datei wird automatisch gelöscht. Niemand sonst kann das auslösen (man müsste ihren Inhalt kennen); eine Datei ohne die erste Zeile oder mit einem Datum, das mehr als eine Stunde in der Zukunft liegt, wird abgelehnt und gelöscht.
+Melde dich innerhalb von 24 Stunden **mit dieser E-Mail-Adresse und diesem neuen Passwort an**: Das Passwort wird ersetzt, die Zwei-Faktor-Authentifizierung dieses Kontos deaktiviert, seine Passkeys werden gelöscht, deine anderen Sitzungen werden beendet und die Datei wird automatisch gelöscht. Niemand sonst kann das auslösen (man müsste ihren Inhalt kennen); eine Datei ohne die erste Zeile oder mit einem Datum, das mehr als eine Stunde in der Zukunft liegt, wird abgelehnt und gelöscht.
 
 **„Der Server ist stark ausgelastet“ bei jeder Anmeldung**: Erscheint die Meldung weiterhin, obwohl niemand deine Website angreift, ist vielleicht eine der Dateien `data/.login-N.lock` unbrauchbar: Lösche sie per FTP (Éclair legt sie neu an).
 
@@ -926,7 +990,7 @@ i18n/                    lesbare Quellen der Übersetzungen (kompiliert von tool
 tests/run.php            Unit-Tests + HTTP-Integration (einschließlich der Angriffe aus dem Sicherheitsaudit)
 tests/fake-ai.php        simulierte KI-Anbieter (Claude, ChatGPT, Bilder): Der Assistent wird ohne Schlüssel und ohne Kosten getestet
 tests/shop.php           Themes und Shop (Produktseiten, Stripe, PayPal, Revolut, JSON-LD, Merchant-Center-Feed)
-tests/mcp.php            MCP-Connector (OAuth, PKCE, Protokoll, Widerruf) und Wahl der KI
+tests/mcp.php            MCP-Connector (OAuth, PKCE, Protokoll, Widerruf, Rechte pro Verbindung, Design, Abschnitte, Struktur, Aktionsprotokoll) und Wahl der KI
 tests/design.php         Art Directions (Kontraste, CSS, Schriften, präparierte Einstellungen, KI) und Design-Score
 tests/ux.php             Bedienbarkeit von 1.11 (Rückgängig/Wiederholen, Bestätigungsfenster, Leiste des visuellen Modus, Mikroanimationen)
 tests/ai-visits.php      KI-Bots von 1.12 (Erkennung, Protokoll von index.php ohne IP, Obergrenze, Seite und Karte)
@@ -937,6 +1001,15 @@ tests/discover.php       Google Discover in 1.14 (bereit für Discover; AdSense-
 tests/usage.php          Website-Zwecke in 1.14 (Website-Typen, angepasstes Dashboard, Einstellung)
 tests/update.php         Update mit einem Klick (simulierter signierter Kanal: Signatur, präpariertes Archiv, Syntax, automatische und manuelle Rückkehr)
 tests/drive.php          Backups auf Google Drive (tests/fake-google.php: simuliertes OAuth und simuliertes Drive, Upload in Teilen, Wiederaufnahme)
+tests/webhooks.php       Ereignisse der Funktionen und Webhooks in 2.6 (tests/fake-hook.php: signierte Zustellung, interne Adressen abgelehnt, geplante Inhalte)
+tests/roles.php          Rolle Mitwirkender in 2.6 (nur Entwürfe, über den Editor, die API und die Medien)
+tests/share.php          teilbarer Vorschau-Link in 2.6 (gehashtes Token, 404 der Website, Limits, Header, Widerruf)
+tests/blocks.php         Präsentationsblöcke in 2.6 (Bereinigung, Ausgabe, CSS nur in die Seiten eingefügt, die sie verwenden)
+tests/audit.php          Audit der internen Links in 2.6 (defekte Links, verwaiste Seiten, doppelte Keyphrasen, Cache, Obergrenzen)
+tests/visits.php         Funktion Besuche in 2.6 (Einstiege von index.php ohne IP und ohne Cookie notiert, Quellen, Obergrenze)
+tests/local.php          Tätigkeit des lokalen Geschäfts in den strukturierten Daten
+tests/passkeys.php       Passkeys in 2.6 (simulierter Authenticator: Hinzufügen, Anmeldung, einmalige Challenge, Zähler, Versuchslimits)
+tests/search-console.php Funktion Google Search Console in 2.6 (tests/fake-gsc.php: simuliertes lokales Google, Schlüssel nie zurückgegeben, Cache, MCP-Werkzeug)
 tests/sec-*.php          Sicherheits-Regressionstests von 1.10.3
 tests/fixtures/          Referenz-Websites und Fingerabdruck ihrer öffentlichen Ausgabe (eine neue Version ändert kein einziges Byte der Website)
 tools/router.php         Router für den eingebauten PHP-Server (Entwicklung)
