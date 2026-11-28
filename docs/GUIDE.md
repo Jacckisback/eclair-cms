@@ -10,17 +10,18 @@ Tout ce qu'il faut savoir pour installer, utiliser, sécuriser et maintenir Écl
 
 1. [Installation](#installation)
 2. [Fonctionnalités en détail](#fonctionnalités-en-détail)
-3. [Utiliser Éclair au quotidien](#utiliser-éclair-au-quotidien)
+3. [Utiliser Éclair au quotidien](#utiliser-éclair-au-quotidien) (dont le [lien d'aperçu d'un brouillon](#faire-relire-un-brouillon-sans-créer-de-compte) et [Les trois rôles](#les-trois-rôles))
 4. [Mode Visuel](#mode-visuel)
 5. [Directions artistiques](#directions-artistiques) (dont les [Retouches en un clic](#retouches-en-un-clic), [Imagine ma direction avec l'IA](#imagine-ma-direction-avec-lia) et le [Score Design](#score-design))
 6. [Thèmes](#thèmes)
 7. [Boutique](#boutique)
 8. [Assistant IA](#assistant-ia) (dont [Créer une page avec l'IA](#créer-une-page-avec-lia), le [Planning éditorial](#planning-éditorial), l'[Ancien site](#ancien-site-wayback-machine), l'[Affiliation](#affiliation) et [Google Discover](#google-discover))
-9. [Connecteur MCP (Claude et ChatGPT)](#connecteur-mcp-claude-et-chatgpt)
-10. [Sécurité](#sécurité)
-11. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
-12. [Dépannage](#dépannage) (dont [Nginx](#nginx))
-13. [Pour les développeurs](#pour-les-développeurs)
+9. [Connecteur MCP (Claude et ChatGPT)](#connecteur-mcp-claude-et-chatgpt) (dont [Apparence, menus, catégories et redirections](#apparence-menus-catégories-et-redirections))
+10. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+11. [Sécurité](#sécurité)
+12. [Mettre à jour, sauvegarder, déménager](#mettre-à-jour-sauvegarder-déménager) (dont la [Mise à jour en un clic](#mise-à-jour-en-un-clic) et les [Sauvegardes sur Google Drive](#sauvegardes-sur-google-drive))
+13. [Dépannage](#dépannage) (dont [Nginx](#nginx))
+14. [Pour les développeurs](#pour-les-développeurs)
 
 ---
 
@@ -117,7 +118,7 @@ Le tableau de bord affiche une checklist « Premiers pas » : logo et couleur, p
 
 ### 🧩 Le reste
 
-Médiathèque (glisser-déposer, textes alternatifs, détection des images utilisées), menus en glisser-déposer (en-tête et pied de page), catégories « piliers » pour un cocon sémantique, recherche sur le site, formulaire de contact anti-spam **sans captcha** (champ piège, jeton, limites par réseau et par jour) avec boîte de réception, comptes administrateur et rédacteur, 6 thèmes et 12 directions artistiques avec aperçu en direct, mode sombre automatique, 6 polices système, couleur principale avec contraste WCAG garanti, administration en 7 langues (français, anglais, espagnol, allemand, italien, portugais, chinois), site public en 6 langues (fr, es, en, de, it, pt).
+Médiathèque (glisser-déposer, textes alternatifs, détection des images utilisées), menus en glisser-déposer (en-tête et pied de page), catégories « piliers » pour un cocon sémantique, recherche sur le site, formulaire de contact anti-spam **sans captcha** (champ piège, jeton, limites par réseau et par jour) avec boîte de réception, comptes administrateur, rédacteur et contributeur, lien d'aperçu partageable d'un brouillon, webhooks, 6 thèmes et 12 directions artistiques avec aperçu en direct, mode sombre automatique, 6 polices système, couleur principale avec contraste WCAG garanti, administration en 7 langues (français, anglais, espagnol, allemand, italien, portugais, chinois), site public en 6 langues (fr, es, en, de, it, pt).
 
 ---
 
@@ -146,10 +147,31 @@ Médiathèque (glisser-déposer, textes alternatifs, détection des images utili
 | Autoriser ou bloquer les IA | Réglages › IA & GEO |
 | Activer l'assistant IA | Réglages › Assistant IA |
 | Relier Google Search Console | Réglages › SEO |
+| Préciser mon activité (restaurant, plombier, coiffeur…) pour Google | Réglages › SEO › Adresse et horaires (commerce local) › **Activité** |
+| Faire relire un brouillon à quelqu'un qui n'a pas de compte | Éditeur › onglet Document › Aperçu › **Partager l'aperçu** |
+| Donner un accès « brouillons seulement » | Utilisateurs › rôle **Contributeur** |
+| Prévenir Make, Zapier ou n8n à chaque publication | Fonctions › **Webhooks** |
+| Changer l'apparence, un menu ou une redirection depuis Claude ou ChatGPT | [Connecteur MCP](#apparence-menus-catégories-et-redirections) |
 | Ajouter un lien au menu | Menus |
 | Rediriger une ancienne URL | Redirections |
 | Activer la double authentification | Mon profil › Double authentification |
 | Télécharger une sauvegarde | Sécurité › Sauvegarde |
+
+### Faire relire un brouillon sans créer de compte
+
+Ouvre le contenu dans l'éditeur, enregistre-le, puis dans l'onglet **Document › Aperçu** clique sur **Partager l'aperçu**. Éclair affiche un lien secret (`https://ton-site.fr/_eclair/preview/…`) : copie-le tout de suite avec **Copier**, il ne sera plus affiché ensuite. Il est valable 7 jours (la date est indiquée) et montre toujours la dernière version enregistrée, dans le thème du site, sous le bandeau « Aperçu : ce contenu n'est pas publié ». Un seul lien par contenu : en créer un nouveau annule le précédent, et **Révoquer** le coupe aussitôt. Une fois le contenu publié, le lien mène à sa page publique ; si le contenu est supprimé, il ne mène plus nulle part.
+
+La page d'aperçu n'est ni indexée ni mise en cache, et le lien ne donne accès à rien d'autre (ni autre brouillon, ni administration). Traite-le comme un mot de passe : toute personne qui l'a peut lire le brouillon. Il reste visible dans l'historique du navigateur de ton relecteur et dans les journaux d'accès de ton hébergeur. Les contributeurs ne peuvent pas créer de lien.
+
+### Les trois rôles
+
+| Rôle | Ce qu'il peut faire |
+|---|---|
+| **Administrateur** | Tout : réglages, apparence, comptes, sécurité, mises à jour, fonctions. |
+| **Rédacteur** | Écrire, publier, modifier et supprimer les contenus ; médias, catégories, menus, messages, redirections. |
+| **Contributeur** | Écrire et modifier des **brouillons**, envoyer des images. Il ne publie pas, ne programme pas, ne modifie ni ne supprime un contenu en ligne, ne change ni ne supprime une image, et ne voit ni les messages ni les réglages. |
+
+Le rôle se choisit dans **Utilisateurs**. Pour un contributeur, l'éditeur n'affiche pas le bouton **Publier**, et un contenu en ligne s'ouvre en lecture. La règle est appliquée par le site lui-même à chaque enregistrement, quel que soit le chemin (éditeur, assistant IA, connecteur MCP, fonctions) : ce n'est pas qu'un bouton masqué.
 
 Raccourcis de l'éditeur : `/` insérer un bloc · `Ctrl+S` enregistrer · `Ctrl+K` lien · `Ctrl+B` gras · `Ctrl+I` italique · `Entrée` nouveau paragraphe · `Maj+Entrée` retour à la ligne · `Ctrl+J` assistant IA · `Ctrl+Z` annuler · `Ctrl+Maj+Z` ou `Ctrl+Y` rétablir (`Cmd` sur Mac).
 
@@ -621,6 +643,46 @@ Dans **Réglages › Assistant IA › Dernières actions du connecteur**, tu ret
 
 ---
 
+## Webhooks (Make, Zapier, n8n)
+
+La fonction **Webhooks** prévient l'outil de ton choix quand ton site change : publier automatiquement un article sur tes réseaux, l'ajouter à ta lettre d'information, envoyer chaque message de contact à ton CRM…
+
+1. Dans **Fonctions**, ajoute **Webhooks**.
+2. Dans ton outil (Make : module *Webhooks › Custom webhook* ; Zapier : *Webhooks by Zapier › Catch Hook* ; n8n : nœud *Webhook*), crée une adresse de réception en `https://` et copie-la.
+3. Dans **Webhooks › Régler l'adresse**, colle-la et coche ce que tu veux recevoir : les **contenus** (publié, modifié, retiré, supprimé) et, si tu le veux, les **messages** du formulaire de contact. Cette seconde case envoie le nom, l'e-mail et le texte de chaque message à cette adresse : ne la coche que pour un outil que tu maîtrises.
+4. Clique sur **Envoyer un essai** : ton outil doit recevoir un événement `ping`.
+
+Chaque envoi est une requête `POST` en JSON :
+
+```json
+{
+  "event": "content.published",
+  "site": "https://ton-site.fr",
+  "sent": "2026-12-01T09:30:00+01:00",
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://ton-site.fr/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://ton-site.fr/media/…", "date": "…", "updated": "…", "category": "…" }
+}
+```
+
+| Événement | Quand |
+|---|---|
+| `content.published` | un contenu arrive en ligne (un article programmé : à son heure) |
+| `content.updated` | un contenu en ligne est modifié |
+| `content.unpublished` | un contenu en ligne repasse en brouillon |
+| `content.deleted` | un contenu en ligne est supprimé |
+| `message.received` | un message arrive par le formulaire de contact (`data` : `name`, `email`, `message`, `page`, `date`) |
+| `ping` | tu as cliqué sur « Envoyer un essai » |
+
+- **Ton site ne ralentit pas** : l'envoi part après la réponse au visiteur, une seule fois, 5 secondes au plus. Un échec est noté dans **Derniers envois**, il n'est pas retenté.
+- **Vérifie la signature** : l'en-tête `X-Eclair-Signature` vaut `sha256=` suivi du HMAC-SHA256 du corps avec la **clé de signature** affichée sur la page. Elle reste sur ton serveur, hors des sauvegardes ; **Nouvelle clé** remplace l'ancienne aussitôt.
+- **Adresse publique en `https://` seulement** : jamais ton propre serveur ni un réseau privé, et les redirections ne sont pas suivies.
+- Au plus 120 envois par heure ; un import en nombre (migration WordPress) ne déclenche rien.
+- Un article **programmé** est annoncé à son heure si la tâche planifiée des fonctions est appelée chaque heure (page Fonctions), sinon à la prochaine modification du site.
+
+Les développeurs peuvent écouter les mêmes événements dans leur propre fonction : voir le [contrat des fonctions](EXTENSION-CONTRACT.md).
+
+---
+
 ## Sécurité
 
 Éclair est conçu pour un environnement hostile (mutualisé, robots qui testent des mots de passe en permanence). Il a fait l'objet d'une revue de sécurité offensive (courses entre requêtes, force brute, redirections, injections, fichiers piégés) : chaque faille trouvée a été corrigée, puis l'attaque rejouée pour le prouver (`tests/run.php`).
@@ -652,7 +714,7 @@ Dans **Réglages › Assistant IA › Dernières actions du connecteur**, tu ret
 - **Images ré-encodées à l'envoi** (supprime les charges cachées et les données EXIF/GPS) ; GIF animés réécrits bloc par bloc ; toute image contenant du code est refusée ; 40 mégapixels maximum ; SVG refusés, aucun script ni liste de fichiers dans `/media`.
 
 **Administration**
-- **Adresse d'administration personnalisable** (moins de robots), rôles administrateur / rédacteur ; le bouton « Modifier » du site ne révèle pas cette adresse.
+- **Adresse d'administration personnalisable** (moins de robots), rôles administrateur / rédacteur / contributeur (voir [Les trois rôles](#les-trois-rôles)) ; le bouton « Modifier » du site ne révèle pas cette adresse.
 - **Sauvegardes Google Drive cloisonnées** : accès limité aux fichiers créés par Éclair, jeton chiffré et révocable, jamais inclus dans une sauvegarde ; connexion soumise à la confirmation du mot de passe et liée à la session de l'administrateur qui la lance : le code ne s'affiche que là, et seulement dans les 15 minutes qui suivent son lancement. La page Sécurité indique qui l'a connecté. Si ce compte est supprimé ou n'est plus administrateur, les sauvegardes s'arrêtent, la connexion est retirée et les administrateurs sont invités à la refaire.
 - **Assistant IA borné** : brouillons et propositions seulement, clés d'API chiffrées et exclues des sauvegardes, budget mensuel et quota quotidien (détails dans [Assistant IA](#sécurité-et-confidentialité)).
 - **Journaux bornés** (champs tronqués, 2 Mo au plus par journal) : impossible de les faire gonfler. Un journal plein devient le segment précédent (`*-1.php`) au lieu de perdre sa moitié la plus ancienne ; les e-mails et navigateurs enregistrés sont coupés à 100 caractères. Les échecs de connexion anonymes ont leur propre fichier, `data/logs/login-failures.php` : un afflux de tentatives ne chasse plus les vrais événements du journal de sécurité. La page Sécurité affiche les derniers vrais événements et les derniers échecs anonymes.
