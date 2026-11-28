@@ -128,8 +128,9 @@ Attivazione in 5 minuti e prezzi nel dettaglio: vedi la [guida, sezione Assisten
 
 Lavori già in Claude o ChatGPT? Collegali al tuo sito con il **connettore MCP** integrato: attivalo in Impostazioni › Assistente IA, incolla il suo indirizzo in Claude o ChatGPT, dai il tuo consenso. La tua IA legge il tuo sito, riceve il tuo profilo editoriale e le regole SEO e GEO di Éclair, scrive bozze e prepara modifiche alle tue pagine pubblicate, che verifichi nell’editor. **Il lavoro lo fa il tuo abbonamento: nessuna chiave API, nessun costo per il sito.**
 
+- **Pilota il sito, non solo i testi**: «Proponimi un nuovo aspetto, più caloroso», «Rifai il menu con i nostri quattro servizi», «Metti le FAQ prima del modulo». L’IA propone una **direzione artistica** (mai CSS: le impostazioni di Éclair, con i contrasti corretti dal sito), reimpagina le **sezioni** di una pagina, prepara **menu, categorie e reindirizzamenti**, e legge l’analisi SEO, GEO e Design di Éclair per sapere cosa migliorare. Ogni proposta si apre nella schermata di sempre, con l’anteprima in tempo reale: regoli, salvi.
 - **Nulla viene pubblicato né eliminato**: solo bozze e proposte, sei tu a pubblicare in Éclair.
-- **Accesso sotto il tuo controllo**: OAuth 2.1 con PKCE, consenso dato dopo l’accesso (autenticazione a due fattori compresa), accesso revocato in un clic, o automaticamente se cambi password.
+- **Accesso sotto il tuo controllo**: OAuth 2.1 con PKCE, consenso dato dopo l’accesso (autenticazione a due fattori compresa), accesso revocato in un clic, o automaticamente se cambi password. **Permessi separati per ogni app** (scrittura, aspetto, struttura del sito, pubblicazione), che spunti nella schermata di consenso, e un **registro** di tutto ciò che l’IA ha scritto o proposto.
 - **Leggero**: server MCP e autorizzazione stanno in meno di 25 KB di PHP, senza dipendenze.
 - **Anche nell’assistente integrato**, con le tue chiavi API di Claude e ChatGPT, scegli l’IA a ogni conversazione.
 
@@ -379,7 +380,9 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
 - **Installazione protetta**: una finestra di 2 ore, e l’indirizzo del sito verificato dal server stesso prima di qualsiasi reindirizzamento.
 - **Aggiornamenti firmati**: ogni versione viene annunciata con una firma Ed25519 del manutentore, verificata dal tuo sito prima di qualsiasi installazione; un repository GitHub violato non basta per introdurre codice nel tuo sito.
 - **Pagina Sicurezza**: controllo di integrità dei file, test di protezione delle cartelle, registro, backup in un clic o su Google Drive.
-- **Connettore MCP disattivato di default**: una volta attivato, OAuth 2.1 con PKCE, consenso dopo l’accesso, token salvati come hash e revocabili, nessuna pubblicazione né eliminazione possibile.
+- **Connettore MCP disattivato di default**: una volta attivato, OAuth 2.1 con PKCE, consenso dopo l’accesso, token salvati come hash e revocabili, permessi separati per ogni app, nessuna pubblicazione né eliminazione possibile.
+- **Tre ruoli**: amministratore, redattore e **collaboratore**, che scrive bozze senza poter mettere online né rimuovere nulla (regola applicata dal sito a ogni salvataggio, non solo nell’interfaccia).
+- **Link di anteprima di una bozza** per chi rilegge senza account: segreto, 7 giorni, revocabile, mai indicizzato né messo in cache; viene conservata solo l’impronta del token.
 
 > [!NOTE]
 > **Audit di sicurezza offensivo.** Race condition, brute force, reindirizzamenti, injection, file trappola: sono state trovate 17 vulnerabilità (2 gravi, 7 medie, 8 lievi), tutte corrette. I 13 scenari di attacco sono poi stati ripetuti sulla versione corretta: tutti neutralizzati. I test automatici (`php tests/run.php`) ne coprono gran parte.

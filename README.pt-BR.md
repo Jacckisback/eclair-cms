@@ -128,8 +128,9 @@ Ativação em 5 minutos e preços detalhados: veja o [guia, seção Assistente d
 
 Você já trabalha no Claude ou no ChatGPT? Conecte-os ao seu site com o **conector MCP** integrado: ative-o em Configurações › Assistente de IA, cole o endereço dele no Claude ou no ChatGPT e dê a sua autorização. A sua IA lê o seu site, recebe o seu perfil editorial e as regras de SEO e GEO do Éclair, escreve rascunhos e prepara alterações nas suas páginas publicadas, que você revisa no editor. **A sua assinatura faz o trabalho: sem chave de API e sem custo para o site.**
 
+- **Ela conduz o site, não só os textos**: “Proponha uma nova aparência, mais acolhedora”, “Refaça o menu com os nossos quatro serviços”, “Coloque o FAQ antes do formulário”. A IA propõe uma **direção de arte** (nunca CSS: os ajustes do Éclair, com os contrastes corrigidos pelo site), refaz o layout das **seções** de uma página, prepara **menus, categorias e redirecionamentos** e lê a análise de SEO, GEO e Design do Éclair para saber o que melhorar. Cada proposta abre na tela habitual, com a pré-visualização ao vivo: você ajusta e salva.
 - **Nada é publicado nem excluído**: só rascunhos e propostas, e é você quem publica no Éclair.
-- **Acesso sob o seu controle**: OAuth 2.1 com PKCE, autorização dada depois do login (autenticação em dois fatores incluída), acesso revogado com um clique, ou automaticamente se você trocar a senha.
+- **Acesso sob o seu controle**: OAuth 2.1 com PKCE, autorização dada depois do login (autenticação em dois fatores incluída), acesso revogado com um clique, ou automaticamente se você trocar a senha. **Permissões separadas por aplicativo** (redação, aparência, estrutura do site, publicação), que você marca na tela de autorização, e um **registro** de tudo o que a IA escreveu ou propôs.
 - **Leve**: o servidor MCP e a autorização cabem em menos de 25 KB de PHP, sem dependências.
 - **No assistente integrado também**, com as suas chaves de API do Claude e do ChatGPT, você escolhe a IA a cada conversa.
 
@@ -379,7 +380,9 @@ O Éclair foi feito para um ambiente hostil: hospedagem compartilhada e robôs t
 - **Instalação protegida**: uma janela de 2 horas, e o endereço do site verificado pelo próprio servidor antes de qualquer redirecionamento.
 - **Atualizações assinadas**: cada versão é anunciada com uma assinatura Ed25519 do mantenedor, verificada pelo seu site antes de qualquer instalação; um repositório do GitHub invadido não basta para enviar código ao seu site.
 - **Página Segurança**: verificação de integridade dos arquivos, teste de proteção das pastas, registro, backup em um clique ou no Google Drive.
-- **Conector MCP desativado por padrão**: depois de ativado, OAuth 2.1 com PKCE, autorização depois do login, tokens armazenados como hash e revogáveis, impossível publicar ou excluir.
+- **Conector MCP desativado por padrão**: depois de ativado, OAuth 2.1 com PKCE, autorização depois do login, tokens armazenados como hash e revogáveis, permissões separadas por aplicativo, impossível publicar ou excluir.
+- **Três papéis**: administrador, redator e **colaborador**, que escreve rascunhos sem poder colocar nada no ar nem retirar nada (regra aplicada pelo site a cada salvamento, não só na interface).
+- **Link de pré-visualização de um rascunho** para um revisor sem conta: secreto, 7 dias, revogável, nunca indexado nem guardado em cache; só o hash do token é guardado.
 
 > [!NOTE]
 > **Auditoria de segurança ofensiva.** Condições de corrida, força bruta, redirecionamentos, injeções, arquivos maliciosos: foram encontradas 17 falhas (2 graves, 7 médias, 8 leves), todas corrigidas. Depois, os 13 cenários de ataque foram repetidos na versão corrigida: todos neutralizados. Os testes automáticos (`php tests/run.php`) cobrem boa parte deles.
