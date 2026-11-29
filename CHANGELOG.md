@@ -2,7 +2,7 @@
 
 All notable changes to Éclair CMS are recorded here. Release notes for each version, with screenshots and upgrade instructions, are published on [GitHub Releases](https://github.com/Jacckisback/eclair-cms/releases).
 
-## 2.6.0 — unreleased
+## 2.6.0 — 2026-11-29
 
 **Your AI can now steer the whole site, not only write for it, and it still changes nothing without you.** Through the MCP connector, Claude or ChatGPT can propose a new look, rearrange the sections of a page, prepare menus, categories and redirects, and read Éclair's own analysis. Every one of these is a proposal that opens in the usual screen of the administration, where you check it and save it. This release also adds webhooks, a third role, a shareable preview link, and the precise business type in structured data. A site that turns none of this on behaves as in 2.5.0, and its public pages do not change by a byte.
 
