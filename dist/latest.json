@@ -1,8 +1,8 @@
 {
-    "payload": "{\"version\":\"2.5.0\",\"date\":\"2026-11-20\",\"url\":\"https://raw.githubusercontent.com/Jacckisback/eclair-cms/main/dist/eclair-cms-2.5.0.zip\",\"sha256\":\"42f6f89d13a45d34c8d7e2357f5cd66130292896626d2965da6115d92c63fb01\",\"size\":916763,\"php\":\"8.1\",\"notes\":\"https://github.com/Jacckisback/eclair-cms/releases/tag/2.5.0\"}",
-    "signature": "hBxatnnyuISa+Jj6tIh0g1bPcMXgY3Fh+g2bJkbsueQSSdes7KgT3b4j/htvQw9v9XyqBfn9FCf0s3h3MTMsCQ==",
+    "payload": "{\"version\":\"2.6.0\",\"date\":\"2026-11-29\",\"url\":\"https://raw.githubusercontent.com/Jacckisback/eclair-cms/main/dist/eclair-cms-2.6.0.zip\",\"sha256\":\"12370a97057cf392084f27d0d07f74c2a13cc372e825ec54fba6b8ddfbb988ca\",\"size\":1063920,\"php\":\"8.1\",\"notes\":\"https://github.com/Jacckisback/eclair-cms/releases/tag/2.6.0\"}",
+    "signature": "hUaW2kfB5xl6H/ZWe5R9Ttvs4fngQ6s0vtPZTgdfyC2ER+0fozhys8KEfm9k2zG5dYu16yJ0EAQJztfQPQsaBw==",
     "v2": {
-        "payload": "{\"version\":\"2.5.0\",\"serial\":1795203357,\"expires\":1810755357,\"date\":\"2026-11-20\",\"url\":\"https://raw.githubusercontent.com/Jacckisback/eclair-cms/main/dist/eclair-cms-2.5.0.zip\",\"sha256\":\"42f6f89d13a45d34c8d7e2357f5cd66130292896626d2965da6115d92c63fb01\",\"size\":916763,\"php\":\"8.1\",\"notes\":\"https://github.com/Jacckisback/eclair-cms/releases/tag/2.5.0\"}",
-        "signature": "F5c1xVZ/fg+Y5Kji+NhOWxnvVoRNxdwxI9s+YgrxKF5Ui2H+dyS17LeNl60PKrg33xmv0Vy2CVlQ7tNIpuuBCQ=="
+        "payload": "{\"version\":\"2.6.0\",\"serial\":1795939539,\"expires\":1811491539,\"date\":\"2026-11-29\",\"url\":\"https://raw.githubusercontent.com/Jacckisback/eclair-cms/main/dist/eclair-cms-2.6.0.zip\",\"sha256\":\"12370a97057cf392084f27d0d07f74c2a13cc372e825ec54fba6b8ddfbb988ca\",\"size\":1063920,\"php\":\"8.1\",\"notes\":\"https://github.com/Jacckisback/eclair-cms/releases/tag/2.6.0\"}",
+        "signature": "u4urTdtqLPOKjChJVu1nvnMNRQEh782AKth9X8A/HWhFRkksTfivZrYAWchSsHpSAVccQftcDKwPB+TIR9g/BQ=="
     }
 }
