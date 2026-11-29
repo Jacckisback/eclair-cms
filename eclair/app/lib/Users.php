@@ -10,7 +10,11 @@ defined('ECLAIR') || exit;
 /** Comptes (data/users.php). Rôles : « admin » (tout) et « editor » (contenus et médias). */
 final class Users
 {
-    public const ROLES = ['admin', 'editor'];
+    /**
+     * Administrateur : tout. Rédacteur : contenus (publication comprise), médias, catégories, menus, messages, redirections.
+     * Contributeur : écrit et modifie des brouillons, envoie des images ; ne met rien en ligne et ne retire rien (Auth, Content::save).
+     */
+    public const ROLES = ['admin', 'editor', 'contributor'];
 
     public static function all(): array
     {

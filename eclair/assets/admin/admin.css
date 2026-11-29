@@ -119,6 +119,8 @@ input[type=color]{width:3rem;height:2.5rem;padding:.2rem;border:1px solid var(--
 .grant li{display:flex;gap:.55rem;align-items:flex-start;margin:.45rem 0}
 .grant svg{width:1.1rem;height:1.1rem;flex:none;margin-top:.12rem;color:var(--ok)}
 .grant li.no svg{color:var(--bad)}
+.grant li.opt label{display:flex;gap:.55rem;align-items:flex-start;cursor:pointer}
+.grant li.opt input{width:1.1rem;height:1.1rem;flex:none;margin:.12rem 0 0;accent-color:var(--ok)}
 .auth-card .row .btn{flex:1}
 input.invalid{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
 .input-pair{display:flex;align-items:center;gap:.5rem}
@@ -181,6 +183,8 @@ input.invalid{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
 .notice.warn>span:first-child{color:var(--warn)}
 .notice.bad{background:var(--bad-soft);border-color:color-mix(in oklch,var(--bad) 28%,transparent)}
 .notice.bad>span:first-child{color:var(--bad)}
+/* Message qui cite une adresse ou un e-mail : jamais plus large que l'écran. */
+.notice p{min-width:0;overflow-wrap:anywhere}
 .notice p:last-child{margin:0}
 .notice a{font-weight:600}
 .notice a svg{width:.95em;height:.95em;vertical-align:-.12em;margin-left:.15em}
@@ -737,6 +741,12 @@ dialog.small{width:min(30rem,calc(100vw - 2rem))}
 .member-fields{display:flex;flex-direction:column;gap:.4rem;min-width:0}
 .member-fields .row>input{flex:1;min-width:8rem}
 .b-team .item-grid{grid-template-columns:1fr}
+/* Blocs de vitrine (témoignages, tarifs, étapes, chiffres clés, galerie) : champs d'un élément empilés, croix de suppression à côté */
+.b-testimonials .item-row,.b-pricing .item-row,.b-steps .item-row,.b-stats .item-row{display:grid;gap:.5rem;align-content:start;padding-right:2.6rem}
+.b-testimonials .sub-fields,.b-pricing .sub-fields{margin:0}
+.b-steps .item-grid{counter-reset:step}
+.b-steps .item-row::before{counter-increment:step;content:counter(step);position:absolute;right:.4rem;bottom:.45rem;width:1.85rem;text-align:center;color:var(--muted);font:700 var(--fs-3) var(--font)}
+.b-gallery .member-pic{border-radius:10px}
 .ai-prompt-title svg{width:1.3rem;height:1.3rem;color:var(--brand);flex:none}
 .side-pane>.row:first-child{margin-bottom:.8rem;gap:.4rem}
 #summary-add[hidden]+.ai-mini{display:none}
@@ -1018,3 +1028,33 @@ tr.leaving{animation:leave .22s var(--ease) forwards}
 .usage-state{font-size:var(--fs-2);color:var(--muted);line-height:1.35}
 .usage-state.ok{color:var(--ok)}
 .usage-state.warn{color:var(--warn)}
+
+/* Liens internes (audit du site) : compteurs, listes de constats */
+.audit-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.audit-tile{display:flex;flex-direction:column;gap:.2rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:inherit;text-decoration:none!important}
+a.audit-tile:hover{border-color:var(--brand)}
+.audit-tile b{font-size:var(--fs-7);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.audit-tile span{font-size:var(--fs-2);color:var(--muted);line-height:1.35}
+.audit-tile.bad b{color:var(--bad)}
+.audit-tile.warn b{color:var(--warn)}
+.audit-card>h2{margin-bottom:.35rem}
+.audit-card>p.muted{margin:0 0 .5rem;max-width:60rem;line-height:1.5}
+.audit-list{list-style:none;margin:0;padding:0}
+.audit-list>li{display:flex;align-items:flex-start;justify-content:space-between;gap:.4rem 1rem;flex-wrap:wrap;padding:.65rem 0;border-top:1px solid var(--line)}
+.audit-main{flex:1 1 18rem;min-width:0}
+.audit-title{font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+a.audit-title:hover{color:var(--brand)}
+.audit-main small{display:block;color:var(--muted);font-size:var(--fs-2);margin-top:.1rem;overflow-wrap:anywhere}
+.audit-main p{margin:.3rem 0 0}
+.audit-side{display:flex;align-items:center;gap:.4rem;flex:none}
+.audit-links{list-style:none;margin:.35rem 0 0;padding:0;display:grid;gap:.3rem;font-size:var(--fs-3)}
+.audit-links li{overflow-wrap:anywhere}
+.audit-links span{color:var(--muted)}
+.audit-links code{overflow-wrap:anywhere;white-space:normal}
+.audit-more>summary,.audit-fold>summary{cursor:pointer;font-weight:650}
+.audit-more>summary{color:var(--brand);font-size:var(--fs-3);padding:.6rem 0;border-top:1px solid var(--line)}
+.audit-fold>summary{font-size:var(--fs-5)}
+.audit-fold>summary .count-of{font-weight:500;color:var(--muted);font-size:var(--fs-3);margin-left:.5rem;font-variant-numeric:tabular-nums}
+.audit-fold[open]>summary{margin-bottom:.5rem}
+.audit-table td:not(:first-child),.audit-table th:not(:first-child){width:5rem;font-variant-numeric:tabular-nums}
+@media (max-width:720px){.audit-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-table td:not(:first-child),.audit-table th:not(:first-child){width:3.6rem;padding-left:.3rem;padding-right:.3rem}}

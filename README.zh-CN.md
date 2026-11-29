@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip"><img src="https://img.shields.io/badge/download-v2.5.0-5b3cbc?style=for-the-badge" alt="下载 Éclair 2.5.0"></a>
+  <a href="https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip"><img src="https://img.shields.io/badge/download-v2.6.0-5b3cbc?style=for-the-badge" alt="下载 Éclair 2.6.0"></a>
   <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.1 及以上">
   <img src="https://img.shields.io/badge/Lighthouse-100-0cce6b?style=for-the-badge&logo=lighthouse&logoColor=white" alt="Lighthouse 100">
   <img src="https://img.shields.io/badge/database-none-14122b?style=for-the-badge" alt="无需数据库">
@@ -59,15 +59,15 @@ WordPress 无所不能，但它需要数据库，需要插件来做 SEO、安全
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ 默认安全</h3>
-      双重认证、防暴力破解、严格的安全响应头、内容过滤。<b>经过一次攻击性安全审计</b>，发现的漏洞已全部修复。
+      双重认证、<b>通行密钥</b>（Passkey）、防暴力破解、严格的安全响应头、内容过滤。<b>经过一次攻击性安全审计</b>，发现的漏洞已全部修复。
     </td>
     <td width="33%" valign="top">
       <h3>🪶 超轻量</h3>
-      无需数据库：内容保存在受保护的文件中。安装包仅 <b>895 KB</b>，零依赖，公开网站零 Cookie。
+      无需数据库：内容保存在受保护的文件中。安装包仅 <b>1,039 KB</b>，零依赖，公开网站零 Cookie。
     </td>
     <td width="33%" valign="top">
       <h3>😊 简单易用</h3>
-      4 个问题完成引导式安装，输入 <code>/</code> 即可插入区块，也可切换到<b>可视化模式</b>（页面所见即所得），附带入门清单。后台支持<b>7 种语言</b>（含简体中文），网站前台支持 6 种语言（暂不支持中文）。
+      4 个问题完成引导式安装，输入 <code>/</code> 即可插入区块，也可切换到<b>可视化模式</b>（页面所见即所得），还有展示区块（客户评价、价格方案、画廊），附带入门清单。后台支持<b>7 种语言</b>（含简体中文），网站前台支持 6 种语言（暂不支持中文）。
     </td>
   </tr>
 </table>
@@ -128,9 +128,10 @@ WordPress 无所不能，但它需要数据库，需要插件来做 SEO、安全
 
 你已经在用 Claude 或 ChatGPT 工作了？用内置的 **MCP 连接器**把它们接入你的网站：在 设置 › AI 助手 中启用它，把它的地址粘贴到 Claude 或 ChatGPT 中，再确认授权。你的 AI 会读取你的网站，获取你的编辑风格档案以及 Éclair 的 SEO 和 GEO 规则，撰写草稿，并为你已发布的页面准备修改，供你在编辑器中核对。**你的订阅负责干活：无需 API 密钥，网站零成本。**
 
+- **它能驾驭整个网站，而不只是文字**：“给我建议一个更温暖的新外观”“用我们的四项服务重做菜单”“把 FAQ 放到表单前面”。AI 会建议一套**艺术风格**（从不编写 CSS：只用 Éclair 的设置，对比度由网站修正），重新编排页面的**版块**，准备**菜单、分类和重定向**，并读取 Éclair 的 SEO、GEO 和设计分析，了解该改进什么。每条建议都会在平常的页面中打开，并带有实时预览：你调整，你保存。
 - **任何内容都不会被发布或删除**：只有草稿和修改建议，发布由你在 Éclair 中完成。
-- **访问由你掌控**：采用带 PKCE 的 OAuth 2.1，登录（含双重认证）后才由你授权，一键即可撤销访问，修改密码时也会自动撤销。
-- **轻量**：MCP 服务器和授权功能加起来不到 25 KB 的 PHP 代码，零依赖。
+- **访问由你掌控**：采用带 PKCE 的 OAuth 2.1，登录（含双重认证）后才由你授权，一键即可撤销访问，修改密码时也会自动撤销。**每个应用的权限各自分开**（撰写、外观、网站结构、发布），由你在授权页面上勾选，还有一份**日志**，记录 AI 撰写或建议过的一切。
+- **轻量**：MCP 服务器和授权功能加起来不到 100 KB 的 PHP 代码，零依赖。
 - **内置助手中也能用**：使用你的 Claude 和 ChatGPT API 密钥，每次对话都可以选择 AI。
 
 3 分钟即可完成设置，支持的订阅方案请见[指南中的 MCP 连接器章节](docs/GUIDE.zh-CN.md#mcp-连接器claude-与-chatgpt)。
@@ -276,12 +277,12 @@ npx skills@latest add Jacckisback/eclair-cms
 |---|---|---|
 | **安装** | 先创建 MySQL 数据库，再运行安装向导 | ✅ 上传文件夹，回答 4 个问题 |
 | **数据库** | 必须使用 MySQL | ✅ 无需（受保护的文件） |
-| **安装包大小** | ≈ 35 MB[^wp] | ✅ 895 KB |
+| **安装包大小** | ≈ 35 MB[^wp] | ✅ 1,039 KB |
 | **SEO、站点地图、结构化数据** | 需要安装并维护插件 | ✅ 内置 |
 | **GEO：llms.txt、Markdown、AI 爬虫** | 依赖插件，很少完整 | ✅ 内置 |
 | **公开页面** | 每次访问都重新生成，除非安装缓存插件 | ✅ 从静态缓存直接输出 |
 | **公开网站上的 Cookie** | 往往很多 | ✅ 没有 |
-| **双重认证、防暴力破解** | 需要插件 | ✅ 内置 |
+| **双重认证、通行密钥、防暴力破解** | 需要插件 | ✅ 内置 |
 | **插件更新** | 频繁，是安全漏洞的头号来源 | ✅ 没有插件需要更新 |
 | **自动备份** | 需要安装插件（UpdraftPlus……） | ✅ 内置：每天或每周备份到 Google Drive，也可直接下载 |
 | **AI 助手（写作、配图）** | 依赖插件，往往还要订阅 | ✅ 内置：Claude 或 ChatGPT，使用你自己的密钥 |
@@ -325,6 +326,8 @@ npx skills@latest add Jacckisback/eclair-cms
         <li><b>Google Discover</b>：检查文章是否“为 Discover 做好准备”（大图、标题、作者），用 Google Trends 的今日趋势寻找选题，并只在文章中展示合规的 AdSense 广告（同意消息、<code>ads.txt</code>、“广告”标签）。</li>
         <li><b>网站用途</b>：媒体、联盟推广、要重启的旧网站、展示网站或博客……仪表板会优先显示你这种用途的工具。</li>
         <li><b>IndexNow</b>：每次发布都会通知 Bing 及其他兼容的搜索引擎。</li>
+        <li><b>Google Search Console</b>：在后台查看你的搜索查询、点击次数和排名，以及“触手可及”的查询（排在第 5 至 20 位），你的 AI 也能读取。</li>
+        <li><b>内部链接</b>：全站审查，找出失效链接、孤立页面和重复的关键词。</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -334,6 +337,7 @@ npx skills@latest add Jacckisback/eclair-cms
         <li><b>每个页面都有 Markdown 版本</b>：在任意网址后加上 <code>.md</code> 即可。</li>
         <li><b>一键设置 AI 爬虫策略</b>：开放、仅限引用或关闭，覆盖 30 个爬虫（GPTBot、ClaudeBot、PerplexityBot……）。</li>
         <li><b>AI 机器人</b>：哪些 AI 在读你的页面、读了哪些、用途是什么（回答提问、建立索引、训练），不记录 IP，也不使用 Cookie。</li>
+        <li><b>访问</b>：你的访客从哪里来，其中有多少来自 ChatGPT、Perplexity 或 Claude，不记录 IP，也不使用 Cookie。</li>
         <li>文章开头的<b>要点区块</b>（后台中名为“核心要点”）：AI 最爱引用的摘要。</li>
         <li><b>GEO 评分</b>：FAQ、问句式小标题、具体数据、信息来源、明确的作者（E-E-A-T）……</li>
       </ul>
@@ -373,13 +377,15 @@ npx skills@latest add Jacckisback/eclair-cms
 Éclair 为恶劣环境而设计：共享主机，以及全天候尝试破解密码的机器人。
 
 - **没有数据库**，因此不存在 SQL 注入。数据文件有双重保护（`.htaccess` 和一行 `<?php exit; ?>`），权限私有，并以原子方式写入。
-- **加固的登录**：密码使用 Argon2id 哈希，按网络和账户分别限流（攻击者永远无法把你常用的设备锁在门外），支持带恢复码的**双重认证**。
+- **加固的登录**：密码使用 Argon2id 哈希，按网络和账户分别限流（攻击者永远无法把你常用的设备锁在门外），支持带恢复码的**双重认证**，以及**通行密钥**（Passkey）：无需密码，用指纹或安全密钥即可登录。
 - **敏感操作需再次输入密码**，临时密码必须修改，会话时间短且可随时撤销。
 - **公开网站全面防护**：严格的 Content-Security-Policy，基于白名单的内容过滤，没有开放重定向，图片重新编码。
 - **受保护的安装过程**：2 小时安装时限，并且在任何重定向之前由服务器自行验证网站地址。
 - **签名更新**：每个版本发布时都附有维护者的 Ed25519 签名，你的网站在安装前会先验证签名；即使 GitHub 仓库被入侵，也无法把代码推送到你的网站。
 - **安全页面**：文件完整性检查、目录保护测试、安全日志、一键备份或备份到 Google Drive。
-- **MCP 连接器默认关闭**：启用后，采用带 PKCE 的 OAuth 2.1，须登录后授权，令牌经过哈希处理且可撤销，无法发布或删除任何内容。
+- **MCP 连接器默认关闭**：启用后，采用带 PKCE 的 OAuth 2.1，须登录后授权，令牌经过哈希处理且可撤销，每个应用的权限各自分开，无法发布或删除任何内容。
+- **三种角色**：管理员、编辑和**投稿者**，投稿者撰写草稿，但不能让任何内容上线或下线（这条规则由网站在每次保存时执行，而不只是在界面上）。
+- **草稿预览链接**，供没有账户的审阅者使用：私密、7 天有效、可撤销，绝不会被索引或缓存；只保存令牌的哈希值。
 
 > [!NOTE]
 > **攻击性安全审计。** 竞态条件、暴力破解、重定向、注入、恶意文件：共发现 17 个漏洞（2 个高危、7 个中危、8 个低危），已全部修复。随后在修复后的版本上重放了 13 个攻击场景：全部被成功拦截。自动化测试（`php tests/run.php`）覆盖了其中的大部分。
@@ -392,7 +398,7 @@ npx skills@latest add Jacckisback/eclair-cms
   <img src="docs/images/zh-CN/install.webp" alt="三步完成安装：上传文件夹，回答四个问题，网站上线" width="100%">
 </p>
 
-1. **下载**安装包 [`eclair-cms-2.5.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip)（895 KB）并解压。
+1. **下载**安装包 [`eclair-cms-2.6.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip)（1,039 KB）并解压。
 2. **把 `eclair` 文件夹里的内容上传**到主机的公开目录（`public_html`、`www`……），包括隐藏的 `.htaccess` 文件。
 3. **打开你的网站地址**：安装向导随即启动。回答四个问题，撒一把彩纸，网站就带着第一批页面上线了。
 
@@ -420,7 +426,7 @@ PHP 8.1+，不依赖框架，也不需要 Composer：`eclair/app/lib/` 中是简
 
 ```bash
 PHP_CLI_SERVER_WORKERS=4 php -S localhost:8000 -t eclair tools/router.php   # 开发服务器
-php tests/run.php                                                           # 609 项单元与 HTTP 检查
+php tests/run.php                                                           # 2342 项单元与 HTTP 检查
 php tools/build.php                                                         # 生成可发布的安装包
 ```
 

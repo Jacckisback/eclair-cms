@@ -1,0 +1,35 @@
+{
+  "schema": "eclair-extension/1",
+  "id": "webhooks",
+  "name": "Webhooks",
+  "version": "2.6.0",
+  "description": "Prévient l'outil de ton choix (Make, Zapier, n8n, ton propre script) quand un contenu est publié, modifié ou retiré, ou quand un message arrive par le formulaire de contact : un envoi signé vers une adresse https, après la réponse au visiteur.",
+  "requires": { "eclair": ">=2.0.0", "php": ">=8.1" },
+  "provides": ["webhooks"],
+  "entry": "extension.php",
+  "routes": {
+    "public": [],
+    "admin": [
+      { "method": "GET", "path": "", "handler": "page", "right": "settings" },
+      { "method": "POST", "path": "/test", "handler": "test", "right": "settings" },
+      { "method": "POST", "path": "/secret", "handler": "renew", "right": "settings" }
+    ]
+  },
+  "nav": [{ "label": "Webhooks", "path": "", "icon": "link", "right": "settings" }],
+  "settings": [
+    { "key": "url", "type": "url", "label": "Adresse du webhook (https://…)", "max": 500 },
+    { "key": "content", "type": "bool", "label": "Prévenir quand un contenu est publié, modifié, retiré ou supprimé", "default": true },
+    { "key": "messages", "type": "bool", "label": "Prévenir à chaque message du formulaire de contact (nom, e-mail et message sont alors envoyés à cette adresse)", "default": false }
+  ],
+  "events": [
+    { "on": "content.published", "handler": "event" },
+    { "on": "content.updated", "handler": "event" },
+    { "on": "content.unpublished", "handler": "event" },
+    { "on": "content.deleted", "handler": "event" },
+    { "on": "content.scheduled", "handler": "event" },
+    { "on": "message.received", "handler": "event" }
+  ],
+  "tasks": [{ "handler": "tick", "every": 3600 }],
+  "data": { "schema": 1 },
+  "provenance": { "source": "Éclair CMS (fonction livrée avec le noyau)", "license": "AGPL-3.0-only" }
+}

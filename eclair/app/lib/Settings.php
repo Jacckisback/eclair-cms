@@ -51,6 +51,8 @@ final class Settings
             'google' => '',
             'bing' => '',
             'entity' => 'Organization',
+            // Activité précise d'un commerce local (Seo::BUSINESSES) ; vide : « LocalBusiness ».
+            'business' => '',
             'entity_name' => '',
             'phone' => '',
             'email' => '',

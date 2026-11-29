@@ -62,6 +62,13 @@ $mode = $v['mode'];
         <li><?= Icons::svg('check') ?><?= e(t('Lire tes pages, articles, produits et ta médiathèque')) ?></li>
         <li><?= Icons::svg('check') ?><?= e(t('Créer des brouillons et modifier tes brouillons')) ?></li>
         <li><?= Icons::svg('check') ?><?= e(t('Proposer des modifications de tes contenus publiés, que tu vérifies et enregistres')) ?></li>
+        <?php if (!empty($v['functions'])): ?><li><?= Icons::svg('check') ?><?= e(t('Utiliser les outils des fonctions actives : {list}', ['list' => implode(', ', $v['functions'])])) ?></li><?php endif ?>
+        <?php // Droits facultatifs : la personne décoche ce qu'elle ne veut pas confier à cette application. Toujours des propositions. ?>
+        <?php foreach ($v['rights'] ?? [] as $right): ?>
+        <li class="opt"><label><input type="checkbox" name="right_<?= e($right) ?>" value="1" checked>
+          <span><?= e($right === 'design' ? t('Proposer une nouvelle apparence (couleurs, police, mises en page), que tu vois en aperçu et enregistres')
+              : t('Proposer des menus, des catégories et des redirections, que tu vérifies et enregistres')) ?></span></label></li>
+        <?php endforeach ?>
         <?php if (!empty($v['publish'])): ?>
         <li><?= Icons::svg('alert') ?><strong><?= e(t('Publier sans toi les articles qu’elle rédige : {n} par 24 heures au plus', ['n' => (int) $v['publish']])) ?></strong></li>
         <li class="no"><?= Icons::svg('ban') ?><?= e(t('Jamais publier une page ou un produit, supprimer, ni toucher aux réglages et aux comptes')) ?></li>

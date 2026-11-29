@@ -83,6 +83,10 @@ final class Usage
             'posts' => ['pen', t('Articles'), t('{n} publiés', ['n' => $stats['posts']]), admin_url('content?type=post'), ''],
             'drafts' => ['file', t('Brouillons'), $stats['drafts'] ? t('{n} à relire', ['n' => $stats['drafts']]) : t('Aucun'), admin_url('content?status=draft'), $stats['drafts'] ? 'warn' : ''],
         ];
+        // Compte sans accès aux messages (contributeur) : ni leur nombre ni le lien.
+        if (!Auth::allows($user, 'messages')) {
+            unset($tiles['messages']);
+        }
         if ($ai !== null) {
             $tiles['bots'] = ['bot', t('Robots IA'), t('{n} visites en 30 jours', ['n' => $ai['total']]), admin_url('x/ai-visits'), ''];
         }

@@ -39,12 +39,17 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
     <?php endif ?>
     <button class="btn btn-sm" type="button" id="btn-preview"><?= Icons::svg('eye') ?><span><?= e(t('Aperçu')) ?></span></button>
     <button class="btn btn-sm" type="button" id="btn-save"><?= e(t('Enregistrer')) ?></button>
-    <button class="btn btn-primary btn-sm" type="button" id="btn-publish"><?= e(t('Publier')) ?></button>
+    <button class="btn btn-primary btn-sm" type="button" id="btn-publish"<?= empty($v['canPublish']) ? ' hidden' : '' ?>><?= e(t('Publier')) ?></button>
     <button class="btn btn-sm side-toggle btn-icon" type="button" id="btn-side" aria-label="<?= e(t('Réglages')) ?>"><?= Icons::svg('panel') ?></button>
   </header>
 
   <div class="canvas">
     <div class="doc">
+      <?php if (empty($v['canPublish'])): ?>
+        <div class="notice" role="status"><span><?= Icons::svg('info') ?></span><p><?= e(($v['item']['status'] ?? 'draft') === 'draft'
+          ? t('Ton rôle de contributeur te permet d’écrire et d’enregistrer ce brouillon. Une personne habilitée le publiera.')
+          : t('Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.')) ?></p></div>
+      <?php endif ?>
       <?php if ($v['compose']): ?>
       <details class="card compose" open>
         <summary><?= Icons::svg('spark') ?><?= e(t('Créer avec l’IA')) ?></summary>
@@ -144,9 +149,9 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
       <div class="side-section">
         <h3><?= e(t('Publication')) ?></h3>
         <label class="field"><span class="label"><?= e(t('Statut')) ?></span>
-          <select id="f-status"><option value="draft"><?= e(t('Brouillon')) ?></option><option value="published"><?= e(t('Publié')) ?></option></select></label>
+          <select id="f-status"<?= empty($v['canPublish']) ? ' disabled' : '' ?>><option value="draft"><?= e(t('Brouillon')) ?></option><option value="published"><?= e(t('Publié')) ?></option></select></label>
         <label class="field"><span class="label"><?= e(t('Date de publication')) ?></span>
-          <input type="datetime-local" id="f-date">
+          <input type="datetime-local" id="f-date"<?= empty($v['canPublish']) ? ' disabled' : '' ?>>
           <span class="hint"><?= e(t('Laisse vide pour « maintenant ». Une date future programme la publication.')) ?> <?= e(t('Heure du site : {tz}.', ['tz' => date_default_timezone_get()])) ?></span></label>
       </div>
       <div class="side-section">
@@ -159,7 +164,7 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
       <div class="side-section">
         <h3><?= e(t('Classement')) ?></h3>
         <label class="field"><span class="label"><?= e(t('Catégorie')) ?></span><select id="f-category"></select>
-          <span class="hint"><a href="<?= e(admin_url('categories')) ?>"><?= e(t('Gérer les catégories')) ?></a></span></label>
+          <span class="hint"><?php if (\Eclair\Auth::can('categories')): ?><a href="<?= e(admin_url('categories')) ?>"><?= e(t('Gérer les catégories')) ?></a><?php endif ?></span></label>
         <?php if ($isPost): ?>
         <div class="field"><span class="label"><?= e(t('Image à la une')) ?></span>
           <div class="picker-preview" id="f-image-preview"></div>
@@ -185,6 +190,16 @@ $symbol = Shop::CURRENCIES[Shop::currency()];
         <?php endif ?>
         <label class="field"><span class="label"><?= e(t('Sommaire')) ?></span>
           <select id="f-toc"><option value="auto"><?= e(t('Automatique (articles de 3 intertitres et plus)')) ?></option><option value="on"><?= e(t('Toujours')) ?></option><option value="off"><?= e(t('Jamais')) ?></option></select></label>
+      </div>
+      <div class="side-section" id="share" hidden>
+        <h3><?= e(t('Aperçu')) ?></h3>
+        <p class="hint"><?= e(t('Lien secret valable 7 jours : il montre la version enregistrée de ce contenu, sans compte. Un nouveau lien remplace l’ancien.')) ?></p>
+        <p class="input-group" hidden><input type="text" id="share-url" readonly aria-label="<?= e(t('Adresse (URL)')) ?>"><button class="btn" type="button" id="share-copy" data-copy><?= e(t('Copier')) ?></button></p>
+        <p class="small" id="share-until" role="status"></p>
+        <div class="row">
+          <button class="btn btn-sm" type="button" id="share-new"><?= Icons::svg('link') ?><?= e(t('Partager l’aperçu')) ?></button>
+          <button class="btn btn-sm btn-danger" type="button" id="share-off" hidden><?= e(t('Révoquer')) ?></button>
+        </div>
       </div>
       <div class="side-section side-actions">
         <button class="btn btn-sm" type="button" id="btn-revisions"><?= Icons::svg('clock') ?><?= e(t('Historique des versions')) ?></button>

@@ -232,14 +232,15 @@ foreach ($it as $file) {
         continue;
     }
     $code = str_ends_with((string) $file, '.gz') ? (string) gzdecode((string) file_get_contents((string) $file)) : (string) file_get_contents((string) $file);
-    // Commentaires retirés (ils peuvent citer ces noms) ; type de retour null, true ou false seul (PHP 8.2+), constante
-    // cURL de PHP 8.2 utilisée directement.
+    // Commentaires retirés (ils peuvent citer ces noms) ; type de retour null, true ou false seul (PHP 8.2+), fonction
+    // fléchée au type de retour never (erreur de compilation en PHP 8.1), constante cURL de PHP 8.2 utilisée directement.
     $code = implode('', array_map(static fn ($t): string => is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t, token_get_all($code)));
-    if (preg_match('~(function|fn)\b[^;{]*\)\s*:\s*\??(null|true|false)\s*(\{|=>)~', $code) || preg_match('~(?<![\'"])\bCURLOPT_XFERINFOFUNCTION\b(?![\'"])~', $code)) {
+    if (preg_match('~(function|fn)\b[^;{]*\)\s*:\s*\??(null|true|false)\s*(\{|=>)~', $code) || preg_match('~\bfn\b[^;{]*\)\s*:\s*never\s*=>~', $code)
+        || preg_match('~(?<![\'"])\bCURLOPT_XFERINFOFUNCTION\b(?![\'"])~', $code)) {
         $php81[] = substr((string) $file, strlen(ECLAIR_ROOT) + 1);
     }
 }
-check('aucun type de retour null/true/false seul ni CURLOPT_XFERINFOFUNCTION direct (PHP 8.2+)', $php81 === [], implode(', ', $php81));
+check('aucun type de retour null/true/false seul, aucune fonction fléchée « never », ni CURLOPT_XFERINFOFUNCTION direct (PHP 8.2+)', $php81 === [], implode(', ', $php81));
 
 // Chaque expression régulière écrite en toutes lettres dans un appel preg_*() doit compiler : une expression invalide ne
 // casse rien de visible (preg_match renvoie false) mais remplit le journal d'erreurs à chaque appel (2.0.0, Site.php).
@@ -759,8 +760,10 @@ require __DIR__ . '/ai.php';
 require __DIR__ . '/shop.php';
 require __DIR__ . '/mcp.php';
 require __DIR__ . '/design.php';
+require __DIR__ . '/blocks.php';
 require __DIR__ . '/ux.php';
 require __DIR__ . '/ai-visits.php';
+require __DIR__ . '/visits.php';
 require __DIR__ . '/plan.php';
 require __DIR__ . '/wayback.php';
 require __DIR__ . '/affiliate.php';
@@ -771,6 +774,10 @@ require __DIR__ . '/transition.php';
 require __DIR__ . '/themes.php';
 require __DIR__ . '/skills.php';
 require __DIR__ . '/hardening.php';
+require __DIR__ . '/webhooks.php';
+require __DIR__ . '/search-console.php';
+require __DIR__ . '/local.php';
+require __DIR__ . '/roles.php';
 require __DIR__ . '/extensions.php';
 require __DIR__ . '/routing.php';
 require __DIR__ . '/wordpress.php';
@@ -784,7 +791,10 @@ require __DIR__ . '/sec-A.php';
 require __DIR__ . '/sec-review.php';
 require __DIR__ . '/sec-r2-a.php';
 require __DIR__ . '/sec-r2-b.php';
+require __DIR__ . '/passkeys.php';
 require __DIR__ . '/index-lite.php';
+require __DIR__ . '/share.php';
+require __DIR__ . '/audit.php';
 
 exec('rm -rf ' . escapeshellarg(ECLAIR_DATA));
 echo "\n" . ($failed ? '❌ ' . count($failed) . ' échec(s), ' : '✅ ') . $passed . " vérifications réussies\n";

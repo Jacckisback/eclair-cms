@@ -10,8 +10,16 @@ $labels = ['main' => t('Menu principal (en-tête)'), 'footer' => t('Menu du pied
 ?>
 <div class="page-narrow">
   <div class="topbar"><div><h1><?= e(t('Menus')) ?></h1><p><?= e(t('Choisis les liens affichés dans l’en-tête et le pied de page. Glisse-dépose ou utilise les flèches pour réordonner.')) ?></p></div></div>
+  <?php if (!empty($v['proposed'])): ?>
+    <div class="notice" role="status"><span><?= Icons::svg('sparkle') ?></span><p><?= e(t('{app} propose de nouveaux liens pour le menu « {menu} », affichés ci-dessous. Vérifie-les, réordonne si besoin, puis enregistre pour les appliquer. Rien n’a changé sur ton site.',
+      ['app' => $v['proposed']['client'] !== '' ? $v['proposed']['client'] : t('Ton IA'), 'menu' => $labels[$v['proposed']['data']['name']] ?? ''])) ?>
+      <a href="<?= e(admin_url('menus')) ?>"><?= e(t('Ignorer cette proposition')) ?></a></p></div>
+  <?php elseif (!empty($v['gone'])): ?>
+    <div class="notice warn"><span><?= Icons::svg('alert') ?></span><p><?= e(t('Cette proposition n’existe plus : elle a déjà été traitée, ou elle a plus de 14 jours.')) ?></p></div>
+  <?php endif ?>
   <form method="post" action="<?= e(admin_url('menus')) ?>" id="menus-form">
     <?= Security::csrfField() ?>
+    <?php if (!empty($v['proposed'])): ?><input type="hidden" name="proposal" value="<?= e($v['proposed']['id']) ?>"><?php endif ?>
     <input type="hidden" name="menus" id="menus-json">
     <?php foreach ($v['menus'] as $name => $items): ?>
       <section class="card" data-menu="<?= e($name) ?>">

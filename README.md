@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip"><img src="https://img.shields.io/badge/t%C3%A9l%C3%A9charger-v2.5.0-5b3cbc?style=for-the-badge" alt="Télécharger Éclair 2.5.0"></a>
+  <a href="https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip"><img src="https://img.shields.io/badge/t%C3%A9l%C3%A9charger-v2.6.0-5b3cbc?style=for-the-badge" alt="Télécharger Éclair 2.6.0"></a>
   <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.1 ou plus">
   <img src="https://img.shields.io/badge/Lighthouse-100-0cce6b?style=for-the-badge&logo=lighthouse&logoColor=white" alt="Lighthouse 100">
   <img src="https://img.shields.io/badge/base_de_donn%C3%A9es-aucune-14122b?style=for-the-badge" alt="Aucune base de données">
@@ -59,15 +59,15 @@ WordPress sait tout faire, mais il lui faut une base de données, des extensions
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Sécurisé par défaut</h3>
-      Double authentification, anti-bruteforce, en-têtes stricts, contenus assainis. <b>Une revue de sécurité offensive</b>, toutes les failles corrigées.
+      Double authentification, <b>clés d'accès</b> (passkeys), anti-bruteforce, en-têtes stricts, contenus assainis. <b>Une revue de sécurité offensive</b>, toutes les failles corrigées.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultra léger</h3>
-      Aucune base de données : tes contenus sont des fichiers protégés. Une archive de <b>895 Ko</b>, zéro dépendance, zéro cookie sur le site public.
+      Aucune base de données : tes contenus sont des fichiers protégés. Une archive de <b>1 039 Ko</b>, zéro dépendance, zéro cookie sur le site public.
     </td>
     <td width="33%" valign="top">
       <h3>😊 Simple comme bonjour</h3>
-      Installation guidée en 4 questions, éditeur de blocs avec <code>/</code> ou <b>mode Visuel</b> (la page telle qu'elle s'affiche), checklist de démarrage. Administration en <b>7 langues</b>, site en 6 langues.
+      Installation guidée en 4 questions, éditeur de blocs avec <code>/</code> ou <b>mode Visuel</b> (la page telle qu'elle s'affiche), blocs de vitrine (témoignages, tarifs, galerie), checklist de démarrage. Administration en <b>7 langues</b>, site en 6 langues.
     </td>
   </tr>
 </table>
@@ -128,9 +128,10 @@ Activation en 5 minutes et tarifs détaillés : voir le [guide, section Assistan
 
 Tu travailles déjà dans Claude ou ChatGPT ? Branche-les sur ton site avec le **connecteur MCP** intégré : active-le dans Réglages › Assistant IA, colle son adresse dans Claude ou ChatGPT, donne ton accord. Ton IA lit ton site, reçoit ton profil éditorial et les règles SEO et GEO d'Éclair, rédige des brouillons et prépare des modifications de tes pages publiées, que tu vérifies dans l'éditeur. **Ton abonnement fait le travail : aucune clé d'API, aucun coût pour le site.**
 
+- **Elle pilote le site, pas seulement les textes** : « Propose-moi une nouvelle apparence, plus chaleureuse », « Refais le menu avec nos quatre services », « Mets la FAQ avant le formulaire ». L'IA propose une **direction artistique** (jamais de CSS : les réglages d'Éclair, contrastes corrigés par le site), remet en page les **sections** d'une page, prépare **menus, catégories et redirections**, et lit l'analyse SEO, GEO et Design d'Éclair pour savoir quoi améliorer. Chaque proposition s'ouvre dans l'écran habituel, avec l'aperçu en direct : tu ajustes, tu enregistres.
 - **Rien n'est publié ni supprimé** : brouillons et propositions seulement, c'est toi qui publies dans Éclair.
-- **Accès sous ton contrôle** : OAuth 2.1 avec PKCE, accord donné après connexion (double authentification comprise), accès coupé d'un clic, ou automatiquement si tu changes de mot de passe.
-- **Léger** : serveur MCP et autorisation tiennent en moins de 25 Ko de PHP, sans dépendance.
+- **Accès sous ton contrôle** : OAuth 2.1 avec PKCE, accord donné après connexion (double authentification comprise), accès coupé d'un clic, ou automatiquement si tu changes de mot de passe. **Des droits séparés par application** (rédaction, apparence, structure du site, publication), que tu coches sur l'écran d'accord, et un **journal** de tout ce que l'IA a écrit ou proposé.
+- **Léger** : serveur MCP et autorisation tiennent en moins de 100 Ko de PHP, sans dépendance.
 - **Dans l'assistant intégré aussi**, avec tes clés d'API Claude et ChatGPT, tu choisis l'IA à chaque conversation.
 
 Mise en place en 3 minutes et offres compatibles : voir le [guide, section Connecteur MCP](docs/GUIDE.md#connecteur-mcp-claude-et-chatgpt).
@@ -276,12 +277,12 @@ Mode d'emploi : [guide, section Mettre à jour, sauvegarder, déménager](docs/G
 |---|---|---|
 | **Installation** | Créer une base MySQL, puis lancer l'assistant | ✅ Envoyer le dossier, répondre à 4 questions |
 | **Base de données** | MySQL obligatoire | ✅ Aucune (fichiers protégés) |
-| **Archive à télécharger** | ≈ 35 Mo[^wp] | ✅ 895 Ko |
+| **Archive à télécharger** | ≈ 35 Mo[^wp] | ✅ 1 039 Ko |
 | **SEO, sitemap, données structurées** | Extension à installer et à maintenir | ✅ Intégré |
 | **GEO : llms.txt, Markdown, robots IA** | Extensions, rarement complet | ✅ Intégré |
 | **Pages publiques** | Générées à chaque visite, sauf extension de cache | ✅ Servies depuis un cache statique |
 | **Cookies sur le site public** | Souvent nombreux | ✅ Aucun |
-| **Double authentification, anti-bruteforce** | Extensions | ✅ Intégrés |
+| **Double authentification, clés d'accès, anti-bruteforce** | Extensions | ✅ Intégrés |
 | **Mises à jour d'extensions** | Régulières, première source de failles | ✅ Aucune extension à mettre à jour |
 | **Sauvegardes automatiques** | Extension à installer (UpdraftPlus…) | ✅ Intégrées : Google Drive chaque jour ou chaque semaine, ou téléchargement |
 | **Assistant IA (rédaction, images)** | Extensions, souvent avec abonnement | ✅ Intégré : Claude ou ChatGPT, avec ta clé |
@@ -325,6 +326,8 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
         <li><b>Google Discover</b> : contrôle « prêt pour Discover » de tes articles (grandes images, titres, auteurs), tendances du jour de Google Trends pour trouver des idées, et publicité AdSense en règle sur les seuls articles (consentement, <code>ads.txt</code>, étiquette « Publicités »).</li>
         <li><b>Usage du site</b> : média, affiliation, ancien site à relancer, vitrine ou blog… le tableau de bord met en premier les outils de ton usage.</li>
         <li><b>IndexNow</b> : Bing et les autres moteurs compatibles sont prévenus à chaque publication.</li>
+        <li><b>Google Search Console</b> : tes requêtes, tes clics et tes positions dans ton administration, avec les requêtes « à portée de main » (5e à 20e place), lisibles aussi par ton IA.</li>
+        <li><b>Liens internes</b> : un audit de tout le site, avec les liens cassés, les pages orphelines et les expressions-clés en double.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -334,6 +337,7 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
         <li><b>Version Markdown de chaque page</b> : ajoute <code>.md</code> à n'importe quelle adresse.</li>
         <li><b>Politique robots IA en un clic</b> : ouvert, citations seulement ou fermé, pour 30 robots (GPTBot, ClaudeBot, PerplexityBot…).</li>
         <li><b>Robots IA</b> : quelles IA lisent tes pages, lesquelles et pourquoi (réponse à une question, indexation, entraînement), sans IP ni cookie.</li>
+        <li><b>Visites</b> : d'où viennent tes visiteurs, et combien arrivent de ChatGPT, Perplexity ou Claude, sans IP ni cookie.</li>
         <li>Bloc <b>« L'essentiel »</b> en tête d'article : le résumé que les IA reprennent volontiers.</li>
         <li><b>Score GEO</b> : FAQ, intertitres en questions, chiffres concrets, sources, auteur identifié (E-E-A-T)…</li>
       </ul>
@@ -373,13 +377,15 @@ Sur un vrai mutualisé, ajoute la latence réseau et le démarrage de PHP de ton
 Éclair est conçu pour un environnement hostile : hébergement mutualisé, robots qui testent des mots de passe en permanence.
 
 - **Aucune base de données**, donc aucune injection SQL. Les fichiers de données sont doublement protégés (`.htaccess` et ligne `<?php exit; ?>`), privés et écrits de façon atomique.
-- **Connexion blindée** : mots de passe en Argon2id, limites par réseau et par compte (ton appareil habituel n'est jamais bloqué par un attaquant), **double authentification** avec codes de secours.
+- **Connexion blindée** : mots de passe en Argon2id, limites par réseau et par compte (ton appareil habituel n'est jamais bloqué par un attaquant), **double authentification** avec codes de secours, et **clés d'accès** (passkeys) pour te connecter sans mot de passe, d'une empreinte ou avec une clé de sécurité.
 - **Mot de passe redemandé** pour les actions sensibles, mots de passe provisoires à changer, sessions courtes et révocables.
 - **Site public verrouillé** : Content-Security-Policy stricte, contenus assainis par liste blanche, aucune redirection ouverte, images ré-encodées.
 - **Installation protégée** : fenêtre de 2 heures, et adresse du site vérifiée par le serveur lui-même avant toute redirection.
 - **Mises à jour signées** : chaque version est annoncée avec une signature Ed25519 du mainteneur, vérifiée par ton site avant toute installation ; un dépôt GitHub piraté ne suffit pas à pousser du code sur ton site.
 - **Page Sécurité** : contrôle d'intégrité des fichiers, test de protection des dossiers, journal, sauvegarde en un clic ou sur Google Drive.
-- **Connecteur MCP désactivé par défaut** : une fois activé, OAuth 2.1 avec PKCE, accord après connexion, jetons hachés et révocables, aucune publication ni suppression possible.
+- **Connecteur MCP désactivé par défaut** : une fois activé, OAuth 2.1 avec PKCE, accord après connexion, jetons hachés et révocables, droits séparés par application, aucune publication ni suppression possible.
+- **Trois rôles** : administrateur, rédacteur, et **contributeur**, qui écrit des brouillons sans rien pouvoir mettre en ligne ni retirer (règle appliquée par le site à chaque enregistrement, pas seulement dans l'interface).
+- **Lien d'aperçu d'un brouillon** pour un relecteur sans compte : secret, 7 jours, révocable, jamais indexé ni mis en cache ; seule l'empreinte du jeton est gardée.
 
 > [!NOTE]
 > **Revue de sécurité offensive.** Courses entre requêtes, force brute, redirections, injections, fichiers piégés : 17 failles ont été trouvées (2 graves, 7 moyennes, 8 mineures) et toutes corrigées. Les 13 scénarios d'attaque ont ensuite été rejoués sur la version corrigée : tous neutralisés. Les tests automatiques (`php tests/run.php`) en reprennent une grande partie.
@@ -392,7 +398,7 @@ Détails complets dans le [guide, section Sécurité](docs/GUIDE.md#sécurité).
   <img src="docs/images/install.webp" alt="Installation en trois étapes : envoyer le dossier, répondre à quatre questions, le site est en ligne" width="100%">
 </p>
 
-1. **Télécharge** l'archive [`eclair-cms-2.5.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip) (895 Ko) et décompresse-la.
+1. **Télécharge** l'archive [`eclair-cms-2.6.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip) (1 039 Ko) et décompresse-la.
 2. **Envoie le contenu du dossier `eclair`** dans le dossier public de ton hébergement (`public_html`, `www`…), fichiers cachés `.htaccess` compris.
 3. **Ouvre l'adresse de ton site** : l'assistant démarre. Quatre questions, des confettis, et ton site est en ligne avec ses premières pages.
 
@@ -420,7 +426,7 @@ PHP 8.1+ sans framework ni Composer : des classes simples dans `eclair/app/lib/`
 
 ```bash
 PHP_CLI_SERVER_WORKERS=4 php -S localhost:8000 -t eclair tools/router.php   # serveur de développement
-php tests/run.php                                                           # 609 vérifications unitaires et HTTP
+php tests/run.php                                                           # 2 342 vérifications unitaires et HTTP
 php tools/build.php                                                         # archive prête à distribuer
 ```
 

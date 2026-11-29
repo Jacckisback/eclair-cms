@@ -32,6 +32,9 @@ final class Admin
         if ($route === '/login/2fa') {
             self::loginTotp();
         }
+        if ($route === '/login/passkey') {
+            Passkeys::login();
+        }
         $user = Auth::user();
         if (!$user) {
             if (str_starts_with($route, '/api/') || Req::wantsJson()) {
@@ -68,6 +71,7 @@ final class Admin
             'POST /api/analyze' => [AdminContent::class, 'analyze', 'content'],
             'POST /api/delete' => [AdminContent::class, 'delete', 'content'],
             'POST /api/duplicate' => [AdminContent::class, 'duplicate', 'content'],
+            'POST /api/share' => [AdminContent::class, 'share', 'content'],
             'GET /api/revisions/([a-z0-9]+)' => [AdminContent::class, 'revisions', 'content'],
             'GET /api/revision/([a-z0-9]+)/([a-z0-9-]+)' => [AdminContent::class, 'revision', 'content'],
             'GET /api/links' => [AdminContent::class, 'links', 'content'],
@@ -87,6 +91,8 @@ final class Admin
             'GET /ads' => [AdminAds::class, 'page', 'settings'],
             'POST /ads' => [AdminAds::class, 'save', 'settings'],
             'POST /redirects' => [AdminSite::class, 'saveRedirect', 'redirects'],
+            'GET /audit' => [AdminSite::class, 'audit', 'content'],
+            'POST /audit' => [AdminSite::class, 'runAudit', 'content'],
             'GET /settings' => [AdminSettings::class, 'page', 'settings'],
             'POST /settings' => [AdminSettings::class, 'save', 'settings'],
             'GET /appearance/preview' => [AdminSettings::class, 'preview', 'settings'],
@@ -101,6 +107,7 @@ final class Admin
             'POST /users/([a-z0-9]+)' => [AdminUsers::class, 'update', 'users'],
             'GET /profile' => [AdminUsers::class, 'profile', ''],
             'POST /profile' => [AdminUsers::class, 'saveProfile', ''],
+            'POST /api/passkey' => [Passkeys::class, 'register', ''],
             'GET /security' => [AdminSecurity::class, 'page', 'security'],
             'POST /security' => [AdminSecurity::class, 'action', 'security'],
             'POST /backup' => [AdminSecurity::class, 'backup', 'security'],
@@ -287,7 +294,22 @@ final class Admin
             'email' => $email,
             'next' => Req::query('next') ?: Req::input('next'),
             'bye' => Req::query('bye') === '1' && !Req::isPost(),
+            'passkey' => self::passkeys(),
         ], t('Connexion'), $error !== '' ? 401 : 200);
+    }
+
+    /**
+     * Bouton « Se connecter avec une clé d'accès » : seulement si un compte en a une et si elles peuvent servir à cette
+     * adresse. Tant que personne n'en a, la page de connexion ne charge rien de plus (ni Users, ni Passkeys, ni script).
+     */
+    private static function passkeys(): bool
+    {
+        foreach ((array) Store::read('users', []) as $u) {
+            if (!empty($u['passkeys']['keys'])) {
+                return Passkeys::available();
+            }
+        }
+        return false;
     }
 
     private static function loginTotp(): never
@@ -390,6 +412,9 @@ final class Admin
             'health' => $user['role'] === 'admin' ? self::health($user) : [],
             // Robots IA des 30 derniers jours (rien si la mesure est coupée).
             'ai' => $ai,
+            // Liens internes : le dernier audit gardé, jamais recalculé ici (null : site jamais analysé, et SiteAudit n'est
+            // alors même pas chargé : data/audit.php n'existe pas).
+            'audit' => Store::exists('audit') ? SiteAudit::summary() : null,
         ], t('Tableau de bord'));
     }
 

@@ -100,6 +100,8 @@ final class AdminContent
         }
         Admin::view('editor', [
             'layout' => 'bare',
+            // Contributeur : ni bouton Publier ni choix de l'état ; un contenu en ligne s'ouvre en lecture.
+            'canPublish' => Auth::can('publish'),
             'item' => $item,
             'compose' => $compose,
             'js' => ['editor' => [
@@ -128,6 +130,9 @@ final class AdminContent
                 'gd' => Media::gd(),
                 'analysis' => Analyzer::run($item),
                 'proposal' => $proposal,
+                // Lien d'aperçu partagé en cours (« Lien actif jusqu'au… ») : son adresse, elle, n'est montrée qu'à sa création.
+                'share' => !$isNew && Store::exists('shares') ? Share::until($item['id']) : '',
+                'canShare' => Auth::can('publish'),
             ]],
         ], $isNew ? t('Nouveau contenu') : $item['title']);
     }
@@ -205,10 +210,36 @@ final class AdminContent
         Site::single(Content::entry($item), true, $item);
     }
 
+    /**
+     * Lien d'aperçu partageable d'un contenu enregistré (Share) : créé, ce qui révoque le précédent, ou révoqué (« off »).
+     * Même route protégée que l'éditeur : session, jeton CSRF, droit « content ».
+     */
+    public static function share(array $user): never
+    {
+        // Montrer un brouillon à quelqu'un d'extérieur, c'est déjà le publier un peu : pas avec le rôle de contributeur.
+        if (!Auth::can('publish')) {
+            throw new Refused(t('Ton rôle ne permet pas de partager l’aperçu d’un contenu : demande à une personne habilitée.'));
+        }
+        $data = Req::json();
+        $id = $data['id'] ?? '';
+        if (!is_string($id) || !Content::get($id)) {
+            Http::json(['ok' => false, 'error' => t('Ce contenu n’existe plus.')], 404);
+        }
+        if (!empty($data['off'])) {
+            Share::revoke($id);
+            Http::json(['ok' => true]);
+        }
+        Http::json(['ok' => true] + Share::create($id));
+    }
+
     public static function delete(array $user): never
     {
         $data = Req::wantsJson() ? Req::json() : $_POST;
         $id = preg_replace('/[^a-z0-9]/', '', (string) ($data['id'] ?? '')) ?? '';
+        // Contributeur : il ne retire rien du site ; seuls des brouillons se suppriment avec son rôle.
+        if (!Auth::can('publish') && (Content::brief($id)['status'] ?? 'draft') !== 'draft') {
+            throw new Refused(t('Ce contenu est en ligne ou programmé : ton rôle ne permet pas de le supprimer.'));
+        }
         Content::delete($id, Sanitize::text($data['redirect'] ?? '', 300));
         if (Req::wantsJson()) {
             Http::json(['ok' => true]);

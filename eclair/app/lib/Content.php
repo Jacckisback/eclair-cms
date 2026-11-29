@@ -324,6 +324,19 @@ final class Content
         }
     }
 
+    /**
+     * Tous les contenus un par un, en ligne ou non (brouillons, programmés), dans l'ordre de l'index : l'essentiel de chacun
+     * (voir brief()), sans lire l'index complet. Pour l'audit du site, qui doit reconnaître un lien vers un brouillon.
+     *
+     * @return \Generator<int, array>
+     */
+    public static function each(): \Generator
+    {
+        foreach (self::rows() as $r) {
+            yield self::briefOf($r);
+        }
+    }
+
     /** Adresses des traductions en ligne d'un contenu (langue → chemin), sans lire leurs fichiers ; [] s'il n'en a pas d'autre. */
     public static function alternates(array $entry): array
     {
@@ -780,8 +793,9 @@ final class Content
         // Dès la première écriture, le cache est vidé même si une écriture suivante échoue (index de recherche sur un disque
         // plein…) : une page dépubliée n'y reste jamais servie.
         $written = false;
+        $change = null;
         try {
-            $result = Store::locked(function () use ($data, $user, $expect, &$written): array {
+            $result = Store::locked(function () use ($data, $user, $expect, &$written, &$change): array {
                 self::hold(null);
                 $index = self::index();
                 $id = preg_replace('/[^a-z0-9]/', '', (string) ($data['id'] ?? '')) ?? '';
@@ -793,6 +807,16 @@ final class Content
                     throw new \OverflowException(t('Le site compte déjà {n} contenus, le maximum : supprime ceux qui ne servent plus avant d’en créer d’autres.', ['n' => self::MAX_ITEMS]));
                 }
                 $item = self::build($data, $user, $old, $index);
+                // Contributeur : des brouillons seulement. Décidé ici, sous verrou, pour tous les chemins d'écriture (éditeur,
+                // assistant IA, connecteur MCP, fonctions) : il ne met rien en ligne et ne touche à rien de ce qui l'est.
+                if (($user['role'] ?? '') === 'contributor') {
+                    if ($old !== null && $old['status'] !== 'draft') {
+                        throw new Refused(t('Ce contenu est en ligne ou programmé : ton rôle te permet de le lire, pas de le modifier.'));
+                    }
+                    if ($item['status'] !== 'draft') {
+                        throw new Refused(t('Ton rôle ne permet pas de publier : enregistre le brouillon, une personne habilitée le publiera.'));
+                    }
+                }
                 $id = $item['id'];
                 $entry = self::entry($item);
                 $oldEntry = $index[$id] ?? null;
@@ -826,6 +850,7 @@ final class Content
                 if ($item['status'] !== 'draft') {
                     Redirects::remove(self::path($entry));
                 }
+                $change = [$oldEntry !== null && self::visible($oldEntry), $entry];
                 return $item;
             });
         } finally {
@@ -833,7 +858,27 @@ final class Content
                 Cache::purge();
             }
         }
+        // Fonctions à l'écoute (webhooks…) : prévenues après la réponse, jamais pendant un import groupé.
+        if ($change !== null && self::$batch === 0) {
+            [$was, $entry] = $change;
+            $now = self::visible($entry);
+            $event = $now ? ($was ? 'content.updated' : 'content.published') : ($was ? 'content.unpublished' : ($entry['status'] === 'published' ? 'content.scheduled' : ''));
+            if ($event !== '') {
+                Extensions::emit($event, self::eventData($entry));
+            }
+        }
         return $result;
+    }
+
+    /** Ce qu'une fonction à l'écoute reçoit d'un contenu : ce que le site publie déjà (titre, adresse, résumé, image), rien de privé. */
+    public static function eventData(array $entry): array
+    {
+        $image = Media::get((string) ($entry['image'] ?? ''));
+        $path = self::path($entry);
+        return ['id' => (string) $entry['id'], 'type' => (string) $entry['type'], 'title' => (string) $entry['title'], 'url' => absolute_url($path), 'path' => $path,
+            'lang' => (string) $entry['lang'], 'summary' => (string) ($entry['summary'] !== '' ? $entry['summary'] : $entry['excerpt']),
+            'image' => $image ? absolute_url(Media::url($image)) : '', 'date' => date('c', (int) $entry['date']), 'updated' => date('c', (int) $entry['updated']),
+            'category' => (string) (Categories::get((string) $entry['category'])['name'] ?? '')];
     }
 
     /**
@@ -981,8 +1026,9 @@ final class Content
     {
         // Dès la première écriture, le cache est vidé même si une écriture suivante échoue (voir save()).
         $written = false;
+        $gone = null;
         try {
-            Store::locked(function () use ($id, $redirectTo, &$written): void {
+            Store::locked(function () use ($id, $redirectTo, &$written, &$gone): void {
                 self::hold(null);
                 $index = self::index();
                 if (!isset($index[$id])) {
@@ -990,6 +1036,8 @@ final class Content
                 }
                 $entry = $index[$id];
                 $written = true;
+                // Contenu en ligne supprimé : les fonctions à l'écoute en sont prévenues (ce qu'il était, relevé avant la suppression).
+                $gone = self::visible($entry) ? self::eventData($entry) : null;
                 // Le fichier d'abord : s'il ne peut pas être supprimé (droits du dossier), rien ne change et l'erreur est signalée,
                 // au lieu d'un fichier orphelin qu'une reconstruction de l'index remettrait en ligne.
                 Store::delete('content/' . $id);
@@ -1013,11 +1061,18 @@ final class Content
                 if (Settings::get('home') === $id) {
                     Settings::save(['home' => '']);
                 }
+                // Lien d'aperçu partagé de ce contenu : révoqué avec lui (le fichier n'existe que si un lien a été créé).
+                if (Store::exists('shares')) {
+                    Share::revoke($id);
+                }
             });
         } finally {
             if ($written) {
                 Cache::purge();
             }
+        }
+        if ($gone !== null) {
+            Extensions::emit('content.deleted', $gone);
         }
     }
 

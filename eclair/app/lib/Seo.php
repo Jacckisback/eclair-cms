@@ -260,14 +260,23 @@ final class Seo
         };
     }
 
+    /**
+     * Activités précises d'un commerce local (sous-types de LocalBusiness sur schema.org) : Google recommande le type le
+     * plus précis possible. Choisie dans Réglages › SEO ; sans choix, le site reste « LocalBusiness ».
+     */
+    public const BUSINESSES = ['Restaurant', 'Bakery', 'CafeOrCoffeeShop', 'BarOrPub', 'LodgingBusiness', 'Store', 'Florist', 'HairSalon', 'BeautySalon', 'HealthClub',
+        'Dentist', 'Physician', 'MedicalBusiness', 'VeterinaryCare', 'Plumber', 'Electrician', 'GeneralContractor', 'HousePainter', 'AutoRepair', 'LegalService',
+        'AccountingService', 'RealEstateAgent', 'TravelAgency', 'ProfessionalService'];
+
     /** L'entité derrière le site : organisation, personne ou commerce local. */
     public static function entity(): array
     {
         $type = (string) Settings::get('seo.entity', 'Organization');
         $type = in_array($type, ['Organization', 'Person', 'LocalBusiness'], true) ? $type : 'Organization';
+        $business = (string) Settings::get('seo.business', '');
         $root = absolute_url('/');
         $entity = [
-            '@type' => $type,
+            '@type' => $type === 'LocalBusiness' && in_array($business, self::BUSINESSES, true) ? $business : $type,
             '@id' => $root . '#' . ($type === 'Person' ? 'person' : 'organization'),
             'name' => (string) (Settings::get('seo.entity_name') ?: Settings::get('name')),
             'url' => $root,

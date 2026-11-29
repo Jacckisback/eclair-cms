@@ -36,9 +36,15 @@ final class Log
             'id' => $id,
             'msg' => $e->getMessage(),
             'at' => basename($e->getFile()) . ':' . $e->getLine(),
-            'path' => Req::path(),
+            'path' => self::path(),
         ]);
         return $id;
+    }
+
+    /** Adresse demandée, pour le journal des erreurs : le jeton d'un lien d'aperçu partagé (Share) n'y est jamais écrit. */
+    private static function path(): string
+    {
+        return (string) preg_replace('~(_eclair/+preview/+).*~is', '$1…', Req::path());
     }
 
     /** Signale un problème qui se répéterait à chaque requête : une ligne par heure au plus dans le journal des erreurs. */
@@ -56,7 +62,7 @@ final class Log
         } catch (\Throwable) {
             // dossier des journaux inaccessible : la ligne part dans le journal du serveur (append)
         }
-        self::append('errors', ['id' => $key, 'msg' => $message, 'at' => '', 'path' => Req::path()]);
+        self::append('errors', ['id' => $key, 'msg' => $message, 'at' => '', 'path' => self::path()]);
     }
 
     public static function security(string $event, array $context = []): void

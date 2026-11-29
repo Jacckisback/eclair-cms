@@ -10,17 +10,21 @@ Alles, was du wissen musst, um Éclair zu installieren, zu nutzen, abzusichern u
 
 1. [Installation](#installation)
 2. [Funktionen im Detail](#funktionen-im-detail)
-3. [Éclair im Alltag](#éclair-im-alltag)
+3. [Éclair im Alltag](#éclair-im-alltag) (inklusive dem [Vorschau-Link eines Entwurfs](#einen-entwurf-gegenlesen-lassen-ohne-ein-konto-anzulegen), [Die drei Rollen](#die-drei-rollen) und den [Passkeys](#ohne-passwort-anmelden-passkey))
 4. [Visueller Modus](#visueller-modus)
 5. [Art Directions](#art-directions) (inklusive [Feinschliff mit einem Klick](#feinschliff-mit-einem-klick), [Meine Richtung mit KI entwerfen](#meine-richtung-mit-ki-entwerfen) und dem [Design-Score](#design-score))
 6. [Themes](#themes)
 7. [Shop](#shop)
 8. [KI-Assistent](#ki-assistent) (inklusive [Eine Seite mit KI erstellen](#eine-seite-mit-ki-erstellen), [Redaktionsplan](#redaktionsplan), [Alte Website](#alte-website-wayback-machine), [Affiliate-Links](#affiliate-links) und [Google Discover](#google-discover))
-9. [MCP-Connector (Claude und ChatGPT)](#mcp-connector-claude-und-chatgpt)
-10. [Sicherheit](#sicherheit)
-11. [Aktualisieren, sichern, umziehen](#aktualisieren-sichern-umziehen) (inklusive [Update mit einem Klick](#update-mit-einem-klick) und [Backups auf Google Drive](#backups-auf-google-drive))
-12. [Fehlerbehebung](#fehlerbehebung) (inklusive [Nginx](#nginx))
-13. [Für Entwickler](#für-entwickler)
+9. [MCP-Connector (Claude und ChatGPT)](#mcp-connector-claude-und-chatgpt) (inklusive [Design, Menüs, Kategorien und Weiterleitungen](#design-menüs-kategorien-und-weiterleitungen))
+10. [Interne Links: das Audit deiner ganzen Website](#interne-links-das-audit-deiner-ganzen-website)
+11. [Besuche: woher deine Besucher kommen](#besuche-woher-deine-besucher-kommen)
+12. [Google Search Console: deine Suchanfragen und deine Positionen](#google-search-console-deine-suchanfragen-und-deine-positionen)
+13. [Webhooks (Make, Zapier, n8n)](#webhooks-make-zapier-n8n)
+14. [Sicherheit](#sicherheit)
+15. [Aktualisieren, sichern, umziehen](#aktualisieren-sichern-umziehen) (inklusive [Update mit einem Klick](#update-mit-einem-klick) und [Backups auf Google Drive](#backups-auf-google-drive))
+16. [Fehlerbehebung](#fehlerbehebung) (inklusive [Nginx](#nginx))
+17. [Für Entwickler](#für-entwickler)
 
 ---
 
@@ -37,7 +41,7 @@ Der Assistent prüft all das für dich und erklärt, was zu tun ist.
 
 ### Schritte
 
-1. Lade das Archiv [`eclair-cms-2.5.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip) (895 KB) herunter und entpacke es.
+1. Lade das Archiv [`eclair-cms-2.6.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip) (1.039 KB) herunter und entpacke es.
 2. Lade **den Inhalt des Ordners `eclair`** in den öffentlichen Ordner deines Webspace hoch (`public_html`, `www` …), mit deinem FTP-Programm (FileZilla …) oder dem Dateimanager deines Hosters.
    > ⚠️ `.htaccess`-Dateien sind versteckt: Aktiviere „Versteckte Dateien anzeigen“, damit sie sicher mit hochgeladen werden.
 3. Öffne die Adresse deiner Website: **Der Installationsassistent startet** (in 7 Sprachen, darunter Deutsch).
@@ -106,7 +110,9 @@ Das Dashboard zeigt eine Checkliste „Erste Schritte“: Logo und Farbe, Starts
 
 ### ✍️ Block-Editor
 
-- 18 Blöcke: Text, Zwischenüberschrift (H2–H4), Liste, Zitat, Bild, Hinweisbox, FAQ, Tabelle, Button, YouTube-/Vimeo-Video (ohne Cookies vor dem Klick), Code, Trennlinie, Hero, Vorteile, Team (Porträts, Funktionen, Kurzvorstellungen), neueste Artikel, Produkte (Schaufenster des Shops), Kontaktformular.
+- 23 Blöcke: Text, Zwischenüberschrift (H2–H4), Liste, Zitat, Bild, Hinweisbox, FAQ, Tabelle, Button, YouTube-/Vimeo-Video (ohne Cookies vor dem Klick), Code, Trennlinie, Hero, Vorteile, Team (Porträts, Funktionen, Kurzvorstellungen), neueste Artikel, Produkte (Schaufenster des Shops), Kontaktformular und fünf Präsentationsblöcke: **Kundenstimmen**, **Preise** (Angebote mit ihren enthaltenen Leistungen, ein hervorgehobenes Angebot), **Galerie** (Bilder aus der Mediathek, als responsives WebP), nummerierte **Schritte** und **Kennzahlen**.
+  - Die Präsentationsblöcke folgen deinem Theme oder deiner Art Direction (Farben, Ecken, Dark Mode) und fügen kein Skript hinzu. Ihr Stil wird nur in die Seiten eingefügt, die sie verwenden: Die anderen Seiten ändern sich um kein einziges Byte.
+  - Sie fügen keine strukturierten Daten hinzu: Kundenstimmen, die die Website selbst veröffentlicht, sind keine überprüfbaren Bewertungen, und Éclair gibt sie gegenüber Google nicht als solche aus. Trage dort nur echte Kundenstimmen, echte Preise und echte Zahlen ein; der KI-Assistent selbst erfindet nie welche.
 - Tippe **`/`** in eine leere Zeile, um einen Block auszuwählen, Drag-and-drop, Formatierungsleiste (fett, kursiv, Link, Code, Hervorhebung).
 - **Unterstützte interne Links**: Während du einen Link eingibst, schlägt der Editor deine Seiten und Artikel vor (interne Verlinkung in 2 Sekunden).
 - **Intelligentes Einfügen** aus Word, Google Docs oder einer Webseite: Überschriften, Listen, Tabellen und Fettdruck werden zu sauberen Blöcken.
@@ -117,7 +123,7 @@ Das Dashboard zeigt eine Checkliste „Erste Schritte“: Logo und Farbe, Starts
 
 ### 🧩 Alles Weitere
 
-Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs per Drag-and-drop (Kopf- und Fußzeile), „Säulen“-Kategorien für ein Themencluster, Suche auf der Website, Kontaktformular gegen Spam **ohne Captcha** (Honeypot-Feld, Token, Limits pro Netzwerk und pro Tag) mit Posteingang, Konten für Administratoren und Redakteure, 6 Themes und 12 Art Directions mit Live-Vorschau, automatischer Dark Mode, 6 Systemschriften, Hauptfarbe mit garantiertem WCAG-Kontrast, Verwaltung in 7 Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Chinesisch), öffentliche Website in 6 Sprachen (fr, es, en, de, it, pt).
+Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs per Drag-and-drop (Kopf- und Fußzeile), „Säulen“-Kategorien für ein Themencluster, Suche auf der Website, Kontaktformular gegen Spam **ohne Captcha** (Honeypot-Feld, Token, Limits pro Netzwerk und pro Tag) mit Posteingang, Konten für Administratoren, Redakteure und Mitwirkende, Anmeldung mit Passkey, teilbarer Vorschau-Link eines Entwurfs, Webhooks, Zahlen aus der Google Search Console, 6 Themes und 12 Art Directions mit Live-Vorschau, automatischer Dark Mode, 6 Systemschriften, Hauptfarbe mit garantiertem WCAG-Kontrast, Verwaltung in 7 Sprachen (Deutsch, Englisch, Französisch, Spanisch, Italienisch, Portugiesisch, Chinesisch), öffentliche Website in 6 Sprachen (fr, es, en, de, it, pt).
 
 ---
 
@@ -134,6 +140,9 @@ Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs
 | Eigenes CSS hinzufügen | Einstellungen › Design › Eigenes CSS |
 | Mikroanimationen ein- oder ausschalten | Einstellungen › Design › Mikroanimationen (Website) · Mein Profil › Oberfläche (Verwaltung) |
 | Sehen, welche KIs meine Website lesen | **KI-Bots** |
+| Wissen, woher meine Besucher kommen und wie viele mir die KIs schicken | Funktionen › **Besuche** |
+| Die Suchanfragen, Klicks und Positionen meiner Website bei Google sehen | Funktionen › **Google Search Console** |
+| Defekte Links, verwaiste Seiten und doppelte Keyphrasen finden | **Interne Links** |
 | Meine Artikel planen, von der KI vorschlagen und schreiben lassen | **Planung** |
 | Den alten Adressen meiner Domain wieder eine Seite geben | **Alte Website** |
 | Meine Affiliate-Links verwalten und mit der KI einen Artikel daraus machen | **Affiliate-Links** |
@@ -145,11 +154,50 @@ Mediathek (Drag-and-drop, Alternativtexte, Erkennung verwendeter Bilder), Menüs
 | Die Startseite festlegen | Einstellungen › Allgemein |
 | KI zulassen oder sperren | Einstellungen › KI & GEO |
 | Den KI-Assistenten aktivieren | Einstellungen › KI-Assistent |
-| Google Search Console verbinden | Einstellungen › SEO |
+| Meine Website von der Google Search Console verifizieren lassen (Tag) | Einstellungen › SEO |
+| Meine Tätigkeit (Restaurant, Klempner, Friseur …) für Google angeben | Einstellungen › SEO › Adresse und Öffnungszeiten (lokales Geschäft) › **Tätigkeit** |
+| Einen Entwurf von jemandem gegenlesen lassen, der kein Konto hat | Editor › Tab Dokument › Vorschau › **Vorschau teilen** |
+| Einen Zugang „nur Entwürfe“ vergeben | Benutzer › Rolle **Mitwirkender** |
+| Make, Zapier oder n8n bei jeder Veröffentlichung benachrichtigen | Funktionen › **Webhooks** |
+| Das Design, ein Menü oder eine Weiterleitung aus Claude oder ChatGPT ändern | [MCP-Connector](#design-menüs-kategorien-und-weiterleitungen) |
 | Einen Link zum Menü hinzufügen | Menüs |
 | Eine alte URL weiterleiten | Weiterleitungen |
 | Zwei-Faktor-Authentifizierung aktivieren | Mein Profil › Zwei-Faktor-Authentifizierung |
+| Mich ohne Passwort anmelden (Fingerabdruck, Gesicht, Sicherheitsschlüssel) | Mein Profil › [Passkeys](#ohne-passwort-anmelden-passkey) |
 | Ein Backup herunterladen | Sicherheit › Backup |
+
+### Einen Entwurf gegenlesen lassen, ohne ein Konto anzulegen
+
+Öffne den Inhalt im Editor, speichere ihn und klicke dann im Tab **Dokument › Vorschau** auf **Vorschau teilen**. Éclair zeigt einen geheimen Link an (`https://beispiel.de/_eclair/preview/…`): Kopiere ihn sofort mit **Kopieren**, danach wird er nicht mehr angezeigt. Er ist 7 Tage gültig (das Datum wird angezeigt) und zeigt immer die zuletzt gespeicherte Version, im Theme der Website, unter dem Banner „Vorschau: Dieser Inhalt ist nicht veröffentlicht“. Nur ein Link pro Inhalt: Ein neuer Link macht den vorherigen ungültig, und **Widerrufen** sperrt ihn sofort. Ist der Inhalt veröffentlicht, führt der Link zu seiner öffentlichen Seite; wird der Inhalt gelöscht, führt er nirgendwohin mehr.
+
+Die Vorschauseite wird weder indexiert noch gecacht, und der Link gibt auf nichts anderes Zugriff (weder auf einen anderen Entwurf noch auf die Verwaltung). Behandle ihn wie ein Passwort: Wer ihn hat, kann den Entwurf lesen. Er bleibt im Browserverlauf der Person, die gegenliest, und in den Zugriffsprotokollen deines Hosters sichtbar. Mitwirkende können keinen Link erstellen.
+
+### Die drei Rollen
+
+| Rolle | Was sie darf |
+|---|---|
+| **Administrator** | Alles: Einstellungen, Design, Konten, Sicherheit, Updates, Funktionen. |
+| **Redakteur** | Inhalte schreiben, veröffentlichen, ändern und löschen; Medien, Kategorien, Menüs, Nachrichten, Weiterleitungen. |
+| **Mitwirkender** | **Entwürfe** schreiben und ändern, Bilder hochladen. Er veröffentlicht nicht, plant nichts ein, ändert und löscht keinen Inhalt, der online ist, ändert und löscht kein Bild und sieht weder die Nachrichten noch die Einstellungen. |
+
+Die Rolle wählst du unter **Benutzer**. Für einen Mitwirkenden zeigt der Editor die Schaltfläche **Veröffentlichen** nicht an, und ein Inhalt, der online ist, öffnet sich nur zum Lesen. Die Regel setzt die Website selbst bei jedem Speichern durch, egal auf welchem Weg (Editor, KI-Assistent, MCP-Connector, Funktionen): Es ist nicht bloß eine ausgeblendete Schaltfläche.
+
+### Ohne Passwort anmelden (Passkey)
+
+Ein Passkey ersetzt das Passwort und den 6-stelligen Code durch eine Geste: deinen Fingerabdruck, dein Gesicht oder die PIN deines Geräts.
+
+1. Öffne **Mein Profil › Passkeys**, gib dem Passkey einen Namen („mein Smartphone“, „der USB-Schlüssel im Büro“) und klicke auf **Passkey hinzufügen**. Éclair fragt dein Passwort erneut ab, wenn deine Anmeldung mehr als 15 Minuten zurückliegt.
+2. Dein Browser schlägt vor, wo der Passkey abgelegt wird: auf diesem Gerät, auf deinem Smartphone, in deinem Passwortmanager oder auf einem USB-Sicherheitsschlüssel. Bestätige mit deinem Fingerabdruck, deinem Gesicht oder der PIN des Geräts.
+3. Beim nächsten Mal klickst du auf der Anmeldeseite auf **Mit einem Passkey anmelden**: keine E-Mail-Adresse, kein Passwort, kein Code.
+
+Gut zu wissen:
+
+- Bis zu 5 Passkeys pro Konto: einer pro Gerät oder ein einziger in einem Passwortmanager, der ihn synchronisiert. Jeder Passkey zeigt das Datum, an dem er hinzugefügt wurde, und seine letzte Verwendung; lösche den eines verlorenen Geräts.
+- **Dein Passwort bleibt weiterhin gültig** (mit deinem Code, wenn die Zwei-Faktor-Authentifizierung aktiv ist): Behalte es, es ist deine Absicherung, falls du das Gerät verlierst.
+- Ein Passkey funktioniert nur unter der Adresse deiner Website: Eine gefälschte Anmeldeseite kann nichts damit anfangen. Deine Website speichert nur seinen öffentlichen Teil: nichts Brauchbares, das man stehlen könnte.
+- Nach einer Anmeldung mit Passkey fragt Éclair dein Passwort bei sensiblen Aktionen erneut ab (Backup, Konten, Update …).
+- Die Passkeys bleiben nach einer Passwortänderung erhalten. Sie werden gelöscht, wenn ein Administrator dein Passwort zurücksetzt, oder durch die [Notfall-Zurücksetzung per FTP](#fehlerbehebung).
+- Voraussetzungen: eine Website mit `https://` unter ihrer offiziellen Adresse, mit einem Domainnamen (keine IP-Adresse), und die PHP-Erweiterung `openssl` oder `sodium`. Andernfalls erklärt **Mein Profil**, was fehlt. Die Schaltfläche auf der Anmeldeseite erscheint erst, wenn ein Konto einen Passkey hat.
 
 Tastenkürzel im Editor: `/` Block einfügen · `Strg+S` speichern · `Strg+K` Link · `Strg+B` fett · `Strg+I` kursiv · `Enter` neuer Absatz · `Umschalt+Enter` Zeilenumbruch · `Strg+J` KI-Assistent · `Strg+Z` rückgängig · `Strg+Umschalt+Z` oder `Strg+Y` wiederholen (`Cmd` auf dem Mac).
 
@@ -503,7 +551,7 @@ Ein Bild kostet etwa 0,05 $ (FLUX 3 mit 1 Megapixel: 0,048 $). Öffentliche Prei
 
 ## MCP-Connector (Claude und ChatGPT)
 
-Du arbeitest lieber in **Claude** oder **ChatGPT**, mit dem Abo, das du schon hast? Der MCP-Connector (*Model Context Protocol*, der offene Standard, der KI mit Werkzeugen verbindet) öffnet ihnen deine Website: Sie lesen deine Inhalte, schreiben Entwürfe in deinem Ton und bereiten Änderungen vor. **Kein API-Schlüssel, keine Kosten für die Website**: Die Arbeit erledigt dein Abo. Wie beim integrierten Assistenten wird ohne dich **nichts veröffentlicht oder gelöscht**. Die einzige Ausnahme ist die automatische Veröffentlichung (siehe unten), die du selbst aktivierst und die standardmäßig ausgeschaltet ist.
+Du arbeitest lieber in **Claude** oder **ChatGPT**, mit dem Abo, das du schon hast? Der MCP-Connector (*Model Context Protocol*, der offene Standard, der KI mit Werkzeugen verbindet) öffnet ihnen deine Website: Sie lesen deine Inhalte, schreiben Entwürfe in deinem Ton, bereiten Änderungen vor und schlagen, wenn du möchtest, ein neues Design, Menüs oder Weiterleitungen vor. **Kein API-Schlüssel, keine Kosten für die Website**: Die Arbeit erledigt dein Abo. Wie beim integrierten Assistenten wird ohne dich **nichts veröffentlicht oder gelöscht**. Die einzige Ausnahme ist die automatische Veröffentlichung (siehe unten), die du selbst aktivierst und die standardmäßig ausgeschaltet ist.
 
 ### Den Connector aktivieren (3 Minuten)
 
@@ -555,12 +603,50 @@ Sie beginnt mit `get_site` und nutzt dann die Werkzeuge des integrierten Assiste
 | Werkzeug | Aufgabe |
 |---|---|
 | `get_site` | Inventar der Website (Seiten, Beiträge, Produkte, Kategorien und ihre IDs), Redaktionsprofil, SEO- und GEO-Regeln |
-| `search_content` · `get_content` | einen Inhalt suchen und als Markdown lesen |
+| `search_content` · `get_content` | einen Inhalt suchen und als Markdown lesen, mit der **nummerierten Gliederung seiner Abschnitte** |
 | `find_media` | ein Bild in der Mediathek suchen |
-| `create_draft` | einen Beitrag, eine Seite oder eine Produktseite **als Entwurf** erstellen, in Markdown oder in Layout-Abschnitten (Hero, Vorteile, FAQ …) |
+| `get_analysis` | die SEO-, GEO- und Design-Scores eines Inhalts und **jeden Punkt, der zu korrigieren ist**, wie im Editor; ohne ID die schwächsten Inhalte, die online sind, und das **Audit der internen Links** der ganzen Website (defekte Links, verwaiste Seiten, doppelte Keyphrasen) |
+| `create_draft` | einen Beitrag, eine Seite oder eine Produktseite **als Entwurf** erstellen, in Markdown oder in Layout-Abschnitten (Hero, Vorteile, FAQ …); mit `translation_of` wird die Übersetzung mit ihrem Original verknüpft |
 | `update_content` | einen Entwurf ändern; bei einem veröffentlichten Inhalt einen **Vorschlag** vorbereiten |
+| `update_sections` | das **Layout** eines Inhalts ändern: einen Abschnitt (Hero, Vorteile, FAQ, Button, Zitat, Video …) ersetzen, einfügen, verschieben oder entfernen; dieselbe Regel: Ein Entwurf wird geändert, bei einem veröffentlichten Inhalt wird ein Vorschlag vorbereitet |
 
 Jeder Entwurf kommt mit einem Link zurück, um ihn **in Éclair zu öffnen**; jeder Vorschlag mit einem Link, der ihn **im Editor übernimmt**, ohne ihn zu speichern: Du prüfst und speicherst dann (oder du schließt den Editor, und nichts ändert sich). Claude und ChatGPT fragen außerdem vor jeder Schreibaktion nach deiner Zustimmung, je nach ihren eigenen Einstellungen.
+
+### Design, Menüs, Kategorien und Weiterleitungen
+
+Auf dem Zustimmungsbildschirm kommen zum Schreiben zwei Kästchen hinzu. Sie sind angehakt, wenn dein Konto das entsprechende Recht hat: **Entferne das Häkchen bei denen, die du dieser App nicht anvertrauen willst.** Eine App, die vor 2.6 verbunden wurde, hat sie nicht: Verbinde sie neu, um sie ihr zu geben.
+
+| Kästchen des Zustimmungsbildschirms | Werkzeuge | Wo du bestätigst |
+|---|---|---|
+| **Ein neues Design vorschlagen** (Administratoren) | `get_design`: das aktuelle Design, die erlaubten Farben, Schriften und Layouts, die Methode · `propose_design`: eine vollständige Art Direction | Einstellungen › Design: Der Vorschlag ist die ausgewählte Karte, sichtbar in der **Live-Vorschau** auf deinen echten Seiten; du passt an und speicherst dann |
+| **Menüs, Kategorien und Weiterleitungen vorschlagen** | `get_structure` · `propose_menu` · `propose_category` · `propose_redirect` | Menüs, Kategorien, Weiterleitungen: Das gewohnte Formular ist vorausgefüllt; du prüfst und speicherst dann |
+
+Frag zum Beispiel: „Schlag mir ein neues Design vor, wärmer, ohne das Logo anzutasten“, „Bau das Hauptmenü mit unseren vier Leistungsseiten neu auf“ oder „Meine alte Seite /tarifs-2024 gibt es nicht mehr: Schlag eine Weiterleitung vor“.
+
+- **Nie von der KI geschriebenes CSS**: Sie wählt nur aus den Einstellungen von Éclair (fünf Farben, eine Schrift aus der Liste, Layouts). Die Website **korrigiert die Kontraste selbst** (WCAG) und sagt der KI, welche Farben sie angepasst hat.
+- **Vor deinem Klick ändert sich nichts auf der Website**: Ein Vorschlag wartet 14 Tage und wird dann gelöscht. Der Link „Diesen Vorschlag ignorieren“ bringt dich zur aktuellen Einstellung zurück.
+- Eine Weiterleitung wird nie von der Adresse einer Seite aus vorgeschlagen, die online ist, und nie von einer reservierten Adresse aus.
+
+### Werkzeuge der aktiven Funktionen
+
+Die Funktionen, die du aktivierst, fügen dem Connector ihre eigenen Werkzeuge hinzu (der Zustimmungsbildschirm kündigt sie an):
+
+| Funktion | Werkzeuge |
+|---|---|
+| **KI-Bots** | `get_ai_visits`: welche KIs deine Website lesen, welche Seiten, wozu, und welche veröffentlichten Seiten keine von ihnen gelesen hat |
+| **Redaktionsplan** | `get_plan`: die Ideen und was aus ihnen geworden ist · `add_plan_idea`: eine Idee hinzufügen (nie einen Artikel) |
+| **Besuche** | `get_visits`: Einstiege nach Quellenfamilie, nach KI-Assistent, und die häufigsten Einstiegsseiten |
+| **Google Search Console** | `get_search_performance`: Klicks, Impressionen, Klickrate und Position über 28 Tage, wichtigste Suchanfragen und Seiten, Suchanfragen „in Reichweite“; mit `page` die Suchanfragen einer bestimmten Seite |
+
+Auch eine Funktion, die du installierst, kann welche anmelden: siehe [Funktionsvertrag](EXTENSION-CONTRACT.md).
+
+### Fertige Befehle
+
+Der Connector stellt Befehle bereit (die „Prompts“ des MCP-Protokolls), die Apps, die sie unterstützen, in ihrem Menü anbieten: **Neuer Artikel**, **Eine Seite verbessern**, **Website-Audit**, **Neues Design** (wenn das Kästchen angehakt ist) und **Migration abschließen** (nach einem WordPress-Import). Jeder startet einen Ablauf, der für die Werkzeuge geschrieben ist, die deine Verbindung wirklich hat: Du musst nur das Thema oder die Seite nennen.
+
+### Protokoll des Connectors
+
+Unter **Einstellungen › KI-Assistent › Letzte Aktionen des Konnektors** findest du, was Claude oder ChatGPT geschrieben oder vorgeschlagen haben: erstellte Entwürfe, vorbereitete Änderungen und Layoutänderungen, vorgeschlagene Designs, Menüs, Kategorien und Weiterleitungen, veröffentlichte Artikel, mit App, Konto, Uhrzeit und einem Link **Ansehen**. Lesezugriffe stehen dort nicht, und der Text, den die KI gesendet hat, wird nie dorthin übernommen.
 
 ### Sicherheit des Connectors
 
@@ -570,6 +656,7 @@ Jeder Entwurf kommt mit einem Link zurück, um ihn **in Éclair zu öffnen**; je
 - **Geschützte Schaltfläche „Erlauben“**: Auf jeder Zustimmungsseite ist sie anfangs ausgegraut, wird erst nach einem Moment und einer Geste auf der Seite aktiv und deaktiviert sich, sobald das Fenster in den Hintergrund rückt. Ohne JavaScript ist keine Erlaubnis möglich, und die Seite sagt das.
 - **Tokens mit einer Stunde Gültigkeit**, automatisch erneuert und bei jeder Erneuerung ersetzt; nach 60 Tagen ohne Nutzung musst du erneut zustimmen. Gespeichert werden nur ihre Hashes, von Backups ausgeschlossen.
 - **Zugriff entziehen**: eine Schaltfläche pro App unter Einstellungen › KI-Assistent. Wenn du den Connector deaktivierst, verlieren alle Apps den Zugriff; ebenso, wenn du dein Passwort änderst oder alle deine Geräte abmeldest.
+- **Getrennte Rechte pro App**: Schreiben, Design, Struktur der Website (Menüs, Kategorien, Weiterleitungen) und automatische Veröffentlichung werden einzeln auf dem Zustimmungsbildschirm vergeben und stehen danach neben jeder verbundenen App. Das Design ist Administratoren vorbehalten; verliert ein Konto ein Recht, verlieren es sofort auch seine Apps.
 - **Dieselben Rechte wie der integrierte Assistent**: Redakteure haben nur Zugriff, wenn „Redakteure dürfen den Assistenten nutzen“ aktiviert ist; höchstens 60 Änderungen pro Stunde und App, gegen Endlosschleifen (ein strenges Limit, das sich nicht mehr nach 15 Minuten wieder auffüllt); Suchanfragen sind auf 200 Zeichen begrenzt.
 - **Was an Anthropic oder OpenAI geht**: die Inhalte, die die KI liest, um dir zu antworten, gemäß den Bedingungen deines Abos.
 
@@ -579,6 +666,123 @@ Jeder Entwurf kommt mit einem Link zurück, um ihn **in Éclair zu öffnen**; je
 - **Éclair ist in einem Unterordner installiert**: Manche Apps suchen die Autorisierung im Stammverzeichnis der Domain. Installiere Éclair besser im Stammverzeichnis einer Domain oder Subdomain.
 - **Firewall oder Bot-Schutz** (Cloudflare …): Lass `/_eclair/` und `/.well-known/` durch.
 - **Ein Vorschlag lässt sich nicht mehr übernehmen**: Der Inhalt hat sich inzwischen geändert; bitte die KI erneut um die Änderung.
+- **„Diesen Vorschlag gibt es nicht mehr“** (Design, Menü, Kategorie, Weiterleitung): Er wurde bereits gespeichert oder ist älter als 14 Tage.
+- **Die KI sagt, sie könne kein Design oder Menü vorschlagen**: Das Kästchen war beim Verbinden nicht angehakt, oder die App wurde vor 2.6 verbunden. Entziehe ihr den Zugriff unter Einstellungen › KI-Assistent und verbinde sie dann neu.
+
+---
+
+## Interne Links: das Audit deiner ganzen Website
+
+Die Analyse im Editor bewertet eine Seite nach der anderen. Das Menü **Interne Links** geht alle deine Inhalte durch, die online sind, und zeigt dir für die ganze Website:
+
+- **Defekte Links**: ein Link, der zu einer Adresse deiner Website führt, die es nicht oder nicht mehr gibt (gelöschte Seite, Entwurf, geplanter Artikel, geschlossener Shop), auch in deinen Menüs. Öffne den Inhalt und korrigiere oder entferne den Link.
+- **Verwaiste Seiten**: eine Seite, die online ist, die man aber von der Startseite oder einem Menü aus nicht erreicht, wenn man den Links folgt, die die Website anzeigt. Verlinke sie in einem thematisch nahen Inhalt oder nimm sie in ein Menü auf. Ist es dein Blog oder dein Shop, auf den nichts verweist, sagt Éclair dir das nur einmal: Füge ihn einem Menü hinzu.
+- **Doppelte Keyphrasen**: Mehrere Inhalte in derselben Sprache zielen auf dieselbe Keyphrase und konkurrieren miteinander (Groß- und Kleinschreibung, Akzente und einfache Pluralformen werden ignoriert). Behalte eine Hauptseite und gib den anderen eine genauere Keyphrase, oder führe sie zusammen.
+- **Nie in einem Text verlinkt**: Inhalte, die die Website von selbst auflistet (Blog, Kategorie, Shop), die aber kein Text und kein Menü verlinkt. Ein Link aus einem thematisch nahen Artikel hilft ihnen.
+- Eingeklappt am Seitenende: die Inhalte ohne Keyphrase, die Inhalte, die zu keiner anderen Seite führen, und die Zahl der erhaltenen und gesetzten Links je Inhalt.
+
+Die Analyse läuft beim Öffnen des Bildschirms von selbst neu, wenn sich deine Website geändert hat; die Schaltfläche **Analyse wiederholen** startet sie bei Bedarf neu. Das Dashboard zeigt eine kurze Karte, wenn es etwas zu korrigieren gibt. Auf deinen öffentlichen Seiten und beim Anzeigen des Dashboards wird nichts berechnet: Die Analyse dauert etwa 30 ms für 500 Inhalte und eine halbe Sekunde für 10.000 (lokal gemessen). Auf einer sehr großen Website oder einem langsamen Hosting kann sie sich auf die neuesten Inhalte beschränken: Der Bildschirm sagt das.
+
+Die Übersetzungen desselben Inhalts erzeugen kein Scheinproblem, und Seiten, die von Suchmaschinen ausgeschlossen sind (noindex), werden nie als verwaist gemeldet. Deine KI liest dasselbe Audit über den [MCP-Connector](#was-die-ki-tun-kann): `get_analysis` ohne ID fügt es seiner Übersicht bei.
+
+Grenzen: Links, die ein Theme der Website hinzufügt, werden nicht gelesen, und der Anker eines Links (`#…`) wird nicht geprüft.
+
+---
+
+## Besuche: woher deine Besucher kommen
+
+**KI-Bots** sagt dir, welche KIs deine Website *lesen*; **Besuche** sagt dir, wie viele Menschen von dort *kommen*. Füge die Funktion unter **Funktionen › Besuche** hinzu: Solange du das nicht getan hast, wird nichts erfasst.
+
+- **Gezählt werden Einstiege**, nicht Seitenaufrufe. Ein Einstieg ist eine Person, die eine Seite deiner Website öffnet und dabei von woanders kommt (eine Suchmaschine, ein KI-Assistent, ein soziales Netzwerk, eine andere Website) oder ohne Herkunftsangabe (Lesezeichen, eingetippte Adresse, Link aus einer E-Mail). Die Navigation von einer Seite deiner Website zur nächsten wird nicht gezählt: Da Éclair Seiten beim Überfahren mit der Maus vorab lädt, wäre ein serverseitiger Zähler für Seitenaufrufe falsch.
+- **Fünf Quellenfamilien**: KI-Assistenten (ChatGPT, Perplexity, Claude, Gemini, Copilot, Le Chat …), Suchmaschinen, soziale Netzwerke, andere Websites sowie Direktzugriff oder unbekannte Quelle. Diese letzte Familie enthält auch Bots, die sich nicht zu erkennen geben: Lies sie als Größenordnung.
+- **Der Bildschirm** (7, 30 oder 90 Tage): Summe der Einstiege, Anteil jeder Familie, Aufschlüsselung nach KI-Assistent, häufigste Einstiegsseiten über KIs und über alle Quellen zusammen.
+- **Was für jeden Einstieg erfasst wird**: die Stunde (nicht die Minute), die Adresse der Seite und die Quelle, also die Domain, von der die Person kommt, oder der `utm_source`-Wert des Links (ChatGPT hängt `utm_source=chatgpt.com` an seine Links an). **Was nie erfasst wird**: die IP-Adresse, der Browser, ein Cookie, eine Kennung, die vollständige Adresse der Herkunftsseite. Nichts verbindet zwei Einstiege derselben Person, und die Website setzt weiterhin kein Cookie.
+- Nicht gezählt werden: Bots, die sich zu erkennen geben, Vorabladungen des Browsers, in der Verwaltung angemeldete Personen, Fehler, Dateien (Feeds, Sitemap, `.md`-Versionen).
+- Das Protokoll ist begrenzt (256 KB pro Tag, 13 Monate) und bleibt auf deinem Server, von Backups ausgeschlossen. Deine KI kann es über den [MCP-Connector](#werkzeuge-der-aktiven-funktionen) lesen (`get_visits`).
+
+Gut zu wissen, um diese Zahlen zu lesen:
+
+- Es sind **Einstiege, keine eindeutigen Besucher**: Eine Person, die dreimal wiederkommt, zählt dreimal.
+- Die Zahl für die **KI-Assistenten ist ein Mindestwert**: Manche Apps geben nicht an, woher der Klick kommt, und der Einstieg wird dann unter „Direktzugriff“ eingeordnet. KI-Antworten, die in Google oder Bing eingebaut sind, kommen dagegen als Besuche über eine Suchmaschine an.
+- Deine eigenen Besuche werden nicht gezählt, solange du in der Verwaltung angemeldet bist.
+- Um deine Kampagnen zu erkennen, hänge `?utm_source=newsletter` (oder ein anderes Wort) an deine Links an: Dieses Wort erscheint in den Quellen.
+
+Es sind Größenordnungen, keine zertifizierte Reichweitenmessung.
+
+---
+
+## Google Search Console: deine Suchanfragen und deine Positionen
+
+**Besuche** zählt die Menschen, die ankommen; **Google Search Console** sagt, wonach sie bei Google gesucht haben, wie oft deine Website angezeigt wurde und auf welchem Platz. Füge die Funktion unter **Funktionen › Google Search Console** hinzu: Deine Zahlen erscheinen in deiner Verwaltung, und deine KI kann sie über den [MCP-Connector](#werkzeuge-der-aktiven-funktionen) lesen, um auszuwählen, was zu schreiben oder zu verbessern ist. Es ist ein reiner Lesezugriff: Éclair kann in deiner Search Console nichts ändern, und auf deinen öffentlichen Seiten wird nichts geladen.
+
+**Bevor du anfängst**: Deine Website muss bereits eine Property in deiner [Search Console](https://search.google.com/search-console) sein (das Verifizierungs-Tag fügst du unter **Einstellungen › SEO** ein).
+
+**Die Verbindung (etwa zehn Minuten, einmalig)** läuft über ein „Dienstkonto“: einen kostenlosen technischen Zugang, den du bei Google anlegst und dem du erlaubst, deine Property zu lesen. Die Seite der Funktion führt dich hindurch, mit einem Link für jeden Schritt:
+
+1. Lege in der Google-Cloud-Konsole ein Projekt an und aktiviere dafür die API **Google Search Console API**.
+2. Lege ein Dienstkonto an (eine Rolle musst du nicht auswählen).
+3. Erstelle für dieses Konto einen Schlüssel im Format **JSON**: Eine `.json`-Datei wird heruntergeladen.
+4. In der Search Console unter **Einstellungen › Nutzer und Berechtigungen › Nutzer hinzufügen**: Füge die E-Mail-Adresse des Dienstkontos ein (sie endet auf `gserviceaccount.com`), mit eingeschränkter Berechtigung.
+5. Öffne die `.json`-Datei mit einem Texteditor, kopiere ihren gesamten Inhalt, füge ihn auf der Seite der Funktion ein, gib deine Property an und klicke auf **Verbinden**.
+
+Die Property schreibst du genau so wie in der Search Console: `https://www.beispiel.de/` (URL-Präfix, mit dem abschließenden Schrägstrich) oder `sc-domain:beispiel.de` (Domain). **Verbindung testen** sagt genau, was Google ablehnt: API nicht aktiviert, Dienstkonto nicht zur Property hinzugefügt, Property falsch geschrieben, Schlüssel gelöscht, Serveruhr verstellt.
+
+**Was der Bildschirm zeigt**, für die letzten 28 Tage, zu denen Google Zahlen hat, im Vergleich zu den 28 Tagen davor:
+
+- Klicks, Impressionen, Klickrate und durchschnittliche Position, mit ihrer Entwicklung, und die Klicks Tag für Tag;
+- **In Reichweite**: die Suchanfragen, bei denen Google bereits eine deiner Seiten zwischen Platz 5 und Platz 20 zeigt. Sie wird gesehen, aber noch selten gewählt: Oft lohnt es sich gerade dort, einen Titel, eine Antwort oder die Links von deinen anderen Seiten zu überarbeiten;
+- die wichtigsten Suchanfragen und die wichtigsten Seiten, mit einem Link zum Editor jeder Seite.
+
+Gut zu wissen:
+
+- Google veröffentlicht seine Zahlen mit einigen Tagen Verzögerung und liefert nur die wichtigsten Zeilen: Die Summe der Suchanfragen kann unter den Gesamtwerten liegen.
+- Die Zahlen werden auf deiner Website gespeichert und höchstens einmal alle 12 Stunden aktualisiert: automatisch, wenn die geplante Aufgabe der Funktionen stündlich aufgerufen wird (Seite **Funktionen**), sonst mit der Schaltfläche **Aktualisieren**. Weder das Dashboard noch deine öffentlichen Seiten rufen Google auf.
+- **Der Schlüssel ist ein Geheimnis**: Er bleibt auf deinem Server, von Backups ausgeschlossen, und wird nie wieder angezeigt oder an deine KI weitergegeben. **Trennen** löscht ihn von der Website; damit er nirgendwo mehr funktioniert, lösche ihn auch in Google Cloud (Dienstkonto, Tab „Schlüssel“).
+- Verbinden und Trennen erfordern das Recht „Einstellungen“ und dein Passwort; die Zahlen zu sehen, das Recht „Inhalte“.
+- Wenn Google in Schritt 3 das Erstellen des Schlüssels verweigert, verbietet es deine Google-Workspace-Organisation: Bitte ihren Administrator, diese Regel aufzuheben, oder lege das Projekt mit einem persönlichen Google-Konto an.
+- Nötig sind die PHP-Erweiterungen `openssl` und `curl` (bei fast allen Hostern vorhanden).
+
+Es sind Feststellungen, mit denen du entscheidest, woran du arbeitest, nie ein Versprechen für eine Position oder für Traffic.
+
+---
+
+## Webhooks (Make, Zapier, n8n)
+
+Die Funktion **Webhooks** benachrichtigt das Werkzeug deiner Wahl, wenn sich deine Website ändert: einen Artikel automatisch in deinen sozialen Netzwerken veröffentlichen, ihn in deinen Newsletter aufnehmen, jede Kontaktnachricht an dein CRM senden …
+
+1. Füge unter **Funktionen** die Funktion **Webhooks** hinzu.
+2. Erstelle in deinem Werkzeug (Make: Modul *Webhooks › Custom webhook*; Zapier: *Webhooks by Zapier › Catch Hook*; n8n: Node *Webhook*) eine Empfangsadresse mit `https://` und kopiere sie.
+3. Füge sie unter **Webhooks › Adresse einstellen** ein und hake an, was du empfangen willst: die **Inhalte** (veröffentlicht, geändert, von der Website genommen, gelöscht) und, wenn du möchtest, die **Nachrichten** des Kontaktformulars. Dieses zweite Kästchen sendet Name, E-Mail-Adresse und Text jeder Nachricht an diese Adresse: Hake es nur für ein Werkzeug an, das du unter Kontrolle hast.
+4. Klicke auf **Test senden**: Dein Werkzeug muss ein `ping`-Ereignis erhalten.
+
+Jede Zustellung ist eine `POST`-Anfrage im JSON-Format:
+
+```json
+{
+  "event": "content.published",
+  "site": "https://beispiel.de",
+  "sent": "2026-12-01T09:30:00+01:00",
+  "data": { "id": "…", "type": "post", "title": "…", "url": "https://beispiel.de/blog/…", "path": "/blog/…", "lang": "fr",
+            "summary": "…", "image": "https://beispiel.de/media/…", "date": "…", "updated": "…", "category": "…" }
+}
+```
+
+| Ereignis | Wann |
+|---|---|
+| `content.published` | ein Inhalt geht online (ein geplanter Artikel: zu seiner Uhrzeit) |
+| `content.updated` | ein Inhalt, der online ist, wird geändert |
+| `content.unpublished` | ein Inhalt, der online ist, wird wieder zum Entwurf |
+| `content.deleted` | ein Inhalt, der online ist, wird gelöscht |
+| `message.received` | eine Nachricht kommt über das Kontaktformular an (`data`: `name`, `email`, `message`, `page`, `date`) |
+| `ping` | du hast auf „Test senden“ geklickt |
+
+- **Deine Website wird nicht langsamer**: Gesendet wird, nachdem der Besucher seine Antwort erhalten hat, nur ein einziges Mal, höchstens 5 Sekunden lang. Ein Fehlschlag wird unter **Letzte Zustellungen** vermerkt und nicht wiederholt.
+- **Prüfe die Signatur**: Der Header `X-Eclair-Signature` enthält `sha256=`, gefolgt vom HMAC-SHA256 des Anfrageinhalts mit dem **Signaturschlüssel**, der auf der Seite angezeigt wird. Er bleibt auf deinem Server, von Backups ausgeschlossen; **Neuer Schlüssel** ersetzt den alten sofort.
+- **Nur eine öffentliche `https://`-Adresse**: nie dein eigener Server oder ein privates Netz, und Weiterleitungen wird nicht gefolgt.
+- Höchstens 120 Zustellungen pro Stunde; ein Massenimport (WordPress-Migration) löst nichts aus.
+- Ein **geplanter** Artikel wird zu seiner Uhrzeit gemeldet, wenn die geplante Aufgabe der Funktionen stündlich aufgerufen wird (Seite „Funktionen“), sonst bei der nächsten Änderung an der Website.
+
+Entwickler können in ihrer eigenen Funktion auf dieselben Ereignisse reagieren: siehe [Funktionsvertrag](EXTENSION-CONTRACT.md).
 
 ---
 
@@ -599,6 +803,7 @@ Jeder Entwurf kommt mit einem Link zurück, um ihn **in Éclair zu öffnen**; je
 - **Brute-Force-Schutz**: Jeder Versuch wird reserviert, bevor er geprüft wird, und jedes Limit ist streng: nie mehr Versuche pro Zeitraum, auch nicht parallel oder nach einer Sperre; Limits pro Netzwerk (IPv4-Adresse bzw. /64-Block bei IPv6) und pro angegriffenem Konto. **Dein gewohntes Gerät wird nie ausgesperrt**, auch nicht von einem Angreifer, der absichtlich falsche Passwörter eingibt. Höchstens zwei Passwortprüfungen gleichzeitig für unbekannte Geräte, dazu ein Platz, der deinen gewohnten Geräten und angemeldeten Personen vorbehalten ist: Eine Flut von Anfragen kann den Speicher nicht erschöpfen und dich nicht mehr aussperren.
 - **Gewohnte Geräte**: Ein neues Passwort, „Meine anderen Geräte abmelden“ oder „Alle abmelden“, eine Passwort-Zurücksetzung durch einen Administrator und die Notfall-Zurücksetzung per FTP lassen das Konto seine gewohnten Geräte vergessen; der Browser, der die Änderung vornimmt, wird weiterhin erkannt. Nach dem Update auf 1.10.3 wird jedes Gerät bei seiner nächsten erfolgreichen Anmeldung wieder zum gewohnten Gerät.
 - **Zwei-Faktor-Authentifizierung per TOTP** (Google Authenticator, 1Password, Bitwarden …) mit QR-Code und 8 Wiederherstellungscodes, die nur einmal angezeigt werden; jeder Code funktioniert nur einmal, auch bei parallelen Anfragen; nach 10 falschen Codes wird die 2FA des Kontos 15 Minuten lang gesperrt und der Inhaber per E-Mail benachrichtigt. Solange sie aktiv ist, lässt sie sich im Profil nicht mehr neu einrichten: Um das Smartphone zu wechseln, deaktiviere sie mit deinem aktuellen Passwort und aktiviere sie dann wieder. Beim Aktivieren wird das Passwort erneut abgefragt, wenn deine Anmeldung mehr als 15 Minuten zurückliegt, und falsche Einrichtungscodes sind auf 10 pro 15 Minuten begrenzt. Unter **Benutzer** kann ein Administrator seine **eigene** 2FA nicht mehr deaktivieren: Er nutzt dafür **Mein Profil**, das das aktuelle Passwort verlangt.
+- **Passkeys (WebAuthn)**: Anmeldung ohne Passwort von einem Smartphone, einem Computer, einem Passwortmanager oder einem Sicherheitsschlüssel aus, [in Mein Profil hinzugefügt](#ohne-passwort-anmelden-passkey) (höchstens 5 pro Konto). Éclair verlangt, dass das Gerät die Person prüft (Fingerabdruck, Gesicht oder PIN): Ein Passkey deckt also beide Faktoren ab, und es wird kein zusätzlicher Code verlangt. Die Website speichert nur den öffentlichen Schlüssel; jede Anmeldung signiert eine einmalige Challenge, die an die exakte Adresse der Website gebunden ist (phishing-resistent); ein Passkey, dessen Signaturzähler zurückgeht, wird abgelehnt und das Ereignis im Sicherheitsprotokoll vermerkt. Dieselben Versuchslimits wie beim Passwort. Beim Hinzufügen eines Passkeys wird das Passwort erneut abgefragt; eine per Passkey geöffnete Sitzung fragt es bei sensiblen Aktionen erneut ab. Eine Passwort-Zurücksetzung (Administrator oder Notfall-Zurücksetzung per FTP) löscht die Passkeys des Kontos. Ohne Bibliothek und ohne Drittdienst.
 - **Konten werden atomar geändert**: Eine laufende Anmeldung kann niemals eine Passwortänderung, eine allgemeine Abmeldung, die Aktivierung der 2FA, eine Herabstufung oder eine Löschung rückgängig machen. Zwei Administratoren, die sich im selben Moment gegenseitig löschen oder herabstufen, können die Website nicht mehr ohne Administrator zurücklassen, und zwei Konten können nie dieselbe Anmelde-E-Mail haben.
 - **Erneute Passwortabfrage** bei sensiblen Aktionen (Backup, Verbindung mit Google Drive, Update, Kontoverwaltung, erweiterte Einstellungen, Änderung der E-Mail-Adresse), wenn die Anmeldung mehr als 15 Minuten zurückliegt. Ein falsches aktuelles Passwort zählt überall zum selben Limit (Passwortänderung im Profil, Deaktivieren der 2FA, neue Backup-Codes, Bestätigung sensibler Aktionen): 10 Versuche pro 15 Minuten. Vorläufige Passwörter müssen bei der ersten Anmeldung ersetzt werden.
 - **Gehärtete Sitzungen**: keine Sitzung vor der Anmeldung (Bots können die Festplatte nicht füllen), Cookies mit `HttpOnly`, `Secure`, `SameSite=Strict`, Neuerzeugung bei der Anmeldung, Abmeldung bei Inaktivität, an den Browser gebunden, „Meine anderen Geräte abmelden“ und „Alle abmelden“. Diese beiden Schaltflächen starten weder die Passwortbestätigung (15 Minuten) noch die Lebensdauer der Sitzung (48 Stunden) neu, und eine noch laufende Anfrage kann eine Abmeldung nicht mehr rückgängig machen. Die Verwaltung wird auf HTTPS gezwungen, sobald die Website es nutzt.
@@ -613,7 +818,7 @@ Jeder Entwurf kommt mit einem Link zurück, um ihn **in Éclair zu öffnen**; je
 - **Bilder werden beim Hochladen neu kodiert** (entfernt versteckte Nutzlasten sowie EXIF-/GPS-Daten); animierte GIFs werden Block für Block neu geschrieben; jedes Bild mit Code wird abgelehnt; maximal 40 Megapixel; SVGs werden abgelehnt, keine Skripte und keine Dateilisten in `/media`.
 
 **Verwaltung**
-- **Anpassbare Adresse der Verwaltung** (weniger Bots), Rollen Administrator / Redakteur; die Schaltfläche „Bearbeiten“ der Website verrät diese Adresse nicht.
+- **Anpassbare Adresse der Verwaltung** (weniger Bots), Rollen Administrator / Redakteur / Mitwirkender (siehe [Die drei Rollen](#die-drei-rollen)); die Schaltfläche „Bearbeiten“ der Website verrät diese Adresse nicht.
 - **Abgeschottete Backups auf Google Drive**: Zugriff nur auf die von Éclair erstellten Dateien, verschlüsseltes und widerrufbares Token, das nie in einem Backup landet; das Verbinden erfordert die Bestätigung des Passworts und ist an die Sitzung des Administrators gebunden, der es startet: Der Code erscheint nur dort, und nur innerhalb von 15 Minuten nach ihrem Start. Die Seite „Sicherheit“ zeigt, wer die Verbindung hergestellt hat. Wird dieses Konto gelöscht oder ist es kein Administrator mehr, stoppen die Backups, die Verbindung wird entfernt und die Administratoren werden gebeten, sie neu herzustellen.
 - **KI-Assistent mit festen Grenzen**: nur Entwürfe und Vorschläge, verschlüsselte API-Schlüssel, die von Backups ausgeschlossen sind, Monatsbudget und Tageslimit (Details im Abschnitt [KI-Assistent](#sicherheit-und-datenschutz)).
 - **Begrenzte Protokolle** (gekürzte Felder, höchstens 2 MB pro Protokoll): Sie lassen sich nicht aufblähen. Ein volles Protokoll wird zum vorherigen Segment (`*-1.php`), statt seine ältere Hälfte zu verlieren; gespeicherte E-Mail-Adressen und Browserangaben werden nach 100 Zeichen abgeschnitten. Anonyme Fehlanmeldungen haben ihre eigene Datei, `data/logs/login-failures.php`: Eine Flut von Versuchen verdrängt die echten Ereignisse nicht mehr aus dem Sicherheitsprotokoll. Die Seite „Sicherheit“ zeigt die letzten echten Ereignisse und die letzten anonymen Fehlanmeldungen.
@@ -710,7 +915,7 @@ DeinNeuesPasswort2026
 
 Ersetze das Beispiel in der dritten Zeile durch dein eigenes neues Passwort (mindestens 10 Zeichen): Das Beispiel selbst wird abgelehnt.
 
-Melde dich innerhalb von 24 Stunden **mit dieser E-Mail-Adresse und diesem neuen Passwort an**: Das Passwort wird ersetzt, die Zwei-Faktor-Authentifizierung dieses Kontos deaktiviert, deine anderen Sitzungen werden beendet und die Datei wird automatisch gelöscht. Niemand sonst kann das auslösen (man müsste ihren Inhalt kennen); eine Datei ohne die erste Zeile oder mit einem Datum, das mehr als eine Stunde in der Zukunft liegt, wird abgelehnt und gelöscht.
+Melde dich innerhalb von 24 Stunden **mit dieser E-Mail-Adresse und diesem neuen Passwort an**: Das Passwort wird ersetzt, die Zwei-Faktor-Authentifizierung dieses Kontos deaktiviert, seine Passkeys werden gelöscht, deine anderen Sitzungen werden beendet und die Datei wird automatisch gelöscht. Niemand sonst kann das auslösen (man müsste ihren Inhalt kennen); eine Datei ohne die erste Zeile oder mit einem Datum, das mehr als eine Stunde in der Zukunft liegt, wird abgelehnt und gelöscht.
 
 **„Der Server ist stark ausgelastet“ bei jeder Anmeldung**: Erscheint die Meldung weiterhin, obwohl niemand deine Website angreift, ist vielleicht eine der Dateien `data/.login-N.lock` unbrauchbar: Lösche sie per FTP (Éclair legt sie neu an).
 
@@ -785,7 +990,7 @@ i18n/                    lesbare Quellen der Übersetzungen (kompiliert von tool
 tests/run.php            Unit-Tests + HTTP-Integration (einschließlich der Angriffe aus dem Sicherheitsaudit)
 tests/fake-ai.php        simulierte KI-Anbieter (Claude, ChatGPT, Bilder): Der Assistent wird ohne Schlüssel und ohne Kosten getestet
 tests/shop.php           Themes und Shop (Produktseiten, Stripe, PayPal, Revolut, JSON-LD, Merchant-Center-Feed)
-tests/mcp.php            MCP-Connector (OAuth, PKCE, Protokoll, Widerruf) und Wahl der KI
+tests/mcp.php            MCP-Connector (OAuth, PKCE, Protokoll, Widerruf, Rechte pro Verbindung, Design, Abschnitte, Struktur, Aktionsprotokoll) und Wahl der KI
 tests/design.php         Art Directions (Kontraste, CSS, Schriften, präparierte Einstellungen, KI) und Design-Score
 tests/ux.php             Bedienbarkeit von 1.11 (Rückgängig/Wiederholen, Bestätigungsfenster, Leiste des visuellen Modus, Mikroanimationen)
 tests/ai-visits.php      KI-Bots von 1.12 (Erkennung, Protokoll von index.php ohne IP, Obergrenze, Seite und Karte)
@@ -796,6 +1001,15 @@ tests/discover.php       Google Discover in 1.14 (bereit für Discover; AdSense-
 tests/usage.php          Website-Zwecke in 1.14 (Website-Typen, angepasstes Dashboard, Einstellung)
 tests/update.php         Update mit einem Klick (simulierter signierter Kanal: Signatur, präpariertes Archiv, Syntax, automatische und manuelle Rückkehr)
 tests/drive.php          Backups auf Google Drive (tests/fake-google.php: simuliertes OAuth und simuliertes Drive, Upload in Teilen, Wiederaufnahme)
+tests/webhooks.php       Ereignisse der Funktionen und Webhooks in 2.6 (tests/fake-hook.php: signierte Zustellung, interne Adressen abgelehnt, geplante Inhalte)
+tests/roles.php          Rolle Mitwirkender in 2.6 (nur Entwürfe, über den Editor, die API und die Medien)
+tests/share.php          teilbarer Vorschau-Link in 2.6 (gehashtes Token, 404 der Website, Limits, Header, Widerruf)
+tests/blocks.php         Präsentationsblöcke in 2.6 (Bereinigung, Ausgabe, CSS nur in die Seiten eingefügt, die sie verwenden)
+tests/audit.php          Audit der internen Links in 2.6 (defekte Links, verwaiste Seiten, doppelte Keyphrasen, Cache, Obergrenzen)
+tests/visits.php         Funktion Besuche in 2.6 (Einstiege von index.php ohne IP und ohne Cookie notiert, Quellen, Obergrenze)
+tests/local.php          Tätigkeit des lokalen Geschäfts in den strukturierten Daten
+tests/passkeys.php       Passkeys in 2.6 (simulierter Authenticator: Hinzufügen, Anmeldung, einmalige Challenge, Zähler, Versuchslimits)
+tests/search-console.php Funktion Google Search Console in 2.6 (tests/fake-gsc.php: simuliertes lokales Google, Schlüssel nie zurückgegeben, Cache, MCP-Werkzeug)
 tests/sec-*.php          Sicherheits-Regressionstests von 1.10.3
 tests/fixtures/          Referenz-Websites und Fingerabdruck ihrer öffentlichen Ausgabe (eine neue Version ändert kein einziges Byte der Website)
 tools/router.php         Router für den eingebauten PHP-Server (Entwicklung)
@@ -834,7 +1048,7 @@ Eine signierte Version lässt sich nur in einem Git-Checkout bauen und enthält 
 
 `PHP_CLI_SERVER_WORKERS` erlaubt der Website, sich selbst aufzurufen (zur Prüfung ihrer Adresse): Mit nur einem Prozess schlägt die Prüfung einfach fehl, und Weiterleitungen auf die offizielle Adresse bleiben deaktiviert.
 
-Für reine Stiländerungen nimm lieber **Eigenes CSS** (Einstellungen › Design): Es übersteht Updates. Für mehr lege ein Theme der Website in `site/themes/<id>/` an (siehe [Theme-Vertrag](THEME-CONTRACT.md)) oder importiere es unter **Themes**: Updates verändern es nie. Bearbeite `app/theme/` nicht mehr, ein Update ersetzt es. Im Archiv ist der PHP-Code kompaktiert (`php -w`, ohne Kommentare), die Views der Verwaltung sind komprimiert (per zlib gelesen), und JavaScript und CSS der Verwaltung sind verschlankt (das Archiv kommt auf etwa 895 KB): Die kommentierten Quellen liegen auf GitHub. Die Dateien der öffentlichen Website (Themes, `site.js`) werden unverändert ausgeliefert.
+Für reine Stiländerungen nimm lieber **Eigenes CSS** (Einstellungen › Design): Es übersteht Updates. Für mehr lege ein Theme der Website in `site/themes/<id>/` an (siehe [Theme-Vertrag](THEME-CONTRACT.md)) oder importiere es unter **Themes**: Updates verändern es nie. Bearbeite `app/theme/` nicht mehr, ein Update ersetzt es. Im Archiv ist der PHP-Code kompaktiert (`php -w`, ohne Kommentare), die Views der Verwaltung sind komprimiert (per zlib gelesen), und JavaScript und CSS der Verwaltung sind verschlankt (das Archiv kommt auf etwa 1.039 KB): Die kommentierten Quellen liegen auf GitHub. Die Dateien der öffentlichen Website (Themes, `site.js`) werden unverändert ausgeliefert.
 
 ---
 

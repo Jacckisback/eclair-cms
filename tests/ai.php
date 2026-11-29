@@ -188,7 +188,7 @@ try {
     $log = $fakeLog();
     $messagesCalls = array_values(array_filter($log, fn ($l) => $l['p'] === '/v1/messages'));
     check('requêtes Anthropic : 3 appels, outils déclarés, profil dans les consignes', count($messagesCalls) === 3
-        && count($messagesCalls[0]['b']['tools']) === 6 && str_contains($messagesCalls[0]['b']['system'][0]['text'], 'Chaleureux, tutoiement'));
+        && count($messagesCalls[0]['b']['tools']) === 7 && str_contains($messagesCalls[0]['b']['system'][0]['text'], 'Chaleureux, tutoiement'));
     check('consignes : contexte variable hors cache', !isset($messagesCalls[0]['b']['system'][1]['cache_control']) && str_contains($messagesCalls[0]['b']['system'][1]['text'], 'Atelier Test'));
     $usage = json_decode(substr((string) file_get_contents($copy . '/data/ai/usage.php'), strlen(Store::GUARD)), true);
     $month = $usage['months'][array_key_last($usage['months'] ?? []) ?? ''] ?? []; // mois du site (son fuseau), pas celui du test

@@ -41,6 +41,15 @@ return new class {
         return '<p class="' . e($class) . '">' . e('Salut ' . ($b['name'] !== '' ? $b['name'] : 'à toi') . ' !') . "</p>\n";
     }
 
+    /**
+     * Outil « bonjour_message » du connecteur MCP (Claude, ChatGPT) : paramètres déjà nettoyés par le noyau, compte de la
+     * connexion en second. Renvoie des données pour le modèle ; une clé « error » signale un échec.
+     */
+    public function mcpMessage(array $args, array $user, array $ctx): array
+    {
+        return ['message' => (string) $ctx['settings']['message'], 'for' => $args['name'] !== '' ? $args['name'] : '(nobody in particular)'];
+    }
+
     /** Tâche quotidienne (adresse secrète des tâches des fonctions). */
     public function daily(array $ctx): void
     {

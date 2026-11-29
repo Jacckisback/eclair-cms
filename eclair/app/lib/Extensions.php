@@ -31,6 +31,20 @@ final class Extensions
     /** Champs déclaratifs (réglages, blocs) : le noyau les valide, la capacité ne reçoit que des valeurs propres. */
     public const FIELDS = ['text', 'textarea', 'url', 'number', 'bool', 'select'];
     private const MIN_EVERY = 3600;
+    /**
+     * Noms d'outils du connecteur MCP réservés au noyau (AiTools, SiteTools, Mcp) : une fonction ne peut pas les déclarer,
+     * ni donc remplacer un outil dont la personne a lu la description sur l'écran d'accord.
+     */
+    public const MCP_RESERVED = ['get_site', 'search_content', 'get_content', 'create_draft', 'update_content', 'update_sections', 'find_media', 'get_migration',
+        'generate_image', 'publish_content', 'get_analysis', 'get_design', 'propose_design', 'get_structure', 'propose_menu', 'propose_category', 'propose_redirect'];
+
+    /**
+     * Événements du noyau qu'une fonction peut écouter (manifeste « events ») : un contenu arrive en ligne, y est modifié,
+     * en sort, est programmé ou supprimé ; un message du formulaire de contact est reçu. L'appel a lieu après la réponse.
+     */
+    public const EVENTS = ['content.published', 'content.updated', 'content.unpublished', 'content.scheduled', 'content.deleted', 'message.received'];
+    /** Événements en attente de la requête : [événement, données, fonctions à l'écoute]. */
+    private static array $queue = [];
 
     private static ?array $state = null;
     /** Objets chargés (id => objet renvoyé par le fichier d'entrée). */
@@ -153,6 +167,9 @@ final class Extensions
                 'render' => (string) ($b['render'] ?? ''), 'fields' => $fields($b['fields'] ?? [])], $list($m['blocks'] ?? [], 20)),
             'assets' => array_values(array_filter((array) ($m['assets'] ?? []), 'is_string')),
             'tasks' => array_map(static fn (array $t): array => ['handler' => (string) ($t['handler'] ?? ''), 'every' => max(self::MIN_EVERY, (int) ($t['every'] ?? 86400))], $list($m['tasks'] ?? [], 5)),
+            'events' => array_map(static fn (array $e): array => ['on' => (string) ($e['on'] ?? ''), 'handler' => (string) ($e['handler'] ?? '')], $list($m['events'] ?? [], 12)),
+            'mcp' => array_map(static fn (array $t): array => ['name' => (string) ($t['name'] ?? ''), 'description' => mb_substr(is_string($t['description'] ?? null) ? $t['description'] : '', 0, 600),
+                'handler' => (string) ($t['handler'] ?? ''), 'right' => (string) ($t['right'] ?? 'content'), 'write' => !empty($t['write']), 'params' => $fields($t['params'] ?? [])], $list($m['mcp'] ?? [], 10)),
             'migrations' => array_values(array_filter((array) ($m['migrations'] ?? []), static fn ($x): bool => is_string($x) && preg_match('~^[a-z0-9-]{1,40}$~', $x))),
             'data' => ['schema' => (int) ($m['data']['schema'] ?? 1)],
             'provenance' => is_array($m['provenance'] ?? null) ? array_map('strval', array_filter($m['provenance'], 'is_scalar')) : [],
@@ -239,6 +256,17 @@ final class Extensions
         foreach ($m['blocks'] as $b) {
             if (!preg_match('~^' . preg_quote($m['id'], '~') . '/[a-z][a-z0-9-]{0,39}$~', $b['type']) || !preg_match('~^[a-zA-Z][a-zA-Z0-9]{0,40}$~', $b['render'])) {
                 $errors[] = t('Bloc refusé : son type doit commencer par « {id}/ » ({t}).', ['id' => $m['id'], 't' => $b['type']]);
+            }
+        }
+        foreach ($m['events'] as $ev) {
+            if (!in_array($ev['on'], self::EVENTS, true) || !preg_match('~^[a-zA-Z][a-zA-Z0-9]{0,40}$~', $ev['handler'])) {
+                $errors[] = t('Événement inconnu : {e}.', ['e' => mb_substr($ev['on'], 0, 60)]);
+            }
+        }
+        foreach ($m['mcp'] as $tool) {
+            if (!preg_match('~^[a-z][a-z0-9_]{2,40}$~', $tool['name']) || in_array($tool['name'], self::MCP_RESERVED, true) || trim($tool['description']) === ''
+                || !in_array($tool['right'], self::RIGHTS, true) || !preg_match('~^[a-zA-Z][a-zA-Z0-9]{0,40}$~', $tool['handler'])) {
+                $errors[] = t('Outil du connecteur MCP refusé : {n}.', ['n' => mb_substr($tool['name'], 0, 60)]);
             }
         }
         foreach ($m['assets'] as $file) {
@@ -686,6 +714,88 @@ final class Extensions
         return $out;
     }
 
+    /* ─────────────────────────────── Événements ─────────────────────────────── */
+
+    /**
+     * Prévient les fonctions actives qui écoutent cet événement (manifeste « events ») : handler(string $event, array $data,
+     * array $ctx): void. Rien n'est lu ni chargé si aucune fonction n'écoute. L'appel est fait après la réponse (une fonction
+     * lente, un webhook qui ne répond pas, ne retardent ni l'enregistrement ni le visiteur) ; une erreur est journalisée.
+     */
+    public static function emit(string $event, array $data): void
+    {
+        $listeners = [];
+        foreach (self::active() as $id => $m) {
+            foreach ((array) ($m['events'] ?? []) as $ev) {
+                if ($ev['on'] === $event) {
+                    $listeners[] = [(string) $id, (string) $ev['handler']];
+                }
+            }
+        }
+        if (!$listeners) {
+            return;
+        }
+        self::$queue[] = [$event, $data, $listeners];
+        if (count(self::$queue) === 1) {
+            register_shutdown_function(static function (): void {
+                Http::finish();
+                self::flush();
+            });
+        }
+    }
+
+    /** Appelle les fonctions à l'écoute des événements en attente (fin de requête ; aussi appelée par les tests). */
+    public static function flush(): void
+    {
+        $queue = self::$queue;
+        self::$queue = [];
+        foreach ($queue as [$event, $data, $listeners]) {
+            foreach ($listeners as [$id, $handler]) {
+                self::call($id, $handler, [$event, $data, self::context($id)]);
+            }
+        }
+    }
+
+    /* ─────────────────────────── Outils du connecteur MCP ─────────────────────────── */
+
+    /**
+     * Outils que les fonctions actives ajoutent au connecteur MCP (manifeste « mcp »), pour ce compte : seuls ceux dont il a
+     * le droit. Si deux fonctions déclarent le même nom, la première (ordre d'activation) le garde. Le manifeste enregistré
+     * suffit : aucun code de fonction n'est chargé pour dresser cette liste.
+     */
+    public static function mcpTools(array $user): array
+    {
+        $out = [];
+        foreach (self::active() as $id => $m) {
+            foreach ((array) ($m['mcp'] ?? []) as $tool) {
+                if (isset($out[$tool['name']]) || in_array($tool['name'], self::MCP_RESERVED, true) || !Auth::allows($user, (string) $tool['right'])) {
+                    continue;
+                }
+                $props = [];
+                foreach ($tool['params'] as $f) {
+                    $props[$f['key']] = match ($f['type']) {
+                        'bool' => ['type' => 'boolean'],
+                        'number' => ['type' => 'number'],
+                        'select' => ['type' => 'string', 'enum' => array_values($f['options'])],
+                        default => ['type' => 'string'],
+                    } + ($f['label'] !== $f['key'] ? ['description' => $f['label']] : []);
+                }
+                $out[$tool['name']] = ['name' => $tool['name'], 'description' => $tool['description'], 'ext' => (string) $id, 'handler' => $tool['handler'], 'read' => !$tool['write'],
+                    'params' => $tool['params'], 'schema' => ['type' => 'object', 'properties' => $props ?: new \stdClass(), 'additionalProperties' => false]];
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Exécute l'outil d'une fonction : paramètres nettoyés par le noyau (types, longueurs, choix), puis
+     * handler(array $args, array $user, array $ctx): array. null : outil indisponible ou erreur (journalisée).
+     */
+    public static function mcpCall(array $tool, array $args, array $user): ?array
+    {
+        $result = self::call((string) $tool['ext'], (string) $tool['handler'], [self::clean((array) $tool['params'], $args), $user, self::context((string) $tool['ext'])]);
+        return is_array($result) ? $result : null;
+    }
+
     /* ─────────────────────────────── Blocs ─────────────────────────────── */
 
     /** Déclaration d'un bloc d'une capacité active, ou null. */
@@ -838,7 +948,7 @@ final class Extensions
         $exts = [];
         foreach (self::installed() as $id => $m) {
             $exts[] = ['id' => $id, 'name' => (string) ($m['name'] ?? $id), 'version' => (string) ($m['version'] ?? ''), 'status' => (string) $m['status'],
-                'provides' => (array) ($m['provides'] ?? []), 'blocks' => array_column((array) ($m['blocks'] ?? []), 'type'),
+                'provides' => (array) ($m['provides'] ?? []), 'blocks' => array_column((array) ($m['blocks'] ?? []), 'type'), 'mcp' => array_column((array) ($m['mcp'] ?? []), 'name'), 'events' => array_values(array_unique(array_column((array) ($m['events'] ?? []), 'on'))),
                 'routes' => array_column((array) ($m['routes']['public'] ?? []), 'path'), 'compatible' => $m['errors'] === []];
         }
         $themes = [];
@@ -855,6 +965,7 @@ final class Extensions
             'extensions' => $exts,
             'themes' => $themes,
             'rights' => self::RIGHTS,
+            'events' => self::EVENTS,
             'languages' => array_keys(I18n::LANGS),
         ];
     }

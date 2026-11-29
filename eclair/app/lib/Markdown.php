@@ -203,10 +203,23 @@ final class Markdown
                         . ($p['media'] !== '' ? ' (photo media:' . $p['media'] . ')' : ''), $b['items'])),
                 'posts' => '[' . t('Derniers articles') . ']',
                 'contact' => '[' . t('Formulaire de contact') . ']',
+                'testimonials' => self::tag(t('Témoignages'), $b) . implode("\n", array_map(fn ($i) => '- « ' . self::fromHtml($i['text']) . ' » — ' . $i['name'] . ($i['role'] !== '' ? ', ' . $i['role'] : ''), $b['items'])),
+                'pricing' => self::tag(t('Tarifs'), $b) . implode("\n", array_map(fn ($i) => '- ' . $i['name'] . ' : ' . trim($i['price'] . ' ' . $i['period']) . ($i['featured'] ? ' ★' : '')
+                    . ($i['text'] !== '' ? ' — ' . self::fromHtml($i['text']) : '') . implode('', array_map(fn ($p) => "\n  - " . $p, $i['features']))
+                    . ($i['button'] !== '' && $i['url'] !== '' ? "\n  [" . $i['button'] . '](' . $i['url'] . ')' : ''), $b['items'])),
+                'gallery' => self::tag(t('Galerie'), $b) . implode("\n", array_map(fn ($i) => '- ![' . $i['alt'] . '](media:' . $i['media'] . ')' . ($i['caption'] !== '' ? ' ' . self::fromHtml($i['caption']) : ''), $b['items'])),
+                'steps' => self::tag(t('Étapes'), $b) . implode("\n", array_map(fn ($i, $k) => ($k + 1) . '. ' . $i['title'] . ($i['title'] !== '' && $i['text'] !== '' ? ' — ' : '') . self::fromHtml($i['text']), $b['items'], array_keys($b['items']))),
+                'stats' => self::tag(t('Chiffres clés'), $b) . implode("\n", array_map(fn ($i) => '- ' . $i['value'] . ' : ' . $i['label'], $b['items'])),
                 default => '',
             };
         }
         return trim(implode("\n\n", array_filter($out, fn ($s) => $s !== '')));
+    }
+
+    /** Repère d'un bloc de vitrine, avec son titre s'il en a un : « [Tarifs : Nos formules] ». */
+    private static function tag(string $name, array $b): string
+    {
+        return '[' . $name . ($b['title'] !== '' ? ' : ' . $b['title'] : '') . "]\n";
     }
 
     /**

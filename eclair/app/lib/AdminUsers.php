@@ -39,7 +39,7 @@ final class AdminUsers
             'name' => $name,
             'email' => $email,
             'pass' => Security::hashPassword($password),
-            'role' => Req::input('role') === 'admin' ? 'admin' : 'editor',
+            'role' => in_array(Req::input('role'), Users::ROLES, true) ? Req::input('role') : 'editor',
             'lang' => I18n::lang(),
             'must_change' => true,
         ]);
@@ -85,11 +85,12 @@ final class AdminUsers
             case 'reset':
                 $password = Security::randomPassword();
                 $hash = Security::hashPassword($password);
+                // Accès retiré : seul le mot de passe provisoire ouvre de nouveau le compte, ses clés d'accès sont effacées.
                 $target = Users::update($id, fn (array $u): array => [
                     'pass' => $hash,
                     'ver' => (int) ($u['ver'] ?? 1) + 1,
                     'must_change' => true,
-                ] + $u) ?? Admin::back('users', t('Compte introuvable.'), 'bad');
+                ] + array_diff_key($u, ['passkeys' => true])) ?? Admin::back('users', t('Compte introuvable.'), 'bad');
                 Auth::revokeAccess($id);
                 Log::security('password_reset', ['target' => $target['email']]);
                 Session::flash('secret', t('Nouveau mot de passe provisoire pour {name} : {pass}', ['name' => $target['name'], 'pass' => $password]));
@@ -109,7 +110,7 @@ final class AdminUsers
                     Admin::back('users/' . $id, t('Adresse e-mail invalide ou déjà utilisée.'), 'bad');
                 }
                 $name = Sanitize::text(Req::input('name'), 80);
-                $role = Req::input('role') === 'admin' ? 'admin' : 'editor';
+                $role = in_array(Req::input('role'), Users::ROLES, true) ? Req::input('role') : 'editor';
                 $taken = false;
                 Users::update($id, function (array $u) use ($id, $name, $email, $role, $isSelf, &$taken): ?array {
                     // Revérifié sous verrou : e-mail toujours libre, et le site garde un administrateur
@@ -146,6 +147,8 @@ final class AdminUsers
         $avatar = Media::get((string) ($user['avatar'] ?? ''));
         Admin::view('profile', [
             'me' => $user,
+            // Clés d'accès : pourquoi elles ne peuvent pas servir à cette adresse (rien si elles le peuvent).
+            'passkeys' => Passkeys::site()[2],
             'setup' => $secret,
             'qr' => $qr,
             'recovery' => is_array($recovery) ? $recovery : [],
@@ -244,6 +247,12 @@ final class AdminUsers
                 });
                 $_SESSION['recovery_show'] = $codes;
                 Http::redirect(admin_url('profile#securite'));
+            case 'passkey-delete':
+                $removed = Passkeys::remove($id, Req::input('key'));
+                if ($removed) {
+                    Log::security('passkey_removed');
+                }
+                Admin::back('profile#cles', $removed ? t('Clé d’accès supprimée.') : '');
             case 'revoke':
                 // Aucun mot de passe vérifié ici : la session garde son âge et sa confirmation (Auth::rebind, pas login).
                 $saved = Auth::revokeAll($id);

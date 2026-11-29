@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip"><img src="https://img.shields.io/badge/scarica-v2.5.0-5b3cbc?style=for-the-badge" alt="Scarica Éclair 2.5.0"></a>
+  <a href="https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip"><img src="https://img.shields.io/badge/scarica-v2.6.0-5b3cbc?style=for-the-badge" alt="Scarica Éclair 2.6.0"></a>
   <img src="https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8.1 o successivo">
   <img src="https://img.shields.io/badge/Lighthouse-100-0cce6b?style=for-the-badge&logo=lighthouse&logoColor=white" alt="Lighthouse 100">
   <img src="https://img.shields.io/badge/database-nessuno-14122b?style=for-the-badge" alt="Nessun database">
@@ -59,15 +59,15 @@ WordPress fa tutto, ma ha bisogno di un database, di plugin per la SEO, la sicur
   <tr>
     <td width="33%" valign="top">
       <h3>🛡️ Sicuro di default</h3>
-      Autenticazione a due fattori, protezione anti brute force, header rigorosi, contenuti sanificati. <b>Un audit di sicurezza offensivo</b>, tutte le vulnerabilità corrette.
+      Autenticazione a due fattori, <b>passkey</b>, protezione anti brute force, header rigorosi, contenuti sanificati. <b>Un audit di sicurezza offensivo</b>, tutte le vulnerabilità corrette.
     </td>
     <td width="33%" valign="top">
       <h3>🪶 Ultraleggero</h3>
-      Nessun database: i tuoi contenuti sono file protetti. Un archivio di <b>895 KB</b>, zero dipendenze, zero cookie sul sito pubblico.
+      Nessun database: i tuoi contenuti sono file protetti. Un archivio di <b>1.039 KB</b>, zero dipendenze, zero cookie sul sito pubblico.
     </td>
     <td width="33%" valign="top">
       <h3>😊 Semplicissimo</h3>
-      Installazione guidata in 4 domande, editor a blocchi con <code>/</code> o <b>modalità Visuale</b> (la pagina così come appare), checklist per iniziare. Pannello in <b>7 lingue</b>, sito in 6 lingue (italiano compreso in entrambi).
+      Installazione guidata in 4 domande, editor a blocchi con <code>/</code> o <b>modalità Visuale</b> (la pagina così come appare), blocchi vetrina (testimonianze, prezzi, galleria), checklist per iniziare. Pannello in <b>7 lingue</b>, sito in 6 lingue (italiano compreso in entrambi).
     </td>
   </tr>
 </table>
@@ -128,9 +128,10 @@ Attivazione in 5 minuti e prezzi nel dettaglio: vedi la [guida, sezione Assisten
 
 Lavori già in Claude o ChatGPT? Collegali al tuo sito con il **connettore MCP** integrato: attivalo in Impostazioni › Assistente IA, incolla il suo indirizzo in Claude o ChatGPT, dai il tuo consenso. La tua IA legge il tuo sito, riceve il tuo profilo editoriale e le regole SEO e GEO di Éclair, scrive bozze e prepara modifiche alle tue pagine pubblicate, che verifichi nell’editor. **Il lavoro lo fa il tuo abbonamento: nessuna chiave API, nessun costo per il sito.**
 
+- **Pilota il sito, non solo i testi**: «Proponimi un nuovo aspetto, più caloroso», «Rifai il menu con i nostri quattro servizi», «Metti le FAQ prima del modulo». L’IA propone una **direzione artistica** (mai CSS: le impostazioni di Éclair, con i contrasti corretti dal sito), reimpagina le **sezioni** di una pagina, prepara **menu, categorie e reindirizzamenti**, e legge l’analisi SEO, GEO e Design di Éclair per sapere cosa migliorare. Ogni proposta si apre nella schermata di sempre, con l’anteprima in tempo reale: regoli, salvi.
 - **Nulla viene pubblicato né eliminato**: solo bozze e proposte, sei tu a pubblicare in Éclair.
-- **Accesso sotto il tuo controllo**: OAuth 2.1 con PKCE, consenso dato dopo l’accesso (autenticazione a due fattori compresa), accesso revocato in un clic, o automaticamente se cambi password.
-- **Leggero**: server MCP e autorizzazione stanno in meno di 25 KB di PHP, senza dipendenze.
+- **Accesso sotto il tuo controllo**: OAuth 2.1 con PKCE, consenso dato dopo l’accesso (autenticazione a due fattori compresa), accesso revocato in un clic, o automaticamente se cambi password. **Permessi separati per ogni app** (scrittura, aspetto, struttura del sito, pubblicazione), che spunti nella schermata di consenso, e un **registro** di tutto ciò che l’IA ha scritto o proposto.
+- **Leggero**: server MCP e autorizzazione stanno in meno di 100 KB di PHP, senza dipendenze.
 - **Anche nell’assistente integrato**, con le tue chiavi API di Claude e ChatGPT, scegli l’IA a ogni conversazione.
 
 Configurazione in 3 minuti e piani compatibili: vedi la [guida, sezione Connettore MCP](docs/GUIDE.it.md#connettore-mcp-claude-e-chatgpt).
@@ -276,12 +277,12 @@ Istruzioni: [guida, sezione Aggiornare, fare backup, traslocare](docs/GUIDE.it.m
 |---|---|---|
 | **Installazione** | Creare un database MySQL, poi avviare la procedura guidata | ✅ Caricare la cartella, rispondere a 4 domande |
 | **Database** | MySQL obbligatorio | ✅ Nessuno (file protetti) |
-| **Archivio da scaricare** | ≈ 35 MB[^wp] | ✅ 895 KB |
+| **Archivio da scaricare** | ≈ 35 MB[^wp] | ✅ 1.039 KB |
 | **SEO, sitemap, dati strutturati** | Un plugin da installare e mantenere | ✅ Integrati |
 | **GEO: llms.txt, Markdown, bot IA** | Plugin, raramente completi | ✅ Integrato |
 | **Pagine pubbliche** | Generate a ogni visita, salvo con un plugin di cache | ✅ Servite da una cache statica |
 | **Cookie sul sito pubblico** | Spesso tanti | ✅ Nessuno |
-| **Autenticazione a due fattori, anti brute force** | Plugin | ✅ Integrate |
+| **Autenticazione a due fattori, passkey, anti brute force** | Plugin | ✅ Integrate |
 | **Aggiornamenti dei plugin** | Continui, la prima fonte di vulnerabilità | ✅ Nessun plugin da aggiornare |
 | **Backup automatici** | Un plugin da installare (UpdraftPlus…) | ✅ Integrati: su Google Drive ogni giorno o ogni settimana, oppure da scaricare |
 | **Assistente IA (scrittura, immagini)** | Plugin, spesso in abbonamento | ✅ Integrato: Claude o ChatGPT, con la tua chiave |
@@ -325,6 +326,8 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
         <li><b>Google Discover</b>: controllo «pronto per Discover» dei tuoi articoli (immagini grandi, titoli, autori), tendenze del giorno di Google Trends per trovare idee e pubblicità AdSense in regola solo sugli articoli (consenso, <code>ads.txt</code>, etichetta «Pubblicità»).</li>
         <li><b>Uso del sito</b>: magazine, affiliazione, vecchio sito da rilanciare, sito vetrina o blog… la bacheca mette per primi gli strumenti del tuo uso.</li>
         <li><b>IndexNow</b>: Bing e gli altri motori compatibili vengono avvisati a ogni pubblicazione.</li>
+        <li><b>Google Search Console</b>: le tue query, i tuoi clic e le tue posizioni nel tuo pannello, con le query «a portata di mano» (dal 5° al 20° posto), leggibili anche dalla tua IA.</li>
+        <li><b>Link interni</b>: un audit di tutto il sito, con i link interrotti, le pagine orfane e le frasi chiave duplicate.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -334,6 +337,7 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
         <li><b>Versione Markdown di ogni pagina</b>: aggiungi <code>.md</code> a qualsiasi indirizzo.</li>
         <li><b>Regole per i bot IA in un clic</b>: aperto, solo citazioni o chiuso, per 30 bot (GPTBot, ClaudeBot, PerplexityBot…).</li>
         <li><b>Bot IA</b>: quali IA leggono le tue pagine, quali pagine e perché (risposta a una domanda, indicizzazione, addestramento), senza IP né cookie.</li>
+        <li><b>Visite</b>: da dove arrivano i tuoi visitatori, e quanti arrivano da ChatGPT, Perplexity o Claude, senza IP né cookie.</li>
         <li>Blocco <b>«In breve»</b> in apertura di ogni articolo: il riassunto che le IA citano volentieri.</li>
         <li><b>Punteggio GEO</b>: FAQ, sottotitoli in forma di domanda, dati concreti, fonti, autore identificato (E-E-A-T)…</li>
       </ul>
@@ -373,13 +377,15 @@ Su un vero hosting condiviso, aggiungi la latenza di rete e l’avvio di PHP del
 Éclair è pensato per un ambiente ostile: hosting condiviso e bot che provano password giorno e notte.
 
 - **Nessun database**, quindi nessuna SQL injection. I file di dati hanno una doppia protezione (`.htaccess` e una riga `<?php exit; ?>`), sono privati e scritti in modo atomico.
-- **Accesso blindato**: password con Argon2id, limiti per rete e per account (il tuo dispositivo abituale non viene mai bloccato da un attaccante), **autenticazione a due fattori** con codici di recupero.
+- **Accesso blindato**: password con Argon2id, limiti per rete e per account (il tuo dispositivo abituale non viene mai bloccato da un attaccante), **autenticazione a due fattori** con codici di recupero, e **passkey** per accedere senza password, con un’impronta o con una chiave di sicurezza.
 - **Password richiesta di nuovo** per le azioni sensibili, password provvisorie da cambiare, sessioni brevi e revocabili.
 - **Sito pubblico blindato**: Content-Security-Policy rigorosa, contenuti sanificati tramite lista bianca, nessun reindirizzamento aperto, immagini ricodificate.
 - **Installazione protetta**: una finestra di 2 ore, e l’indirizzo del sito verificato dal server stesso prima di qualsiasi reindirizzamento.
 - **Aggiornamenti firmati**: ogni versione viene annunciata con una firma Ed25519 del manutentore, verificata dal tuo sito prima di qualsiasi installazione; un repository GitHub violato non basta per introdurre codice nel tuo sito.
 - **Pagina Sicurezza**: controllo di integrità dei file, test di protezione delle cartelle, registro, backup in un clic o su Google Drive.
-- **Connettore MCP disattivato di default**: una volta attivato, OAuth 2.1 con PKCE, consenso dopo l’accesso, token salvati come hash e revocabili, nessuna pubblicazione né eliminazione possibile.
+- **Connettore MCP disattivato di default**: una volta attivato, OAuth 2.1 con PKCE, consenso dopo l’accesso, token salvati come hash e revocabili, permessi separati per ogni app, nessuna pubblicazione né eliminazione possibile.
+- **Tre ruoli**: amministratore, redattore e **collaboratore**, che scrive bozze senza poter mettere online né rimuovere nulla (regola applicata dal sito a ogni salvataggio, non solo nell’interfaccia).
+- **Link di anteprima di una bozza** per chi rilegge senza account: segreto, 7 giorni, revocabile, mai indicizzato né messo in cache; viene conservata solo l’impronta del token.
 
 > [!NOTE]
 > **Audit di sicurezza offensivo.** Race condition, brute force, reindirizzamenti, injection, file trappola: sono state trovate 17 vulnerabilità (2 gravi, 7 medie, 8 lievi), tutte corrette. I 13 scenari di attacco sono poi stati ripetuti sulla versione corretta: tutti neutralizzati. I test automatici (`php tests/run.php`) ne coprono gran parte.
@@ -392,7 +398,7 @@ Tutti i dettagli nella [guida, sezione Sicurezza](docs/GUIDE.it.md#sicurezza).
   <img src="docs/images/it/install.webp" alt="Installazione in tre passaggi: carica la cartella, rispondi a quattro domande, il sito è online" width="100%">
 </p>
 
-1. **Scarica** l’archivio [`eclair-cms-2.5.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.5.0.zip) (895 KB) ed estrailo.
+1. **Scarica** l’archivio [`eclair-cms-2.6.0.zip`](https://github.com/Jacckisback/eclair-cms/raw/main/dist/eclair-cms-2.6.0.zip) (1.039 KB) ed estrailo.
 2. **Carica il contenuto della cartella `eclair`** nella cartella pubblica del tuo hosting (`public_html`, `www`…), compresi i file nascosti `.htaccess`.
 3. **Apri l’indirizzo del tuo sito**: parte la procedura guidata. Quattro domande, un po’ di coriandoli, e il tuo sito è online con le sue prime pagine.
 
@@ -420,7 +426,7 @@ PHP 8.1+ senza framework né Composer: classi semplici in `eclair/app/lib/`, vis
 
 ```bash
 PHP_CLI_SERVER_WORKERS=4 php -S localhost:8000 -t eclair tools/router.php   # server di sviluppo
-php tests/run.php                                                           # 609 verifiche unitarie e HTTP
+php tests/run.php                                                           # 2.342 verifiche unitarie e HTTP
 php tools/build.php                                                         # archivio pronto da distribuire
 ```
 

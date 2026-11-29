@@ -10,11 +10,18 @@ use Eclair\Security;
   <div class="topbar"><div><h1><?= e(t('Redirections')) ?></h1><p><?= e(t('Quand tu changes l’adresse d’un contenu publié, Éclair crée une redirection 301 automatiquement : aucun lien cassé, aucun référencement perdu.')) ?></p></div></div>
   <section class="card">
     <h2><?= e(t('Ajouter une redirection')) ?></h2>
+    <?php $p = $v['proposed']['data'] ?? []; ?>
+    <?php if (!empty($v['proposed'])): ?>
+      <div class="notice" role="status"><span><?= Icons::svg('sparkle') ?></span><p><?= e(t('{app} propose cette redirection. Vérifie les deux adresses, puis clique sur « Ajouter » : rien n’est redirigé avant.', ['app' => $v['proposed']['client'] !== '' ? $v['proposed']['client'] : t('Ton IA')])) ?></p></div>
+    <?php elseif (!empty($v['gone'])): ?>
+      <div class="notice warn"><span><?= Icons::svg('alert') ?></span><p><?= e(t('Cette proposition n’existe plus : elle a déjà été traitée, ou elle a plus de 14 jours.')) ?></p></div>
+    <?php endif ?>
     <form method="post" action="<?= e(admin_url('redirects')) ?>" class="grid-3">
       <?= Security::csrfField() ?>
-      <label class="field"><span class="label"><?= e(t('Ancienne adresse')) ?></span><input type="text" name="from" placeholder="/ancienne-page" required></label>
-      <label class="field"><span class="label"><?= e(t('Nouvelle adresse')) ?></span><input type="text" name="to" placeholder="/nouvelle-page" required></label>
-      <label class="field"><span class="label"><?= e(t('Type')) ?></span><select name="code"><option value="301"><?= e(t('301 — définitive (recommandé)')) ?></option><option value="302"><?= e(t('302 — temporaire')) ?></option></select></label>
+      <?php if (!empty($v['proposed'])): ?><input type="hidden" name="proposal" value="<?= e($v['proposed']['id']) ?>"><?php endif ?>
+      <label class="field"><span class="label"><?= e(t('Ancienne adresse')) ?></span><input type="text" name="from" placeholder="/ancienne-page" value="<?= e((string) ($p['from'] ?? '')) ?>" required></label>
+      <label class="field"><span class="label"><?= e(t('Nouvelle adresse')) ?></span><input type="text" name="to" placeholder="/nouvelle-page" value="<?= e((string) ($p['to'] ?? '')) ?>" required></label>
+      <label class="field"><span class="label"><?= e(t('Type')) ?></span><select name="code"><option value="301"><?= e(t('301 — définitive (recommandé)')) ?></option><option value="302"<?= (int) ($p['code'] ?? 301) === 302 ? ' selected' : '' ?>><?= e(t('302 — temporaire')) ?></option></select></label>
       <div><button class="btn btn-primary" type="submit"><?= Icons::svg('plus') ?><?= e(t('Ajouter')) ?></button></div>
     </form>
     <p class="hint"><?= e(t('Pratique pour reprendre les anciennes URL d’un site WordPress ou Wix sans perdre ton référencement.')) ?></p>

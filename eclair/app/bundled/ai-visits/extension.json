@@ -2,7 +2,7 @@
   "schema": "eclair-extension/1",
   "id": "ai-visits",
   "name": "Robots IA",
-  "version": "2.0.0",
+  "version": "2.6.0",
   "description": "Mesure quelles IA lisent tes pages (ChatGPT, Claude, Perplexity, Gemini…) : heure, robot et adresse, sans IP ni visiteur humain. Les règles d'accès des robots IA (robots.txt) restent dans Réglages › IA & GEO, avec ou sans cette fonction.",
   "requires": { "eclair": ">=2.0.0", "php": ">=8.1" },
   "provides": ["ai-visits"],
@@ -12,6 +12,12 @@
     "admin": [{ "method": "GET", "path": "", "handler": "page", "right": "content" }]
   },
   "nav": [{ "label": "Robots IA", "path": "", "icon": "bot", "right": "content" }],
+  "mcp": [{
+    "name": "get_ai_visits",
+    "description": "Which AI crawlers read this site over the last 7, 30 or 90 days: visits by purpose (answering a user's question, search indexing, training), by crawler, the most read pages and the published pages no AI has read. Use it to decide what to write, improve or link. Reads are not citations: never present them as a promise of being quoted.",
+    "handler": "mcpReport", "right": "content",
+    "params": [{ "key": "days", "type": "select", "options": ["30", "7", "90"], "label": "Period in days (default 30)" }]
+  }],
   "data": { "schema": 1 },
   "provenance": { "source": "Éclair CMS (fonction livrée avec le noyau)", "license": "AGPL-3.0-only" }
 }

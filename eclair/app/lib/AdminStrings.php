@@ -82,6 +82,12 @@ final class AdminStrings
             'Coche au moins une adresse.', 'Page {n} sur {total} : {path}…', '{n} pages reconstruites en brouillon.',
             // Affiliation
             'Coche au moins un lien.',
+            // Blocs de vitrine : témoignages, tarifs, galerie, étapes, chiffres clés
+            'Témoignages', 'Avis de clients, avec leur nom', 'Tarifs', 'Offres, prix et points inclus', 'Étapes', 'Déroulé numéroté, pas à pas',
+            'Chiffres clés', 'Quelques nombres qui comptent', 'Galerie', 'Grille d’images de la médiathèque',
+            'Ajouter un témoignage', 'Témoignage…', 'Fonction ou entreprise (facultatif)', 'Ajouter une offre', 'Nom de l’offre', 'Prix (ex. : 49 €)',
+            'Période (ex. : / mois)', 'Description courte', 'Points inclus, un par ligne', 'Mettre cette offre en avant', 'Ajouter une étape',
+            'Titre de l’étape', 'Ajouter un chiffre', 'Valeur (ex. : 1 200)', 'Libellé',
         ];
         $out = [];
         foreach ($keys as $k) {

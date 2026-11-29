@@ -22,11 +22,14 @@ $nav = [
     ['menus', 'menus', 'menu', t('Menus'), 'menus'],
     ['messages', 'messages', 'mail', t('Messages'), 'messages'],
     ['redirects', 'redirects', 'redirect', t('Redirections'), 'redirects'],
+    ['audit', 'audit', 'link', t('Liens internes'), 'content'],
     ['ads', 'ads', 'target', t('Publicité'), 'settings'],
 ];
 // Entrées des capacités actives (droit vérifié par Extensions::nav, comme par la route elle-même).
+// Libellé d'une fonction livrée : traduit comme le reste du menu (ses traductions sont dans le noyau, voir tools/i18n.php) ;
+// celui d'une fonction installée par le site reste tel que son manifeste l'écrit.
 foreach (\Eclair\Extensions::nav() as [$extPath, $extIcon, $extLabel, $extRight]) {
-    $nav[] = [$extPath, $extPath, $extIcon, $extLabel, $extRight];
+    $nav[] = [$extPath, $extPath, $extIcon, t((string) $extLabel), $extRight];
 }
 $adminNav = [
     ['settings', 'settings', 'settings', t('Réglages'), 'settings'],
@@ -83,7 +86,7 @@ $initials = mb_strtoupper(mb_substr((string) $user['name'], 0, 1) . mb_substr((s
     <div class="sidebar-foot">
       <a class="me" href="<?= e(admin_url('profile')) ?>"<?= $section === 'profile' ? ' aria-current="page"' : '' ?>>
         <span class="avatar"><?php if ($avatar): ?><img src="<?= e(path_to(Media::thumb($avatar))) ?>" alt=""><?php else: ?><?= e($initials) ?><?php endif ?></span>
-        <span><b><?= e($user['name']) ?></b><small><?= e($user['role'] === 'admin' ? t('Administrateur') : t('Rédacteur')) ?></small></span>
+        <span><b><?= e($user['name']) ?></b><small><?= e(\Eclair\Auth::roleName((string) $user['role'])) ?></small></span>
       </a>
       <form method="post" action="<?= e(admin_url('logout')) ?>" data-logout>
         <?= Security::csrfField() ?>

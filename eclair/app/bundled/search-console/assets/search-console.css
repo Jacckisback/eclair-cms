@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: AGPL-3.0-only
+   Copyright (c) 2026 Thierry Gustin */
+/* Google Search Console : page de la fonction (chargée par elle seule, jamais par une page publique). */
+.gsc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
+.gsc-kpis>*{margin:0}
+.gsc-kpi h2{font-size:var(--fs-3);margin:0}
+.gsc-num{font-size:var(--fs-8);font-weight:700;line-height:1;margin:.5rem 0}
+.gsc-trend{margin:0 0 .5rem;min-height:1.5rem}
+.gsc-kpi p:last-child{margin:0}
+.gsc-days{display:flex;align-items:flex-end;gap:2px;height:4.5rem}
+.gsc-days i{flex:1;min-height:2px;height:0;background:var(--brand);border-radius:2px 2px 0 0;transition:height .5s var(--ease)}
+/* Requêtes et adresses : du texte, pas des chiffres alignés (la ponctuation garde sa largeur normale). */
+table.gsc-table td:first-child{overflow-wrap:anywhere;font-variant-numeric:normal}
+table.gsc-table td.right,table.gsc-table th.right{white-space:nowrap;width:1%}
+table.gsc-table small{display:block;font-weight:400}
+.gsc-edit{margin-left:.4rem;font-size:var(--fs-2);white-space:nowrap}
+.gsc-steps{margin:.9rem 0 1.1rem;padding-left:1.3rem;line-height:1.55}
+.gsc-steps li{margin:.5rem 0;padding-left:.2rem}
+.gsc-steps li::marker{font-weight:650;color:var(--brand)}
+.gsc-steps a{display:inline-flex;align-items:center;gap:.25rem;font-weight:600;white-space:nowrap;margin-right:.6rem}
+.gsc-steps a svg{width:.9em;height:.9em}
+.gsc form+form,.gsc form+.row,.gsc .row+form{margin-top:1rem}
+.gsc-more{margin-top:1rem;font-size:var(--fs-3)}
+.gsc-more summary{cursor:pointer;color:var(--muted);font-weight:600}
+/* Téléphone : chaque ligne devient un petit bloc, le texte au-dessus, les chiffres en dessous avec leur nom. */
+@media (max-width:640px){
+  .gsc-kpis{grid-template-columns:1fr 1fr;gap:.6rem}
+  .gsc-kpi{padding:.9rem}
+  .gsc-num{font-size:var(--fs-7)}
+  table.gsc-table thead{display:none}
+  table.gsc-table,table.gsc-table tbody{display:block}
+  table.gsc-table tr{display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem .75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  table.gsc-table tr:last-child{border-bottom:0;padding-bottom:0}
+  table.gsc-table td,table.gsc-table td.right{display:block;width:auto;padding:0;border:0;text-align:left}
+  table.gsc-table td:first-child{grid-column:1/-1}
+  table.gsc-table td.gsc-opt{display:none}
+  table.gsc-table td[data-label]::before{content:attr(data-label);display:block;font-size:var(--fs-1);color:var(--muted);font-weight:400}
+}
